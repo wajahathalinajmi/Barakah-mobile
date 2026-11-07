@@ -58,11 +58,12 @@ jobs:
       - run: node scripts/ci/prepare.cjs --android
       - run: pnpm install --frozen-lockfile --ignore-scripts
       - run: pnpm exec expo prebuild --platform android --no-install
+      - run: node scripts/ci/native-resources.cjs
       - name: Build standalone QA APK
         working-directory: android
         run: |
           chmod +x gradlew
-          ./gradlew :app:assembleRelease -PreactNativeArchitectures=arm64-v8a --max-workers=2 --stacktrace
+          ./gradlew :app:assembleRelease -PreactNativeArchitectures=arm64-v8a --max-workers=1 --stacktrace
       - name: Record integrity
         run: sha256sum android/app/build/outputs/apk/release/*.apk > apk-sha256.txt
       - uses: actions/upload-artifact@v4
@@ -72,4 +73,5 @@ jobs:
             android/app/build/outputs/apk/release/*.apk
             apk-sha256.txt
           retention-days: 3
+
 
