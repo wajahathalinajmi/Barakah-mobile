@@ -1,3 +1,4 @@
+import {stagingCurlEnabled} from '@/features/quran/immersive/stagingCurl';
 import { loadReading, loadRecitation, loadJuzStart, quranJson } from '@/services/quranResources';
 import { useFocusEffect } from 'expo-router';
 import { AppState } from 'react-native';
@@ -281,6 +282,7 @@ export default function QuranScreen() {
   const verseFooter = mode === 'verse' && !loading && !error ? <View style={{ paddingHorizontal: 18, paddingTop: 16, paddingBottom: 18 }}><View style={{flexDirection:'row',alignItems:'center',justifyContent:'space-between',gap:8,marginBottom:14}}><ReaderButton title="Previous ayahs" disabled={!window.hasPrevious} onPress={()=>turnVerses(window.previous)}/><Label style={{fontSize:11,color:c.muted}}>Ayahs {window.start+1}–{window.end} of {verses.length}</Label><ReaderButton title="Next ayahs" disabled={!window.hasNext} onPress={()=>turnVerses(window.next)}/></View><Label style={{ fontFamily: 'QuranBody', color: c.muted, fontSize: 9, lineHeight: 15 }}>Translation: Saheeh International. Interpretive translations are meanings of the Qur’an, not the Arabic text.</Label></View> : null;
 
   const pageFooter = mode === 'mushaf' && !loading && !error && pageAyahs.length > 0 && <View style={{ paddingHorizontal: 18, paddingBottom: 26 }}>
+    {stagingCurlEnabled()&&<ReaderButton title="Open page-curl reader" onPress={()=>router.push('../mushaf-reader')}/>}
     <View style={[styles.mushafPage, { backgroundColor: c.dark ? '#1D211B' : '#FFFEF9', borderColor: c.dark ? '#4B4939' : '#DED7C4' }]} {...playerPan.panHandlers}>
       <View style={[styles.paperInner, { borderColor: c.dark ? '#28291F' : '#F8F5EA' }]} pointerEvents="none" />
       <Text style={{ color: c.dark ? '#B8C39F' : '#718060', fontFamily: 'QuranArabic', fontSize: 11, lineHeight: 28, textAlign: 'center', paddingBottom: 9, marginBottom: 15, borderBottomWidth: 1, borderBottomColor: c.dark ? '#403F34' : '#E9E3D3' }}>{script === 'tajweed' ? 'Color-coded Tajweed edition' : 'الرَّسْمُ العُثْمَانِيّ'}</Text>
@@ -361,3 +363,4 @@ const styles = {
   surahOrnament: { width: 38, height: 38, borderRadius: 19, alignItems: 'center' as const, justifyContent: 'center' as const },
   wordContext: { padding: 9, borderRadius: 6, marginTop: 10 },
 };
+
