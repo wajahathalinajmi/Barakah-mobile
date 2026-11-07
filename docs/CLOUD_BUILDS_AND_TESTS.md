@@ -11,3 +11,14 @@ CI-only preparation uses a relative virtual store and gives QA a separate packag
 Activation: choose existing/private repo; review safe source selection including custom native module/assets/tests/lockfile; publish workflows/source; set public staging variables; manually run tests first; review logs/artifact; then manually request Android build. No existing signing credentials upload. Download APK for later authorized installation. Source maps/logs/artifacts accessible to repository readers; use a private repo.
 
 Pending: first hosted tests, Linux custom-module/prebuild compatibility, actual APK manifest/bundle/endpoint inspection, hosted resource limits and signing continuity. No success claim until runs complete. The Windows build plugin remains source-controlled; Linux behavior needs actual cloud validation. Production deployment is not configured. Disable workflows/cancel runs to stop workload.
+
+## Hosted activation — 7 November 2026
+Private repo: https://github.com/wajahathalinajmi/Barakah-mobile
+Workflow: https://github.com/wajahathalinajmi/Barakah-mobile/actions/workflows/cloud-qa.yml
+First baseline run42330614145: TypeScript passed;394/396 tests passed. Two Journey hook fixtures reported Kolkata zone while formatting defaulted to runner UTC. CI baseline TZ set to Asia/Kolkata; no app/recommendation logic or assertions changed. This establishes the Kolkata baseline, not all-host-timezone test portability.
+
+Run42330803458 (commit e95bbbd): TypeScript PASS;45/45 suites,396/396 tests PASS in14.752s. Android job128276903814 passed CI guard/install/prebuild and reached Gradle compilation; APK success and artifact inspection not yet verified at time of this entry. Run URL: https://github.com/wajahathalinajmi/Barakah-mobile/actions/runs/42330803458
+
+Verified staging public URL/key configured as repository Actions variables through read-only Supabase key retrieval; no privileged key or database mutation. No local compilation/test suite triggered. Supabase skill used only to retrieve staging publishable configuration. No production changes. Cloud Actions remain manual; cost allowance must be monitored in GitHub billing. No paid quota purchase or billing limit increase performed.
+
+Future: Actions -> Cloud tests and Android QA -> Run workflow. Leave android unchecked for tests only. Enable for tests followed by separate QA APK build. Download artifacts only after successful run; device installation requires separate authorization. Current generated QA APK is not production-signed and cannot replace existing Barakah.
