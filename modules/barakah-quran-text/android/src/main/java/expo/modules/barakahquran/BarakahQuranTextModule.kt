@@ -31,6 +31,7 @@ class BarakahQuranTextModule : Module() {
     }
     View(BarakahQuranTextView::class) {
       Events("onContentSize", "onWord")
+      Prop("justify") { view: BarakahQuranTextView, value: Boolean -> view.justify = value }
       Prop("document") { view: BarakahQuranTextView, value: String -> view.document = JSONObject(value) }
       Prop("textColor") { view: BarakahQuranTextView, value: String -> view.ink = Color.parseColor(value) }
       Prop("highlightColor") { view: BarakahQuranTextView, value: String -> view.highlight = Color.parseColor(value) }
@@ -49,6 +50,7 @@ class BarakahQuranTextView(context: Context, appContext: AppContext) : ExpoView(
   private val onWord by EventDispatcher()
   private val reader = TextView(context)
   var document = JSONObject("{\"text\":\"\",\"spans\":[],\"words\":[],\"id\":\"\"}")
+  var justify = false
   var ink = Color.rgb(41, 61, 49)
   var highlight = Color.rgb(237, 242, 223)
   var focusedWord = -1
@@ -116,6 +118,10 @@ class BarakahQuranTextView(context: Context, appContext: AppContext) : ExpoView(
   }
 
   fun renderDocument() {
+    if (android.os.Build.VERSION.SDK_INT >= 26) {
+      reader.justificationMode = if (justify) Layout.JUSTIFICATION_MODE_INTER_WORD else Layout.JUSTIFICATION_MODE_NONE
+      reader.breakStrategy = if (justify) Layout.BREAK_STRATEGY_HIGH_QUALITY else Layout.BREAK_STRATEGY_SIMPLE
+    }
     val content = SpannableString(document.getString("text"))
     val spans = document.getJSONArray("spans")
     for (index in 0 until spans.length()) {
