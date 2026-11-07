@@ -11,25 +11,25 @@ export function darkTajweedColor(lightColor: string) {
 type Props = {
   ayahs: { numberInSurah: number; text: string }[];
   colored: boolean; dark: boolean; mushaf?: boolean;
-  justify?:boolean; scale?:number; focusedWord?: number; onWord?: (index: number, word: string) => void; style?: ViewStyle;
+  fitHeight?:number; justify?:boolean; scale?:number; focusedWord?: number; onWord?: (index: number, word: string) => void; style?: ViewStyle;
 };
 type NativeEvent<T> = T | { nativeEvent: T };
 const payload = <T,>(event: NativeEvent<T>): T => 'nativeEvent' in (event as object) ? (event as { nativeEvent: T }).nativeEvent : event as T;
 const NativeArabic = Platform.OS === 'android' ? requireNativeView<{
   document: string; textColor: string; highlightColor: string; textSize: number; lineHeight: number;
-  justify: boolean; focusedWord: number; wordPressEnabled: boolean; style: ViewStyle;
+  fitHeight: number; justify: boolean; focusedWord: number; wordPressEnabled: boolean; style: ViewStyle;
   onContentSize: (event: NativeEvent<{ height: number; id: string }>) => void;
   onWord: (event: NativeEvent<{ index: number; word: string }>) => void;
 }>('BarakahQuranText') : null;
 
-export function QuranText({ ayahs, colored, dark, mushaf, justify=false, scale=1, focusedWord, onWord, style }: Props) {
+export function QuranText({ ayahs, colored, dark, mushaf, fitHeight=0, justify=false, scale=1, focusedWord, onWord, style }: Props) {
   const textScale=Number.isFinite(scale)?Math.max(.8,Math.min(1.4,scale)):1;
   const document = useMemo(() => readingDocument(ayahs, colored, dark ? darkTajweedColor : undefined), [ayahs, colored, dark]);
   const [measurement, setMeasurement] = useState({ id: '', height: 60 });
   const color = dark ? '#EEE9D9' : '#293D31';
   return <View style={style}>
     {NativeArabic ? <NativeArabic
-      justify={justify} document={JSON.stringify(document)} textColor={color} highlightColor={dark ? '#354333' : '#EDF2DF'}
+      fitHeight={fitHeight} justify={justify} document={JSON.stringify(document)} textColor={color} highlightColor={dark ? '#354333' : '#EDF2DF'}
       textSize={(mushaf ? 25 : 23)*textScale} lineHeight={(mushaf ? 50 : 46)*textScale}
       focusedWord={focusedWord ?? -1} wordPressEnabled={!!onWord}
       style={{ width: '100%', height: measurement.id === document.id ? measurement.height : 60 }}

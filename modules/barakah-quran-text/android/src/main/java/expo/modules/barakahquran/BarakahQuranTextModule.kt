@@ -47,6 +47,7 @@ class BarakahQuranTextModule : Module() {
     }
     View(BarakahQuranTextView::class) {
       Events("onContentSize", "onWord")
+      Prop("fitHeight") { view: BarakahQuranTextView, value: Double -> view.fitHeightDp = value.toFloat() }
       Prop("justify") { view: BarakahQuranTextView, value: Boolean -> view.justify = value }
       Prop("document") { view: BarakahQuranTextView, value: String -> view.document = JSONObject(value) }
       Prop("textColor") { view: BarakahQuranTextView, value: String -> view.ink = Color.parseColor(value) }
@@ -66,6 +67,7 @@ class BarakahQuranTextView(context: Context, appContext: AppContext) : ExpoView(
   private val onWord by EventDispatcher()
   private val reader = TextView(context)
   var document = JSONObject("{\"text\":\"\",\"spans\":[],\"words\":[],\"id\":\"\"}")
+  var fitHeightDp = 0f
   var justify = false
   var ink = Color.rgb(41, 61, 49)
   var highlight = Color.rgb(237, 242, 223)
@@ -73,6 +75,8 @@ class BarakahQuranTextView(context: Context, appContext: AppContext) : ExpoView(
   var wordPressEnabled = false
   var sizeSp = 24f
   var lineSp = 48f
+  private var lastFitKey = ""
+  private var lastFitSize = 18f
   private var lastHeight = -1
   private var lastDocument = ""
   private var downX = 0f
@@ -169,6 +173,27 @@ class BarakahQuranTextView(context: Context, appContext: AppContext) : ExpoView(
   private fun measureReader() {
     if (width <= 0) return
     reader.measure(MeasureSpec.makeMeasureSpec(width, MeasureSpec.EXACTLY), MeasureSpec.makeMeasureSpec(0, MeasureSpec.UNSPECIFIED))
+    if (fitHeightDp > 0f) {
+      val limit = fitHeightDp * resources.displayMetrics.density
+      val fitKey = "${document.getString("id")}:$width:$fitHeightDp:$sizeSp:${resources.displayMetrics.scaledDensity}"
+      if (lastFitKey != fitKey) {
+      var low = 18f
+      var high = sizeSp.coerceAtLeast(low)
+      var best = low
+      repeat(9) {
+        val candidate = (low + high) / 2f
+        reader.setTextSize(TypedValue.COMPLEX_UNIT_SP, candidate)
+        reader.setLineSpacing((candidate * 1.7f * resources.displayMetrics.scaledDensity - reader.paint.fontSpacing).coerceAtLeast(0f), 1f)
+        reader.measure(MeasureSpec.makeMeasureSpec(width, MeasureSpec.EXACTLY), MeasureSpec.makeMeasureSpec(0, MeasureSpec.UNSPECIFIED))
+        if (reader.measuredHeight <= limit) { best = candidate; low = candidate } else high = candidate
+      }
+      lastFitKey = fitKey
+      lastFitSize = best
+      }
+      reader.setTextSize(TypedValue.COMPLEX_UNIT_SP, lastFitSize)
+      reader.setLineSpacing((lastFitSize * 1.7f * resources.displayMetrics.scaledDensity - reader.paint.fontSpacing).coerceAtLeast(0f), 1f)
+      reader.measure(MeasureSpec.makeMeasureSpec(width, MeasureSpec.EXACTLY), MeasureSpec.makeMeasureSpec(0, MeasureSpec.UNSPECIFIED))
+    }
     reader.layout(0, 0, width, reader.measuredHeight)
     val id = document.getString("id")
     val heightDp = ceil(reader.measuredHeight / resources.displayMetrics.density.toDouble()).toInt()
