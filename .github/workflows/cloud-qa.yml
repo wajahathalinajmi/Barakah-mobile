@@ -17,6 +17,7 @@ jobs:
     timeout-minutes: 20
     env:
       CI: 'true'
+      TZ: Asia/Kolkata
       EXPO_PUBLIC_SUPABASE_URL: https://offline-test.invalid
       EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY: synthetic-test-key
     steps:
@@ -71,3 +72,4 @@ jobs:
             android/app/build/outputs/apk/release/*.apk
             apk-sha256.txt
           retention-days: 3
+
