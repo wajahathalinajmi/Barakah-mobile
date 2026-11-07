@@ -26,6 +26,13 @@ jobs:
         with:
           node-version: '24'
       - run: npm install --global pnpm@11.25.0
+      - id: pnpm-store
+        run: echo "path=$(pnpm store path --silent)" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@v4
+        with:
+          path: ${{ steps.pnpm-store.outputs.path }}
+          key: pnpm-linux-${{ hashFiles('pnpm-lock.yaml') }}
+          restore-keys: pnpm-linux-
       - run: node scripts/ci/prepare.cjs
       - run: pnpm install --frozen-lockfile --ignore-scripts
       - run: pnpm typecheck
@@ -55,6 +62,16 @@ jobs:
           distribution: temurin
           java-version: '21'
       - run: npm install --global pnpm@11.25.0
+      - id: pnpm-store
+        run: echo "path=$(pnpm store path --silent)" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@v4
+        with:
+          path: ${{ steps.pnpm-store.outputs.path }}
+          key: pnpm-linux-${{ hashFiles('pnpm-lock.yaml') }}
+          restore-keys: pnpm-linux-
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          cache-read-only: false
       - run: node scripts/ci/prepare.cjs --android
       - run: pnpm install --frozen-lockfile --ignore-scripts
       - run: pnpm exec expo prebuild --platform android --no-install
@@ -63,7 +80,21 @@ jobs:
         working-directory: android
         run: |
           chmod +x gradlew
-          ./gradlew :app:assembleRelease -PreactNativeArchitectures=arm64-v8a --max-workers=1 --stacktrace
+          set -o pipefail
+          (while true; do date -u; free -m; df -h .; ps -eo comm,rss,pcpu --sort=-rss | head -n 10; sleep 30; done) > resource-usage.log 2>&1 &
+          MONITOR_PID=$!
+          trap 'kill "$MONITOR_PID" 2>/dev/null || true' EXIT
+          ./gradlew :app:assembleRelease -PreactNativeArchitectures=arm64-v8a --max-workers=1 --no-daemon --console=plain --stacktrace 2>&1 | tee cloud-build.log
+      - name: Preserve build diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: android-build-diagnostics
+          path: |
+            android/cloud-build.log
+            android/resource-usage.log
+            android/build/reports/problems/
+          retention-days: 7
       - name: Record integrity
         run: sha256sum android/app/build/outputs/apk/release/*.apk > apk-sha256.txt
       - uses: actions/upload-artifact@v4
