@@ -7,7 +7,7 @@ import {cancelAnimation,runOnJS,useDerivedValue,useSharedValue,withSpring,useAni
 import {curlShader} from './curlShader';
 import {curlConfig,shouldCommit} from './curlConfig';
 import {approvedCurl} from './approvedCurl';
-type Props={children:React.ReactNode;front:string;next:string;previous:string;width:number;height:number;dark:boolean;canNext:boolean;canPrevious:boolean;onTurn:(direction:1|-1)=>void;onError:()=>void};
+type Props={children:React.ReactNode;front:string;next:string;previous:string;width:number;height:number;dark:boolean;canNext:boolean;canPrevious:boolean;onTurn:(direction:1|-1)=>void;onError:()=>void;onControls?:()=>void};
 const source=curlShader.replace('uniform shader nextPage;','uniform shader nextPage;\nuniform shader previousPage;\nuniform float reversePage;').replace('nextPage.eval(xy)','mix(nextPage.eval(xy),previousPage.eval(xy),reversePage)');
 const CurlPanContext=createContext<ReturnType<typeof Gesture.Pan>|null>(null);
 export function CurlPageScrollView(props:ScrollViewProps){
@@ -17,6 +17,7 @@ export function CurlPageScrollView(props:ScrollViewProps){
 }
 export function MushafCurlSurface(p:Props){
  const {width,height,dark,canNext,canPrevious,onTurn}=p;
+ const onControls=p.onControls??(()=>{});
  const front=useImage(p.front||null),next=useImage(p.next||null),previous=useImage(p.previous||null);
  const effect=useMemo(()=>{try{const result=Skia.RuntimeEffect.Make(source);console.info('[Mushaf reader] shader compiled:',!!result);return result;}catch(e){console.error('[Mushaf reader] compile error',String(e));return null;}},[]);
  const progress=useSharedValue(0),direction=useSharedValue<1|-1>(1),start=useSharedValue(0),done=useSharedValue(false);
@@ -29,5 +30,6 @@ export function MushafCurlSurface(p:Props){
  .onEnd(e=>{if(done.value)return;const allowed=direction.value===1?canNext:canPrevious;const accept=allowed&&shouldCommit(progress.value,e.velocityX*direction.value);progress.value=withSpring(accept?curlConfig.releaseTravel:0,{...curlConfig.spring,velocity:e.velocityX*direction.value/width},finished=>{if(finished&&accept&&!done.value){done.value=true;runOnJS(onTurn)(direction.value);}});})
  .onFinalize((_e,success)=>{if(!success&&!done.value)progress.value=withSpring(0,curlConfig.spring);});
 
- return <GestureHandlerRootView style={{width:width,height:height}}><GestureDetector gesture={gesture}><View style={{width:width,height:height}}><CurlPanContext.Provider value={gesture}>{p.children}</CurlPanContext.Provider>{effect&&front&&next&&previous&&<Animated.View pointerEvents="none" style={[{position:'absolute',inset:0},canvasStyle]}><Canvas style={{width:width,height:height}}><Fill><Shader source={effect} uniforms={uniforms}><ImageShader image={front} fit="fill" rect={{x:0,y:0,width:width,height:height}}/><ImageShader image={next} fit="fill" rect={{x:0,y:0,width:width,height:height}}/><ImageShader image={previous} fit="fill" rect={{x:0,y:0,width:width,height:height}}/></Shader></Fill></Canvas></Animated.View>}</View></GestureDetector></GestureHandlerRootView>;
+ const longPress=Gesture.LongPress().minDuration(450).maxDistance(12).onStart(()=>{runOnJS(onControls)();});
+ return <GestureHandlerRootView style={{width:width,height:height}}><GestureDetector gesture={Gesture.Simultaneous(gesture,longPress)}><View style={{width:width,height:height}}><CurlPanContext.Provider value={gesture}>{p.children}</CurlPanContext.Provider>{effect&&front&&next&&previous&&<Animated.View pointerEvents="none" style={[{position:'absolute',inset:0},canvasStyle]}><Canvas style={{width:width,height:height}}><Fill><Shader source={effect} uniforms={uniforms}><ImageShader image={front} fit="fill" rect={{x:0,y:0,width:width,height:height}}/><ImageShader image={next} fit="fill" rect={{x:0,y:0,width:width,height:height}}/><ImageShader image={previous} fit="fill" rect={{x:0,y:0,width:width,height:height}}/></Shader></Fill></Canvas></Animated.View>}</View></GestureDetector></GestureHandlerRootView>;
 }

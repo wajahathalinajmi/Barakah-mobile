@@ -25,6 +25,22 @@ import kotlin.math.ceil
 class BarakahQuranTextModule : Module() {
   override fun definition() = ModuleDefinition {
     Name("BarakahQuranText")
+    AsyncFunction("setReaderImmersive") { enabled: Boolean ->
+      appContext.currentActivity?.let { activity -> activity.runOnUiThread {
+        val window = activity.window
+        if (android.os.Build.VERSION.SDK_INT >= 30) {
+          window.insetsController?.let { controller ->
+            if (enabled) {
+              controller.hide(android.view.WindowInsets.Type.systemBars())
+              controller.systemBarsBehavior = android.view.WindowInsetsController.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
+            } else controller.show(android.view.WindowInsets.Type.systemBars())
+          }
+        } else {
+          @Suppress("DEPRECATION")
+          window.decorView.systemUiVisibility = if (enabled) android.view.View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY or android.view.View.SYSTEM_UI_FLAG_FULLSCREEN or android.view.View.SYSTEM_UI_FLAG_HIDE_NAVIGATION else android.view.View.SYSTEM_UI_FLAG_VISIBLE
+        }
+      } }
+    }
     AsyncFunction("createMilestonePoster") { days: Int, title: String, color: String, name: String ->
       val context = appContext.reactContext ?: throw IllegalStateException("App context is unavailable")
       MilestonePosterRenderer.create(context, days, title, color, name)
