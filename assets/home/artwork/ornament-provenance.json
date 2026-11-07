@@ -1,0 +1,36 @@
+[
+  {
+    "name": "badge-frame-light",
+    "dimensions": [
+      95,
+      97
+    ],
+    "transparent": true,
+    "source": "home-dark-approved.png",
+    "box": [
+      265,
+      38,
+      360,
+      135
+    ],
+    "method": "reference-measured continuous badge outline",
+    "limitation": "hidden/occluded strokes not recoverable; light uses corresponding traced structure tinted to approved ivory treatment"
+  },
+  {
+    "name": "badge-frame-dark",
+    "dimensions": [
+      95,
+      97
+    ],
+    "transparent": true,
+    "source": "home-dark-approved.png",
+    "box": [
+      265,
+      38,
+      360,
+      135
+    ],
+    "method": "reference-measured continuous badge outline",
+    "limitation": "hidden/occluded strokes not recoverable; light uses corresponding traced structure tinted to approved ivory treatment"
+  }
+]

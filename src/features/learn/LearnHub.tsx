@@ -1,0 +1,14 @@
+import React from 'react';
+import {openSource} from '@/services/externalLinks';
+import { Linking, Pressable, View } from 'react-native';
+import { Artwork, Copy, Footnote, Panel, s, useLearnColors } from './LearnUI';
+import { books } from './library';
+export function LearnHub({onSelect}:{onSelect:(section:'hadith'|'dhikr'|'dua'|'notes')=>void}) {const c=useLearnColors();const tiles=[
+  {id:'hadith' as const,title:'Hadith',detail:'Explore three major hadith collections',glyph:'۞',action:'Open collections ↗'},
+  {id:'dhikr' as const,title:'Dhikr',detail:'Morning and evening adhkar, plus supplications narrated from the Prophets',glyph:'✦',action:'Open dhikr ↗'},
+  {id:'dua' as const,title:'Du’a',detail:'Browse the full sourced Hisn al-Muslim collection',glyph:'☾',action:'Browse du’a ↗'},
+  {id:'notes' as const,title:'Notes',detail:'Keep private reflections with your account',glyph:'✎',action:'Open notes ↗'},
+];return <><View style={s.grid}>{tiles.map(tile=><Pressable key={tile.id} accessibilityRole="button" accessibilityLabel={tile.title} onPress={()=>onSelect(tile.id)} style={({pressed})=>({width:'48.5%',opacity:pressed?.8:1})}><Panel style={{flex:1,minHeight:155,padding:14,marginBottom:0,borderRadius:11}}><View style={{width:39,height:39,borderRadius:10,backgroundColor:c.icon,alignItems:'center',justifyContent:'center'}}><Copy style={{color:c.dark?'#C2D1B3':'#70825D',fontSize:20,lineHeight:30}}>{tile.glyph}</Copy></View><Copy heading style={{fontSize:13,fontWeight:'700',marginTop:14}}>{tile.title}</Copy><Copy style={{color:c.muted,fontSize:11,lineHeight:16.5,marginTop:5,flex:1}}>{tile.detail}</Copy><Copy style={{color:c.link,fontSize:10,fontWeight:'700',paddingTop:15}}>{tile.action}</Copy></Panel></Pressable>)}</View><Footnote>Your personal notes and dhikr counters save with your Barakah account.</Footnote></>;}
+export function HadithSection(){const c=useLearnColors();return <>{books.map(book=><Pressable key={book.url} accessibilityRole="link" accessibilityLabel={`Open ${book.title} on Sunnah.com`} onPress={()=>void openSource(book.url)}><Panel style={{minHeight:125,padding:17,gap:12}}><View style={{flexDirection:'row',justifyContent:'space-between'}}><View style={{width:34,height:34,borderRadius:10,backgroundColor:c.icon,alignItems:'center',justifyContent:'center'}}><Copy style={{fontFamily:'LearnArabic',fontSize:18,lineHeight:30,color:c.link}}>{book.mark}</Copy></View><Copy style={{color:c.link}}>↗</Copy></View><View><Copy heading style={{fontSize:12,fontWeight:'700'}}>{book.title}</Copy><Copy style={{fontSize:10,lineHeight:15,color:c.muted,marginTop:5}}>{book.detail}</Copy></View><Copy style={{fontSize:9,color:c.link,marginTop:'auto'}}>Verified collection at Sunnah.com</Copy></Panel></Pressable>)}<Footnote>The selected collection opens at its cited source so its full text, chapters, and references remain attributed to the source.</Footnote></>;}
+
+

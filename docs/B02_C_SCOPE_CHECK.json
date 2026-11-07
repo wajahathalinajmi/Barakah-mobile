@@ -1,0 +1,32 @@
+{
+  "originalFilesChecked": 106,
+  "changed": [
+    "src\\features\\home\\ApprovedHomeUI.tsx",
+    "src\\features\\home\\DailyTasbeeh.tsx",
+    "src\\features\\home\\HomePrayerSection.tsx",
+    "src\\features\\home\\HomeScreen.tsx",
+    "src\\features\\journey\\selectors.ts",
+    "src\\features\\learn\\DhikrSection.tsx",
+    "src\\features\\learn\\LearnScreen.tsx",
+    "src\\features\\learn\\library.ts",
+    "app\\(tabs)\\quran.tsx",
+    "tests\\approvedHome.test.tsx",
+    "tests\\journeySelectors.test.ts"
+  ],
+  "added": [
+    "src\\services\\quranChapters.ts",
+    "src\\features\\journey\\destinations.ts",
+    "src\\features\\journey\\homeIntegration.ts",
+    "src\\features\\journey\\useSpiritualJourney.ts",
+    "src\\features\\learn\\adhkarLibrary.ts",
+    "tests\\journeyHome.test.ts",
+    "tests\\journeyHomeUI.test.tsx",
+    "tests\\journeyHook.test.tsx",
+    "tests\\journeyLearnNavigation.test.tsx",
+    "tests\\quranChapters.test.ts"
+  ],
+  "generatorChanged": "scripts/build-web-journey.js",
+  "b01ServicesUnchanged": true,
+  "releasePolicyUnchanged": true,
+  "websiteBundleBytes": 137480
+}

@@ -1,0 +1,8 @@
+import {readNoteDraft,writeNoteDraft,type NoteDraft} from '../src/services/noteDrafts';
+const mockRows=new Map<string,string>();let mockGate:Promise<void>|undefined;
+jest.mock('expo-sqlite',()=>({openDatabaseAsync:async()=>({execAsync:async()=>{},getFirstAsync:async(_sql:string,owner:string)=>mockRows.has(owner)?{draft:mockRows.get(owner)}:null,runAsync:async(_sql:string,owner:string,data:string)=>{const gate=mockGate;mockGate=undefined;if(gate)await gate;mockRows.set(owner,data);}})}));
+const draft=(body:string):NoteDraft=>({version:1,editing:'',title:'Synthetic draft',body});
+beforeEach(()=>mockRows.clear());
+it('keeps draft ownership isolated and restores the exact original text',async()=>{await writeNoteDraft('A',draft('A private fixture'));await writeNoteDraft('B',draft('B private fixture'));expect((await readNoteDraft('A'))?.body).toBe('A private fixture');expect((await readNoteDraft('B'))?.body).toBe('B private fixture');});
+it('serializes immutable writes and waits for pending drafts before reading',async()=>{let release!:()=>void;mockGate=new Promise<void>(r=>release=r);const first=draft('first');const one=writeNoteDraft('A',first);first.body='mutated';const two=writeNoteDraft('A',draft('second'));const read=readNoteDraft('A');await Promise.resolve();release();await Promise.all([one,two]);expect((await read)?.body).toBe('second');});
+it('does not overwrite malformed or future drafts during restoration',async()=>{for(const value of ['{broken',JSON.stringify({version:99,title:'future',body:'keep'})]){mockRows.set('A',value);await expect(readNoteDraft('A')).rejects.toThrow('recovery');expect(mockRows.get('A')).toBe(value);}});

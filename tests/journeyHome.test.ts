@@ -1,0 +1,18 @@
+import { homeJourney,dhikrCard,currentSuggestion } from '../src/features/journey/homeIntegration';
+import { journeyRoute } from '../src/features/journey/destinations';
+import { updateJourneyPreferences,dismissJourney } from '../src/features/journey/preferences';
+import { fixture } from './journeyFixtures';
+import { resolveJourneyFlag,type JourneyRelease } from '../src/config/featureFlags';
+let mockPolicy:JourneyRelease={policy:'eligible-users',developmentOverride:false};
+jest.mock('../src/config/featureFlags',()=>{const real=jest.requireActual('../src/config/featureFlags');return {...real,resolveJourneyFlag:(input:any)=>real.resolveJourneyFlag(input,mockPolicy)};});
+function input(time='08:00'){const f=fixture(time);f.state.journey=updateJourneyPreferences(undefined,f.preferences,f.now);return {...f,session:{user:{id:'owner'},expires_at:f.now/1000+3600},ownerId:'owner',ready:true};}
+beforeEach(()=>{mockPolicy={policy:'eligible-users',developmentOverride:false};});
+test('real enabled engine reaches existing slots from persisted preferences',()=>{const slots=homeJourney(input());expect(slots.quran?.destination).toEqual({kind:'quran',surahId:2,ayah:127});expect(slots.dhikr?.destination).toEqual({kind:'adhkar',mode:'morning'});expect(slots.prayer).toBeUndefined();});
+test('off policy returns baseline without changing practice or preferences',()=>{const i=input(),before=JSON.stringify(i);mockPolicy={policy:'off',developmentOverride:false};expect(homeJourney(i)).toEqual({});expect(JSON.stringify(i)).toBe(before);});
+test('turning flag off and back on preserves recommendation and user history',()=>{const i=input(),first=homeJourney(i);mockPolicy={policy:'off',developmentOverride:false};expect(homeJourney(i)).toEqual({});mockPolicy={policy:'eligible-users',developmentOverride:false};expect(homeJourney(i)).toEqual(first);});
+test('dismissal suppresses only its period and falls back to other eligible routine',()=>{const i=input(),first=homeJourney(i).dhikr!;i.state.journey=dismissJourney(i.state.journey,{recommendationId:first.id,expiresAt:first.expiresAt},i.now);expect(homeJourney(i).dhikr?.activity).toBe('dhikr');});
+test('evening/near-prayer integrate without inventing completion',()=>{const i=input('18:00'),slots=homeJourney(i);expect(slots.prayer?.destination.kind).toBe('prayer');expect(slots.dhikr?.destination).toEqual({kind:'adhkar',mode:'evening'});expect(slots.reflection?.destination.kind).toBe('notes');});
+test.each(['2026-10-24','2026-10-26'])('historical/future selection %s uses baseline',selectedDate=>expect(homeJourney({...input(),selectedDate})).toEqual({}));
+test('missing data uses safe per-slot fallback',()=>{const i=input();expect(homeJourney({...i,quranChapters:[],prayerSchedules:[]}).quran).toBeUndefined();expect(homeJourney({...i,quranChapters:[],prayerSchedules:[]}).dhikr).toBeDefined();});
+test('account readiness and explicit opt-out fail closed',()=>{const i=input();expect(homeJourney({...i,ownerId:'other'})).toEqual({});expect(homeJourney({...i,ready:false})).toEqual({});i.state.journey=updateJourneyPreferences(i.state.journey,{enabled:false},i.now);expect(homeJourney(i)).toEqual({});});
+test('exact existing destinations and guarded expiration',()=>{const i=input(),slots=homeJourney(i);expect(journeyRoute(slots.quran!.destination,'entry')).toEqual({pathname:'/quran',params:{resume:'entry'}});expect(journeyRoute(slots.dhikr!.destination,'entry')).toEqual({pathname:'/learn',params:{section:'dhikr',mode:'morning',entry:'entry'}});expect(journeyRoute({kind:'dhikr-counter',counterId:'a',date:i.selectedDate},'entry')).toBeNull();expect(currentSuggestion(slots.dhikr,slots.dhikr!.expiresAt)).toBe(false);expect(dhikrCard(slots.dhikr)?.title).toBe('Morning adhkar');});

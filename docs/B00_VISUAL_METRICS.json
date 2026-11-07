@@ -1,0 +1,85 @@
+{
+  "device": {
+    "physicalPixels": [
+      1080,
+      2640
+    ],
+    "densityDpi": 480,
+    "logicalDp": [
+      360,
+      880
+    ],
+    "fontScale": 1.0
+  },
+  "actualLightBoundsPx": {
+    "intentionsHeading": [
+      [
+        54,
+        1334,
+        731,
+        1392
+      ]
+    ],
+    "firstHabitRow": [
+      [
+        54,
+        1479,
+        1026,
+        1689
+      ]
+    ],
+    "homeTab": [
+      [
+        24,
+        2436,
+        223,
+        2595
+      ]
+    ],
+    "profileTab": [
+      [
+        857,
+        2436,
+        1056,
+        2595
+      ]
+    ]
+  },
+  "approximateReferenceFramePx": {
+    "light": [
+      177,
+      12,
+      738,
+      1381
+    ],
+    "dark": [
+      43,
+      12,
+      595,
+      1384
+    ]
+  },
+  "comparisons": {
+    "intentionsRowHeight": {
+      "referenceApproxDp": 42,
+      "actualDp": 70
+    },
+    "nextPrayerIllustratedCard": {
+      "referenceApproxDp": 92,
+      "actual": "not present"
+    },
+    "timetable": {
+      "reference": "one compact horizontal row",
+      "actual": "two rows of three tiles, lower in document"
+    },
+    "footer": {
+      "actualTabWidthDp": 66.33,
+      "actualTabHeightDp": 53,
+      "actualLeftEdgeDp": 8,
+      "actualRightEdgeDp": 352,
+      "screenWidthDp": 360,
+      "contained": true
+    }
+  },
+  "caveat": "Reference dimensions are manual raster approximations, not original Figma constraints. Live bounds come from UIAutomator; actual typography also checked against source. Raw screenshots/XML contain account information and remain excluded."
+}

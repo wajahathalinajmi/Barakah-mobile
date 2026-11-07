@@ -1,0 +1,757 @@
+{
+  "date": "2026-10-25",
+  "files": [
+    {
+      "path": ".env.example",
+      "sha256": "8110641faff504e05ba45597138c45abed52645abd01aca1e1421bc8175dbb20",
+      "bytes": 150
+    },
+    {
+      "path": ".gitignore",
+      "sha256": "e9453d820243d4204aad36e4d11905490e22e000cc1bcbbd16b0e4ceb5e9b09c",
+      "bytes": 547
+    },
+    {
+      "path": "README.md",
+      "sha256": "59a905f6f6f76aa0d94cb2e39ab5cf5f8b5e93ab90de240142005f2b98431819",
+      "bytes": 4534
+    },
+    {
+      "path": "app.json",
+      "sha256": "35078bff1655130ae79618830251c74e24407d32be9124c244efd0c38e246f9f",
+      "bytes": 975
+    },
+    {
+      "path": "app/(auth)/_layout.tsx",
+      "sha256": "6222f444c0e051944a784d71c529e2cb1150151109951952b260323081f791b0",
+      "bytes": 457
+    },
+    {
+      "path": "app/(auth)/forgot-password.tsx",
+      "sha256": "06a75be502c99bf151e6d8ae92e4441c7de377596fce05715ccb539fa5769546",
+      "bytes": 1416
+    },
+    {
+      "path": "app/(auth)/sign-in.tsx",
+      "sha256": "353443561b921061c81ad1a76ee3b57482a496d573350bf3323d2aa86fac8ca8",
+      "bytes": 3875
+    },
+    {
+      "path": "app/(tabs)/_layout.tsx",
+      "sha256": "6909323a52306c724b30374af2a9c84f407bf4e2f30d0023cd1e7899f79044e0",
+      "bytes": 2618
+    },
+    {
+      "path": "app/(tabs)/index.tsx",
+      "sha256": "892d0ffca659304e073d31aafeebf9d41836c2466efa8166d2651f0473424451",
+      "bytes": 54
+    },
+    {
+      "path": "app/(tabs)/learn.tsx",
+      "sha256": "20ff4176449356c3a8aaffd03a2a3f6f4336c9bf4676fd222065e0f6fb1c356f",
+      "bytes": 57
+    },
+    {
+      "path": "app/(tabs)/profile.tsx",
+      "sha256": "39bb65be05f95c109d82c0d57ef5f966dd796c63c6fef809d362ef77ff65c18a",
+      "bytes": 60
+    },
+    {
+      "path": "app/(tabs)/quran.tsx",
+      "sha256": "01cadc4de3a8a382972ffd3576d000555b7a146f5bb661f71d454c482ab21d7a",
+      "bytes": 29988
+    },
+    {
+      "path": "app/(tabs)/rewards.tsx",
+      "sha256": "7b3b0c2c831a0445f02710a4adada41c79cdb00360fc1a0efb61d8fd3bef9102",
+      "bytes": 60
+    },
+    {
+      "path": "app/_layout.tsx",
+      "sha256": "0cab0a6876d5fe40d9ee4b8b89246a0042f38e2f307ae1729f8d385390c6da9c",
+      "bytes": 946
+    },
+    {
+      "path": "app/habits.tsx",
+      "sha256": "37508e965e0aeda06ed09f5e7b43135ab88746b977064a46564ba3401cf7b7e8",
+      "bytes": 59
+    },
+    {
+      "path": "app/index.tsx",
+      "sha256": "5f7e9e7263bf076ced89f9479d6abf0630c3f5abea8158a106da4b69450762ec",
+      "bytes": 394
+    },
+    {
+      "path": "app/reset-password.tsx",
+      "sha256": "71d9e35162036bdf9f56ba286d0d549d666094983990fd27272fcba1433fcd49",
+      "bytes": 1253
+    },
+    {
+      "path": "assets/android-icon-background.png",
+      "sha256": "fb139c2dee362ebf2070e23b96da6fc0d43f8492de38b8af1fd7223e19b5861d",
+      "bytes": 17549
+    },
+    {
+      "path": "assets/android-icon-foreground.png",
+      "sha256": "9e3d0315a33c6799de601dd34cd8bf8cc3a8d16f3bf75592baec2ceb7240b391",
+      "bytes": 78796
+    },
+    {
+      "path": "assets/android-icon-monochrome.png",
+      "sha256": "6371fc2c12e33ad2215a86c281db3d682a81bebe7c957a842c13b8bf00cceb83",
+      "bytes": 4140
+    },
+    {
+      "path": "assets/data/morning-evening-adhkar-en.json",
+      "sha256": "eec053c4138bed6f3ec7dc3c0e06e926a935dca24663788e5b97a0bfb5f71896",
+      "bytes": 93738
+    },
+    {
+      "path": "assets/data/open-dua-0.0.4.json",
+      "sha256": "231dfca7b1d0b5bea8ead8125c8d556121a115c40c9e348e08f4b3ede5194958",
+      "bytes": 746193
+    },
+    {
+      "path": "assets/data/prophetic-adhkar.json",
+      "sha256": "f034f24d2b8e7143c2caa458a2b03f62d9a8ea66c97c0d530818ae87fcc5d11f",
+      "bytes": 4302
+    },
+    {
+      "path": "assets/favicon.png",
+      "sha256": "a4e030697a7571b3e95d31860e4da55d2f98e5e861e2b55e414f45a8556828ba",
+      "bytes": 1129
+    },
+    {
+      "path": "assets/fonts/DMSans-OFL.txt",
+      "sha256": "9af36190332437f5ecd09974de43c1f7c77a310a996cdd8ceb25628b458840e1",
+      "bytes": 4482
+    },
+    {
+      "path": "assets/fonts/DMSans.ttf",
+      "sha256": "8cd08d97e89c24d0aa92edd2f0f4c8ee6195eee9b7c9f154865a58b02f0c1c0d",
+      "bytes": 240164
+    },
+    {
+      "path": "assets/fonts/Manrope-OFL.txt",
+      "sha256": "58172e0c0fac2cda8a37b348164bb55e44b0e69051e557e92b1d3f6910141f7b",
+      "bytes": 4387
+    },
+    {
+      "path": "assets/fonts/Manrope.ttf",
+      "sha256": "3ae11c49db0455a3cc33e37d380f20fdb8c7f8b41dc07625c177e3d87a9d6ae6",
+      "bytes": 164700
+    },
+    {
+      "path": "assets/fonts/NotoNaskhArabic-OFL.txt",
+      "sha256": "a7a5a25eb188bf1cd96982030d53e23c33485c69b1044a562254226857ee13af",
+      "bytes": 4382
+    },
+    {
+      "path": "assets/fonts/NotoNaskhArabic.ttf",
+      "sha256": "67b5a525a661b607971fbd3f96a81b89d3a768e74534fca84f18ac97e6fab72f",
+      "bytes": 307592
+    },
+    {
+      "path": "assets/icon.png",
+      "sha256": "abbfc08865e09c209420c7717d4f33f853cf10661f25f5d1da8e67b2e84c8dda",
+      "bytes": 5639
+    },
+    {
+      "path": "assets/learn/beads.png",
+      "sha256": "b14ae758876dbd230648f4963506006aecc978d83a881d96ca6700bccf83bc37",
+      "bytes": 1961
+    },
+    {
+      "path": "assets/learn/book.png",
+      "sha256": "f883be2f15d5b7574f32036e325024e482312d88d0e96961446313500ab2527d",
+      "bytes": 1097
+    },
+    {
+      "path": "assets/learn/bowl.png",
+      "sha256": "236a84e984a6863fd06aaedaefe23834a0dd4cf1cf39834643c10cebdfa457be",
+      "bytes": 1780
+    },
+    {
+      "path": "assets/learn/cloth.png",
+      "sha256": "20a2bac7bf914beee8a9e3f9a7678cd22132221626ad9a1236255ab5376d76ad",
+      "bytes": 1490
+    },
+    {
+      "path": "assets/learn/compass.png",
+      "sha256": "b8958902d8eefcefa63f5476fe96dbab5aab6fc1dea2bc2c54b8137835646b19",
+      "bytes": 2627
+    },
+    {
+      "path": "assets/learn/drop.png",
+      "sha256": "365d7bd6486971df8aa7496bab57c485546b43e84b64d68e8c30b121f392ad82",
+      "bytes": 2297
+    },
+    {
+      "path": "assets/learn/flower.png",
+      "sha256": "9a9538bb96566ffec8a8dcbf89284e0dcc8ff5ba9ae1ac6e794c4eef0b5a9f07",
+      "bytes": 1740
+    },
+    {
+      "path": "assets/learn/hands.png",
+      "sha256": "f45838f5617becfa7f53de5634566941033aa577c8bbf3e04725015183965850",
+      "bytes": 1911
+    },
+    {
+      "path": "assets/learn/heart.png",
+      "sha256": "5c8e65e12cca04032039c860b95de4c6c0df49494c65f0aea80d66f54a036b33",
+      "bytes": 2277
+    },
+    {
+      "path": "assets/learn/home.png",
+      "sha256": "0f3f5af233455b85ff489b20cb67677e49ac4463118fb86fdecb3cc49cb9376c",
+      "bytes": 1220
+    },
+    {
+      "path": "assets/learn/kaaba.png",
+      "sha256": "b8cdb78e0811a970929b9837a543b8fb90882b0712f9d1472f04764c27f4c82a",
+      "bytes": 1040
+    },
+    {
+      "path": "assets/learn/leaf.png",
+      "sha256": "9b7fe2fdfa4bcb0474496998c8db9ce315a9def0f00f3357f3a42a723c3d4130",
+      "bytes": 2773
+    },
+    {
+      "path": "assets/learn/moon.png",
+      "sha256": "1dfb7185ea8e6762730ac171bc1c5fd329f670e62e26d8e505731a85c18a4246",
+      "bytes": 2314
+    },
+    {
+      "path": "assets/learn/mosque.png",
+      "sha256": "092a68bfee7bdc8e67dfeeb1c54ecdff8720ae9c40c6763aff02268e8557b598",
+      "bytes": 1139
+    },
+    {
+      "path": "assets/learn/night.png",
+      "sha256": "ad781d4f496226899ea1f4f8942c9cdfafd414164e15135c70e9e2a77affc352",
+      "bytes": 2596
+    },
+    {
+      "path": "assets/learn/olive.png",
+      "sha256": "0ed4c5071f331585e2a116357121feb3a875b16473d0e7e64d52050bf108eeac",
+      "bytes": 2287
+    },
+    {
+      "path": "assets/learn/people.png",
+      "sha256": "c85de79f9917ac416be9af6a0b07e216ba6cd3a5d81523a30267058119a5ec93",
+      "bytes": 2367
+    },
+    {
+      "path": "assets/learn/prayer.png",
+      "sha256": "a3eb9845778f1fac51fcd43672c19cae8fcc9de0ea28dd3cbb990aac4a3e413a",
+      "bytes": 1138
+    },
+    {
+      "path": "assets/learn/rain.png",
+      "sha256": "7fc94424211e9b5680d8177437cbfec1cadf6acdd88478db0c1f38978d6e5581",
+      "bytes": 1849
+    },
+    {
+      "path": "assets/learn/shield.png",
+      "sha256": "f39a69db4559c14da76df77efde05990e8e505b7bdd8808bca2f25d3177c7c00",
+      "bytes": 2006
+    },
+    {
+      "path": "assets/learn/sparkle.png",
+      "sha256": "8625103ea4bcf97f35a71049832656917de873dcbaabe9e662151a5ae623a33d",
+      "bytes": 1972
+    },
+    {
+      "path": "assets/learn/star.png",
+      "sha256": "b0e5b0c9df66efbb8ca64500aff8255cc13f08219d2fe6c6056962e47b12e627",
+      "bytes": 1781
+    },
+    {
+      "path": "assets/learn/stars.png",
+      "sha256": "ec5008968281a615ed5c7c3e8f4c1003c76536943a6b3cac519528cb8b095cc9",
+      "bytes": 1085
+    },
+    {
+      "path": "assets/learn/sun.png",
+      "sha256": "783270616806dd40da1066077ab0869a75abb64e0de409a9423b771badd42b92",
+      "bytes": 1410
+    },
+    {
+      "path": "assets/learn/sunrise.png",
+      "sha256": "2dbab71e8574783754e819701b54d21665c6b22b5be7a2da648bd566f45fb2a2",
+      "bytes": 1347
+    },
+    {
+      "path": "assets/learn/travel.png",
+      "sha256": "b91487fef52fc34ba899def208d5061337395cce0339926e772110cfaf606856",
+      "bytes": 1982
+    },
+    {
+      "path": "assets/splash-icon.png",
+      "sha256": "5f4c0a732b6325bf4071d9124d2ae67e037cb24fcc9c482ef82bea742109a3b8",
+      "bytes": 17547
+    },
+    {
+      "path": "babel.config.js",
+      "sha256": "4b96981e76f4da97464e553a3af2c16fbb8e2da6d8a1983246087ed5a0e6afa8",
+      "bytes": 101
+    },
+    {
+      "path": "docs/ARCHITECTURE.md",
+      "sha256": "bf5e3935233577b02c6d46ee14feba1b70f6135d9dc587ad1244c186a3ea6bcd",
+      "bytes": 3594
+    },
+    {
+      "path": "docs/B00_BASELINE.md",
+      "sha256": "db28c6eae4c810bf9e8bbbd051b63f2ed4ec0c7ec701596be808157860a47029",
+      "bytes": 2712
+    },
+    {
+      "path": "docs/B00_DEVICE_VERIFICATION.md",
+      "sha256": "4cd1396cf442b2d40e9edbdc6d0c48cca41a327c95600cf710c382dd7cf3cc5d",
+      "bytes": 7674
+    },
+    {
+      "path": "docs/B00_VALIDATION.json",
+      "sha256": "a845570d8214b8930be3408866c605d541082611ce308e07675f121c6d04a4df",
+      "bytes": 5880
+    },
+    {
+      "path": "docs/B00_VISUAL_METRICS.json",
+      "sha256": "6244bd4618f17a52bccb68de049aa26da1508c2571ee7fd8ff4fa2f90c9096db",
+      "bytes": 1643
+    },
+    {
+      "path": "docs/HOME_DATE_BEHAVIOR.md",
+      "sha256": "9d23abb88ca916ec47aa2f91f35b68af60126ab6387ceb4eed38c7836e186ae6",
+      "bytes": 1889
+    },
+    {
+      "path": "docs/NAVIGATION_AND_DHIKR.md",
+      "sha256": "669774e69fb0685c27d94c04293d42c34242327a3d26885c2936514f3163768c",
+      "bytes": 2363
+    },
+    {
+      "path": "docs/QURAN_RENDERING_VERIFICATION.md",
+      "sha256": "332563fb4868b54b4eb791a87c428c4dede118a072352fcda22838cb40cda471",
+      "bytes": 2719
+    },
+    {
+      "path": "docs/QURAN_UI_VERIFICATION.md",
+      "sha256": "b3c7e03f114f140bd757c8922150038e54d2b021b04a2d54c45dc9704d69dfbe",
+      "bytes": 4942
+    },
+    {
+      "path": "docs/VISUAL_REFERENCE.json",
+      "sha256": "a8edb14826422a226c59532c10a261eb0d020ff41d0305e8525c7447e0bbb360",
+      "bytes": 3092
+    },
+    {
+      "path": "docs/design-reference/home-dark-approved.png",
+      "sha256": "813dac1e4c01ff67020c3fc53a85ba027bc2ccd99f177567239a9f8cd2f07275",
+      "bytes": 799852
+    },
+    {
+      "path": "docs/design-reference/home-light-approved.png",
+      "sha256": "f4f74dad2a0595019f0714d0a545c5df5147af206c8413ec1f9dabb4ef621f8e",
+      "bytes": 762148
+    },
+    {
+      "path": "index.ts",
+      "sha256": "3c43b23188fc030bc97a0c5832541557b8255768287b198c749727224c511ab8",
+      "bytes": 28
+    },
+    {
+      "path": "metro.config.js",
+      "sha256": "47fdc7d03780e54061201deb30e1c90f7e0ed44e9c76d36d8aaa309d692a400d",
+      "bytes": 370
+    },
+    {
+      "path": "modules/barakah-quran-text/android/build.gradle",
+      "sha256": "54e27b231fb4d414d0594053032469020092d781a514c1b22c9b0c2ca603ea0c",
+      "bytes": 163
+    },
+    {
+      "path": "modules/barakah-quran-text/android/src/main/AndroidManifest.xml",
+      "sha256": "350a8990ece62ce02051a665a466f72d8638e0e83bc4ce465d13294006c62576",
+      "bytes": 71
+    },
+    {
+      "path": "modules/barakah-quran-text/android/src/main/assets/barakah-quran/NotoNaskhArabic.ttf",
+      "sha256": "67b5a525a661b607971fbd3f96a81b89d3a768e74534fca84f18ac97e6fab72f",
+      "bytes": 307592
+    },
+    {
+      "path": "modules/barakah-quran-text/android/src/main/assets/barakah-quran/OFL.txt",
+      "sha256": "a7a5a25eb188bf1cd96982030d53e23c33485c69b1044a562254226857ee13af",
+      "bytes": 4382
+    },
+    {
+      "path": "modules/barakah-quran-text/android/src/main/java/expo/modules/barakahquran/BarakahQuranTextModule.kt",
+      "sha256": "1c8dbeacc92cb02295b00fca86d3267cf6ff9f57b81ec52a4b6d0748742a7e73",
+      "bytes": 7020
+    },
+    {
+      "path": "modules/barakah-quran-text/android/src/main/java/expo/modules/barakahquran/MilestonePosterRenderer.kt",
+      "sha256": "1a1adc9b06e4b64640f78420984e55fb96ed1c2e429102799d49314c6687a5a2",
+      "bytes": 3782
+    },
+    {
+      "path": "modules/barakah-quran-text/expo-module.config.json",
+      "sha256": "5d1e0e0cb4120a1b3d035858f148d1bd52b2dd1fb99ff66db962b10cdbcaec96",
+      "bytes": 100
+    },
+    {
+      "path": "package.json",
+      "sha256": "535af48e1b9d89e5a76e21cdad859292821084a1449248b27a0535cd80cc6208",
+      "bytes": 1540
+    },
+    {
+      "path": "plugins/windows-native-build-fixes.gradle",
+      "sha256": "0ef433935d114a8e4f8cd1b90e6e8c83f9864d85b65b7f96c8cfdc917087f80c",
+      "bytes": 4366
+    },
+    {
+      "path": "plugins/withWindowsNativeBuildFixes.js",
+      "sha256": "b3afb644ce03f21713939c51e547ceb9cf9141280f827cc2858dc52617403d68",
+      "bytes": 10110
+    },
+    {
+      "path": "pnpm-lock.yaml",
+      "sha256": "8aa591f649163350b80cf9657800954848ef8a4aab3160eac39a26d27c7ed7a0",
+      "bytes": 353062
+    },
+    {
+      "path": "pnpm-workspace.yaml",
+      "sha256": "84dc2c7a39a2fcb9fc81929a0d624bfa17af05eb912c28d197d659c76de26607",
+      "bytes": 329
+    },
+    {
+      "path": "scripts/create-barakah-icon.cjs",
+      "sha256": "dbe991902317d88afcd2fdf3f30a392e84259dde7a12abf12be52eaa7c838c1b",
+      "bytes": 2609
+    },
+    {
+      "path": "scripts/run-android.js",
+      "sha256": "cf8914344bd612a43c34f97132019e0b15bb9dc263c978d63341e7836f1417f5",
+      "bytes": 4500
+    },
+    {
+      "path": "src/components/ScrollTools.tsx",
+      "sha256": "b340bbbf59c4c9370193afddb515954e6f246b20414a35ab4e12eef0e6752f5f",
+      "bytes": 2305
+    },
+    {
+      "path": "src/components/WebsiteUI.tsx",
+      "sha256": "1acfd11443575639283aa4836763655bc763f0b531d87eff32b7c5c778086696",
+      "bytes": 6067
+    },
+    {
+      "path": "src/components/ui.tsx",
+      "sha256": "38a108e8b8632f3bdee4c4d1c21d5941f87ca85591ae36ec6474172d55ae5faa",
+      "bytes": 5368
+    },
+    {
+      "path": "src/features/habits/HabitEditor.tsx",
+      "sha256": "574d574ac99db60fc1c936a7ef70cefdd08edff82e52eca9db376fd0d59974a3",
+      "bytes": 10970
+    },
+    {
+      "path": "src/features/habits/HabitUI.tsx",
+      "sha256": "5e6e4b9cabaf1eddd6cfddd64dc507061526853864da821f3fc044734c00fe6f",
+      "bytes": 2156
+    },
+    {
+      "path": "src/features/habits/HabitsScreen.tsx",
+      "sha256": "ba6d1b41e532bf6a5e808d477caec3ec76a0712e592e47eb9232a97cf2f97fc9",
+      "bytes": 9165
+    },
+    {
+      "path": "src/features/home/DailyTasbeeh.tsx",
+      "sha256": "540f8332988deb45d447b352c37c27af62e952c2c21e8d01e98857d44dde38a7",
+      "bytes": 9047
+    },
+    {
+      "path": "src/features/home/HomeComponents.tsx",
+      "sha256": "ae8c621226c861c41cf2c2832dfeeaf71d29427d48f5f93e2e31d475ee6d7142",
+      "bytes": 5195
+    },
+    {
+      "path": "src/features/home/HomeScreen.tsx",
+      "sha256": "49597a114f46bec46e6a2897450fb8a661bee47705325a499d4dc9b83465cab7",
+      "bytes": 12310
+    },
+    {
+      "path": "src/features/home/homeData.ts",
+      "sha256": "3c2e547d528aed9bac2d6c596fb274fc6e84d337c17cd8d220f6ca33f13d4155",
+      "bytes": 3582
+    },
+    {
+      "path": "src/features/home/tasbeehData.ts",
+      "sha256": "72aa307529cf89e71d5a03b7ee4a345db35c24ff85b1df785ef96ae2815e33bc",
+      "bytes": 3681
+    },
+    {
+      "path": "src/features/home/useHomeDay.ts",
+      "sha256": "12df976982ab7f21e077c27ed5c09047d8d6a6a75bd5721988a506c5a973ca8d",
+      "bytes": 1026
+    },
+    {
+      "path": "src/features/learn/CounterRing.tsx",
+      "sha256": "a23e1614b8c6d7004bbf81e5bf3b1ee3052aa4c608549149fb481e607d3a7c9f",
+      "bytes": 1170
+    },
+    {
+      "path": "src/features/learn/DhikrDayHistory.tsx",
+      "sha256": "4e8ad37c3c8a8eab50aefe66f821bfe4095e1a042966c394a6ce8ac49a8d6e03",
+      "bytes": 3358
+    },
+    {
+      "path": "src/features/learn/DhikrSection.tsx",
+      "sha256": "577c317c13cfa573ac1929c56c77e3cd441a1369830661203f69d5f7e237ca80",
+      "bytes": 6490
+    },
+    {
+      "path": "src/features/learn/DuaSection.tsx",
+      "sha256": "31108519101855da2c172ac48c6e90d519daf9390466babdca1309611a720904",
+      "bytes": 8355
+    },
+    {
+      "path": "src/features/learn/LearnAudio.tsx",
+      "sha256": "e1d3f806ebf9e8261d0ee694739b74d5ff9eb9404b60b1babf22dc7bc5a44b19",
+      "bytes": 2604
+    },
+    {
+      "path": "src/features/learn/LearnHub.tsx",
+      "sha256": "8a2086f32bcb64e24d75bff9b9c388e8393d705bcc0ee5db15186181fc827327",
+      "bytes": 2891
+    },
+    {
+      "path": "src/features/learn/LearnScreen.tsx",
+      "sha256": "4f912111f0963dff99b8883dc72957fbcc1288db9d7a2e188e61fec7989078c6",
+      "bytes": 3999
+    },
+    {
+      "path": "src/features/learn/LearnUI.tsx",
+      "sha256": "6e989e43344f34714c179bec28f80cfb103bbb9b6a884ff03b3cca69824720a4",
+      "bytes": 6533
+    },
+    {
+      "path": "src/features/learn/NotesSection.tsx",
+      "sha256": "43666c80237e042a79527872f80f66126a547da258770b9bd38b997d6e66674e",
+      "bytes": 4386
+    },
+    {
+      "path": "src/features/learn/PropheticSection.tsx",
+      "sha256": "c11b717a5fa0f76363f2bd04119aa74acae55360be9ec1dd326df6b68e421558",
+      "bytes": 4238
+    },
+    {
+      "path": "src/features/learn/library.ts",
+      "sha256": "7a651298b02b9c1cc3657f39ae2b46e4e1a45261766bd71e19707f363dabbac7",
+      "bytes": 5821
+    },
+    {
+      "path": "src/features/profile/AnalyticsScreen.tsx",
+      "sha256": "6942be92c83ab69fdb3d91104589fd9e255f98187ecd28b1985a43adf5fdff5b",
+      "bytes": 7647
+    },
+    {
+      "path": "src/features/profile/ProfileControls.tsx",
+      "sha256": "f8bdd9502a650019335e2db65f3656666e5446dd613583252ff2ad798b138b6a",
+      "bytes": 4342
+    },
+    {
+      "path": "src/features/profile/ProfileScreen.tsx",
+      "sha256": "970d26d3779bf33b9c403ca96dc6cf562f49a5207db6598053ebd33f74699626",
+      "bytes": 8251
+    },
+    {
+      "path": "src/features/profile/profileData.ts",
+      "sha256": "98f939ba53fc614a8c6a8efc869ba4e4ae2f0a6a537a7159e1518d0f13d75e6e",
+      "bytes": 2034
+    },
+    {
+      "path": "src/features/quran/QuranAudioControls.tsx",
+      "sha256": "c24f7296c6e941533576e1b418617e69880070dc94ab6dee6009b0f1f02d6db7",
+      "bytes": 2220
+    },
+    {
+      "path": "src/features/quran/QuranSelect.tsx",
+      "sha256": "6deb914dcb8b0341b85aeb247d3c0a5f79e78106959252893cd804ec5feee497",
+      "bytes": 3273
+    },
+    {
+      "path": "src/features/quran/QuranTafsir.tsx",
+      "sha256": "ee413125829a89da3f993e7bca4fb98895fdf34a4bd3299a6ec3a76acece2953",
+      "bytes": 5150
+    },
+    {
+      "path": "src/features/quran/QuranText.tsx",
+      "sha256": "833838426ecb242c0beb2f6a739da3b20795971a2302c1fbfbb517f8922173bf",
+      "bytes": 2861
+    },
+    {
+      "path": "src/features/quran/QuranToolbar.tsx",
+      "sha256": "65e701c8b8783763093acbc73735652e0bd766572c13376feddbcaa61dfe89bc",
+      "bytes": 5421
+    },
+    {
+      "path": "src/features/quran/readingDocument.ts",
+      "sha256": "210fd4a9e77df4457673e0e92d8ee295e0513896c1edc6a3d0ca1fa292e9a035",
+      "bytes": 1808
+    },
+    {
+      "path": "src/features/quran/readingWords.ts",
+      "sha256": "f6d58adbfcb771f4b82961ddec6eb71e54b894c02ecc1abc4091257de7f8d21c",
+      "bytes": 905
+    },
+    {
+      "path": "src/features/quran/surahSearch.ts",
+      "sha256": "9739dc3848d3cc77fb1c5de19bd62347cd350a9a8ed9e4782c2ce930cf4bd0ac",
+      "bytes": 1873
+    },
+    {
+      "path": "src/features/quran/useQuranColors.ts",
+      "sha256": "fd7c56498454e9778ddb197bb12a2cfcf3f77428ddf8cf2a2769f47231aacb4e",
+      "bytes": 357
+    },
+    {
+      "path": "src/features/rewards/RewardsScreen.tsx",
+      "sha256": "76f4fbe07602c99b97e64d221a39e1cb6193cb1e06975acad9e8da91e3eef919",
+      "bytes": 9554
+    },
+    {
+      "path": "src/features/rewards/rewardsData.ts",
+      "sha256": "0de664099d42afc47afca4241fcab40a2190d84c34b2375c78f205bff7e0cbfd",
+      "bytes": 1528
+    },
+    {
+      "path": "src/services/localDatabase.ts",
+      "sha256": "60b5f345518aa92bd009bd67f872658ad6dd0d53dcca21cbb3b3b830c071b759",
+      "bytes": 1542
+    },
+    {
+      "path": "src/services/prayerTimes.ts",
+      "sha256": "60dc0a992ee3eeb683c7cfd46d1c20eeadc4910ab5d83aa5f608158587c13ffb",
+      "bytes": 858
+    },
+    {
+      "path": "src/services/supabase.ts",
+      "sha256": "4bc6b273af8ea3b42f233bb88a004598d4cb5491e0dd55ce9ac820becd460980",
+      "bytes": 1026
+    },
+    {
+      "path": "src/services/trackerPatch.ts",
+      "sha256": "21e0897b1358208e0b7a62fe6403a08d6a1663b44fbb6c84fd1e55c952833fb8",
+      "bytes": 1779
+    },
+    {
+      "path": "src/services/trackerRepository.ts",
+      "sha256": "df7dba313c7e5e1016210e547fd8c41389770c9867c081b365d3d7c043a6a560",
+      "bytes": 4072
+    },
+    {
+      "path": "src/state/AppProvider.tsx",
+      "sha256": "a8fd593d3602246451dee9eb54ff1962194a683c2188c39dcd6399ab0f540ad3",
+      "bytes": 7718
+    },
+    {
+      "path": "src/theme/colors.ts",
+      "sha256": "2a3d56c5003b89069ddf4fc44f5ecae3a518dd64472424ac34f5fbe92ed58f49",
+      "bytes": 559
+    },
+    {
+      "path": "src/types/tracker.ts",
+      "sha256": "b9d25c18665da4d95e76c7c14aed0d5bc839ac71957b61c2214556caede5c747",
+      "bytes": 4636
+    },
+    {
+      "path": "src/utils/dates.ts",
+      "sha256": "139792054724fa89976dde4163d6bf31b07fb1e0ec434c808ffb04956c501b7e",
+      "bytes": 716
+    },
+    {
+      "path": "src/utils/tajweed.ts",
+      "sha256": "0c7c11be854664aa80e9b10ab086e80b1e035a935402cecba77cb921af988297",
+      "bytes": 1022
+    },
+    {
+      "path": "tests/homeData.test.ts",
+      "sha256": "a73cdfd5f0237f695c7729b42c1256332581b746d03d826359bf7ce4fd654ba7",
+      "bytes": 1986
+    },
+    {
+      "path": "tests/learnLayout.test.tsx",
+      "sha256": "78856fed2207b5569bc51ee9fb614ee469c5aa303a6fcf82e90f759efbe81d76",
+      "bytes": 6835
+    },
+    {
+      "path": "tests/learnLibrary.test.ts",
+      "sha256": "a1c46ffd4119966d32548ac05bd96b4afb7a6aecd6922d55d75476432cd4c726",
+      "bytes": 3979
+    },
+    {
+      "path": "tests/mounted.tsx",
+      "sha256": "ea41839b77696c313a95ca4952e01b41d3ceb6a41a905f7c2e799577a2fc2d08",
+      "bytes": 261
+    },
+    {
+      "path": "tests/profileInteractions.test.tsx",
+      "sha256": "500fe42d2e7bc8acf8d6a4c53424b2d841d4a66087bc44ca225262bf1245ab88",
+      "bytes": 4399
+    },
+    {
+      "path": "tests/quranTafsirLayout.test.tsx",
+      "sha256": "563f39513e865b9b7e56795f6ec6f79815e3c40686885df673539d16ad93b2c8",
+      "bytes": 2267
+    },
+    {
+      "path": "tests/readingDocument.test.ts",
+      "sha256": "467f7e48f1718d7f6b824dbe65131bc0c8dfb5a14d8f02b1835d4ad3b093d5a5",
+      "bytes": 2304
+    },
+    {
+      "path": "tests/readingWords.test.ts",
+      "sha256": "6265e6103efdcfe102a41364185bb84ceabcd06698b72b29c1b8c064395fc28e",
+      "bytes": 1621
+    },
+    {
+      "path": "tests/rewardsProfileData.test.ts",
+      "sha256": "260bb99795338f38db408e096a2cb55200bb3c634ea1612d94510dcfc0051fcf",
+      "bytes": 4153
+    },
+    {
+      "path": "tests/sharedTracker.test.ts",
+      "sha256": "f726af5568d97bb9fc3b573c55e21899b45532420372834e3929b627ee61fb20",
+      "bytes": 1568
+    },
+    {
+      "path": "tests/surahSearch.test.ts",
+      "sha256": "ffbe1bed257fda1e371f853bb1651a7e408bebaad1e38c61b1e532b4122b232f",
+      "bytes": 1060
+    },
+    {
+      "path": "tests/tajweed.test.ts",
+      "sha256": "04c49d2f193e87e29644d7586f8f99a8e35f5ab7ceaf339748b69bd9ce109810",
+      "bytes": 1178
+    },
+    {
+      "path": "tests/tasbeehBaseline.test.ts",
+      "sha256": "d66203a3b7f7d2d3e80d0ce02861814671b9e248542137eac1fc719413f8b44d",
+      "bytes": 2224
+    },
+    {
+      "path": "tests/trackerPatch.test.ts",
+      "sha256": "484389f1f703169b6db6e73043090a8dadf94ab1d2ea99c8ffcc4d1ff19c1b6e",
+      "bytes": 1536
+    },
+    {
+      "path": "tsconfig.json",
+      "sha256": "f39381b61fcb504f349ed870fe745e0104544f707983ec4ef0533e8bf435848a",
+      "bytes": 367
+    }
+  ],
+  "excludes": "self manifest, generated host/builds, dependencies, keys, Git history and private device evidence",
+  "credentialScan": "limited private-key/sb_secret patterns; not a comprehensive audit"
+}

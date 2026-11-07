@@ -1,0 +1,147 @@
+{
+  "status": "B00-H installed and inspected live on Samsung Galaxy Z Flip 6 in both themes. Backdrop sizing corrected. Pixel-perfect parity is not claimed; B01 server synchronization remains inactive.",
+  "currentImplementation": {
+    "home": "src/features/home/HomeScreen.tsx",
+    "palette": "src/theme/colors.ts",
+    "fonts": [
+      "Manrope",
+      "DM Sans",
+      "Noto Naskh Arabic"
+    ],
+    "themes": {
+      "light": {
+        "background": "#FAFAF7",
+        "sage": "#274A3B"
+      },
+      "dark": {
+        "background": "#111813",
+        "panel": "#19221C",
+        "text": "#E8EEE5"
+      }
+    }
+  },
+  "navigation": {
+    "tabs": [
+      "Home",
+      "Quran",
+      "Learn",
+      "Rewards",
+      "Profile"
+    ],
+    "habits": "Home to root /habits",
+    "analytics": "nested Profile",
+    "reselect": "scroll to top; preserve nested view"
+  },
+  "approvedDescription": [
+    "warm ivory / deep forest green",
+    "personalized greeting",
+    "small geometric header streak badge",
+    "mosque contextual prayer card",
+    "compact timetable",
+    "daily intentions",
+    "two horizontal Quran/dhikr continuation cards",
+    "Hadith preview",
+    "daily reflection",
+    "five tabs"
+  ],
+  "knownMismatch": "Original isolated mosque artwork/editorial font unavailable. Vector reconstruction and cumulative section spacing differ. New native visual comparison remains pending.",
+  "screenshots": {
+    "light": "docs/b00-device-private/home-light-top.png",
+    "dark": "docs/b00-device-private/home-dark-top.png",
+    "scope": "Historical B00 native captures only, not B00-H screenshots; intentionally private/excluded."
+  },
+  "requiredEvidence": [
+    "Review B00-H web comparisons and reconstruction/spacing differences",
+    "New approved-install native captures on 360dp/Galaxy Z Flip 6 and larger screens in both themes",
+    "Real larger-text, TalkBack, fold/unfold, safe-area and keyboard validation"
+  ],
+  "pixelApproval": false,
+  "approvedReferences": {
+    "light": {
+      "path": "docs/design-reference/home-light-approved.png",
+      "sha256": "f4f74dad2a0595019f0714d0a545c5df5147af206c8413ec1f9dabb4ef621f8e",
+      "width": 768,
+      "height": 1404,
+      "authority": "User supplied and explicitly approved on 2026-10-24; registered during 2026-10-25 session"
+    },
+    "dark": {
+      "path": "docs/design-reference/home-dark-approved.png",
+      "sha256": "813dac1e4c01ff67020c3fc53a85ba027bc2ccd99f177567239a9f8cd2f07275",
+      "width": 768,
+      "height": 1404,
+      "authority": "User supplied and explicitly approved on 2026-10-24; registered during 2026-10-25 session"
+    }
+  },
+  "referenceApproved": true,
+  "illustrativeData": "Names, dates, Hijri date, prayer times, streak/counts and content in the design are examples, not production fixtures. Preserve real account/date/provider values; do not hardcode them. The reference weekday label is illustrative and is not a calendar specification.",
+  "comparisonMethod": "Viewed original files and live screenshots; approximately cropped reference phone frame and normalized to 360px width for side-by-side inspection. No global pixel-error score: mockup geometry, gradients, content and system chrome differ.",
+  "baselineKnownMismatch": "Historical baseline had an oversized streak banner and generic artwork; B00-H source now replaces these. See current refinement report for remaining visual discrepancies.",
+  "homeRedesign": {
+    "milestone": "B00-H",
+    "date": "2026-10-25",
+    "report": "docs/B00_HOME_REDESIGN_IMPLEMENTATION.md",
+    "canonicalReport": "C:/Users/wasif/OneDrive/Documents/ChatGPT/habit tracker/docs/B00_HOME_REDESIGN_IMPLEMENTATION.md",
+    "webEvidence": "C:/Users/wasif/OneDrive/Documents/ChatGPT/habit tracker/docs/home-redesign-evidence",
+    "nativeScreenshotVerification": "Captured live light/dark on Samsung SM-F741B; actual account data; see docs/B00_HOME_DEVICE_VERIFICATION.md",
+    "scopedTheme": "src/features/home/homeTheme.ts",
+    "automated": {
+      "nativeTests": 107,
+      "nativeSuites": 19,
+      "webTests": 35,
+      "isolatedDatabaseTests": 12,
+      "browserFixtureCases": 8,
+      "androidJavaScriptExport": "passed; no APK"
+    }
+  },
+  "artworkRefinement": {
+    "date": "2026-10-25",
+    "report": "docs/B00_HOME_ARTWORK_REFINEMENT.md",
+    "webEvidence": "C:/Users/wasif/OneDrive/Documents/ChatGPT/habit tracker/docs/home-refinement-evidence",
+    "assetManifest": "assets/home/artwork/ASSET_MANIFEST.json",
+    "pixelParityVerified": false,
+    "nativeScreenshotVerification": "Captured live light/dark on Samsung SM-F741B; actual account data; see docs/B00_HOME_DEVICE_VERIFICATION.md",
+    "reconstructedSourceLayers": true,
+    "remainingDifferences": "Painted texture, raster-derived stroke gaps, typography and native rendering require further visual sign-off."
+  },
+  "connectedDeviceValidation": {
+    "date": "2026-10-25",
+    "report": "docs/B00_HOME_DEVICE_VERIFICATION.md",
+    "device": "Samsung Galaxy Z Flip 6 SM-F741B",
+    "installed": true,
+    "nativeTestsPassed": 107,
+    "pixelParityVerified": false,
+    "serverSync": "B01 upgrade inactive; pending edits local",
+    "apkSha256": "641a9c7d8a0b98b6f7ea64809164b762e30b622bbcb8581978dc258b8b32ae08"
+  },
+  "aestheticRefinement": {
+    "date": "2026-10-25",
+    "report": "docs/HOME_AESTHETIC_REFINEMENT.md",
+    "direction": "User-authorized calmer typography, smaller icons, softer contrast and restrained reconstructed ornaments; current layout preserved",
+    "nativeTests": 109,
+    "nativeSuites": 20,
+    "webTests": 35,
+    "browserCases": 8,
+    "installedDevice": "Samsung Galaxy Z Flip 6 SM-F741B",
+    "lightDarkInspected": true,
+    "pixelParityVerified": false,
+    "apkSha256": "D87D7E986995EC37CE500CA2536D10240051FB11BC4F17117198FD3637A7BB65",
+    "serverSync": "B01 server upgrade remains inactive; no production changes"
+  },
+  "comfortAndCalendar": {
+    "date": "2026-10-25",
+    "report": "docs/HOME_COMFORT_AND_CALENDAR.md",
+    "nativeTests": 115,
+    "nativeSuites": 21,
+    "webTests": 37,
+    "browserCases": 8,
+    "device": "Samsung Galaxy Z Flip 6 SM-F741B",
+    "installed": true,
+    "lightDarkInspected": true,
+    "calendarPreferenceChangedDuringLiveCheck": false,
+    "pixelParityVerified": false,
+    "apkSha256": "0BA3FC8A1FC930589B4D34FAE3604D647D3049B018B178C4ECB1EE7A846CCCD6",
+    "scope": "Roomier Home, full Hijri month, local calendar adjustment, Arabic honorific, seconds countdown and five-minute NOW",
+    "iconsChanged": false,
+    "serverSync": "B01 production upgrade remains inactive; no migration applied"
+  }
+}

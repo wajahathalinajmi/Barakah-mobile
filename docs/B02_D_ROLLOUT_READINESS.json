@@ -1,0 +1,52 @@
+{
+  "date": "2026-10-26",
+  "status": "LOCAL_VALIDATION_COMPLETE_LIVE_ACCEPTANCE_PENDING",
+  "closedBetaReady": false,
+  "productionReady": false,
+  "spiritualJourneyEnabledReleaseDefault": false,
+  "checks": {
+    "nativeTypecheck": "PASS",
+    "nativeJest": {
+      "status": "PASS",
+      "tests": 334,
+      "suites": 33
+    },
+    "websiteNode": {
+      "status": "PASS",
+      "tests": 59
+    },
+    "isolatedDatabase": {
+      "status": "PASS",
+      "tests": 12,
+      "realSupabaseVerified": false
+    },
+    "browserFixtures": {
+      "status": "PASS",
+      "cases": 24,
+      "scenarios": [
+        "morning",
+        "evening",
+        "provider-outage"
+      ]
+    },
+    "androidHermesExport": "PASS",
+    "androidReleaseBuild": "PASS",
+    "apkSignature": "PASS",
+    "deviceInstallation": "PASS_DEFAULT_OFF_UPDATE",
+    "enabledNativeLiveQA": "PENDING_ISOLATED_TEST_SETUP",
+    "talkBack": "PENDING",
+    "deployedSupabaseCrossDevice": "PENDING_AUTHORIZED_TEST_ENVIRONMENT",
+    "existingManifestPermissionReview": "PENDING_SEPARATE_CHANGE",
+    "deviceBaselineSmoke": "PASS_HOME_PROFILE_DARK_THEME_ONLY"
+  },
+  "productionDataModified": false,
+  "productionMigrationApplied": false,
+  "deployed": false,
+  "installed": true,
+  "nextActions": [
+    "Provide authorized isolated Supabase/test-account environment and validate B01 server contract",
+    "Validate enabled Android flows, font scaling and TalkBack in isolated QA",
+    "Review existing Android microphone/overlay/storage permissions",
+    "Obtain explicit beta activation/release approval"
+  ]
+}

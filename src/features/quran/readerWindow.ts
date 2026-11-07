@@ -1,0 +1,2 @@
+export const VERSE_WINDOW=20;
+export function verseWindow(length:number,start:number){const total=Math.max(0,Math.trunc(length));const from=total?Math.max(0,Math.min(total-1,Number.isFinite(start)?Math.trunc(start):0)):0;return {start:from,end:Math.min(total,from+VERSE_WINDOW),previous:Math.max(0,from-VERSE_WINDOW),next:Math.min(Math.max(0,total-1),from+VERSE_WINDOW),hasPrevious:from>0,hasNext:from+VERSE_WINDOW<total};}

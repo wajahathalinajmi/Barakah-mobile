@@ -1,0 +1,18 @@
+import { journeyRelease, resolveJourneyFlag, type FlagInput, type JourneyRelease } from '../src/config/featureFlags';
+const now=1800000000000;
+const base=():FlagInput=>({session:{expires_at:now/1000+3600,user:{id:'a',app_metadata:{barakahJourney:{ownerId:'a',enabled:true,verifiedAt:now-1000,expiresAt:now+3600000}}}},ownerId:'a',ready:true,now,optedIn:true,supported:true});
+const beta:JourneyRelease={policy:'test-accounts',developmentOverride:false};
+test('shipped production policy is off and frozen',()=>{expect(journeyRelease).toEqual({policy:'off',developmentOverride:false});expect(Object.isFrozen(journeyRelease)).toBe(true);expect(resolveJourneyFlag(base()).spiritualJourneyEnabled).toBe(false);});
+test.each(['off','invalid'])('unknown/off policy %s fails closed',policy=>expect(resolveJourneyFlag(base(),{policy:policy as JourneyRelease['policy'],developmentOverride:true}).eligible).toBe(false));
+test('eligible and opted-in are distinct',()=>{expect(resolveJourneyFlag({...base(),optedIn:false},beta)).toEqual({eligible:true,spiritualJourneyEnabled:false});expect(resolveJourneyFlag(base(),beta).spiritualJourneyEnabled).toBe(true);});
+test.each([{ready:false},{supported:false},{ownerId:'b'},{session:null},{now:NaN}])('auth readiness fails closed %j',patch=>expect(resolveJourneyFlag({...base(),...patch},beta).eligible).toBe(false));
+test.each([undefined,NaN,now/1000,now/1000-1])('expired/missing session %s denied',expires_at=>{const input=base();input.session!.expires_at=expires_at;expect(resolveJourneyFlag(input,beta).eligible).toBe(false);});
+test.each([{ownerId:'b'},{enabled:false},{verifiedAt:now+1},{expiresAt:now},{expiresAt:now+86400001},{verifiedAt:NaN},{expiresAt:Infinity}])('invalid admin grant %j denied',patch=>{const input=base();Object.assign(input.session!.user.app_metadata!.barakahJourney as object,patch);expect(resolveJourneyFlag(input,beta).eligible).toBe(false);});
+test('user-editable metadata cannot grant beta access',()=>{const input=base();input.session!.user.app_metadata={};(input.session!.user as any).user_metadata={barakahJourney:{enabled:true}};expect(resolveJourneyFlag(input,beta).eligible).toBe(false);});
+test.each([false,true])('development override requires development runtime (%s)',runtime=>{const input={...base(),developmentRuntime:runtime};expect(resolveJourneyFlag(input,{policy:'development',developmentOverride:true}).eligible).toBe(runtime);expect(resolveJourneyFlag(input,{policy:'development',developmentOverride:false}).eligible).toBe(false);});
+test('rollback never mutates user data and reenabling respects opt-in',()=>{const input=base(),before=JSON.stringify(input);expect(resolveJourneyFlag(input,beta).spiritualJourneyEnabled).toBe(true);expect(resolveJourneyFlag(input).spiritualJourneyEnabled).toBe(false);expect(JSON.stringify(input)).toBe(before);expect(resolveJourneyFlag(input,beta).spiritualJourneyEnabled).toBe(true);});
+test('offline same cached valid session/grant produces deterministic decision; expiry closes it',()=>{const input=base();expect(resolveJourneyFlag(input,beta)).toEqual(resolveJourneyFlag(JSON.parse(JSON.stringify(input)),beta));expect(resolveJourneyFlag({...input,now:now+3600000},beta).eligible).toBe(false);});
+
+
+test.each([null,undefined,{}, {session:{}},{session:{user:null}},{...base(),ready:'false'},{...base(),supported:'false'}])('malformed JS/browser input fails closed without throwing: %j',input=>{expect(resolveJourneyFlag(input as unknown as FlagInput,beta)).toEqual({eligible:false,spiritualJourneyEnabled:false});});
+test('malformed release config fails closed',()=>expect(resolveJourneyFlag(base(),null as unknown as JourneyRelease).eligible).toBe(false));

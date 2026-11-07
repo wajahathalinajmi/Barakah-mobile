@@ -1,0 +1,26 @@
+[
+  {
+    "file": "app/(tabs)/quran.tsx",
+    "matchesExistingBaseline": true
+  },
+  {
+    "file": "src/features/quran/readerWindow.ts",
+    "matchesExistingBaseline": true
+  },
+  {
+    "file": "src/services/quranResources.ts",
+    "matchesExistingBaseline": true
+  },
+  {
+    "file": "src/services/noteDrafts.ts",
+    "matchesExistingBaseline": true
+  },
+  {
+    "file": "src/state/AppProvider.tsx",
+    "matchesExistingBaseline": true
+  },
+  {
+    "file": "src/features/learn/NotesSection.tsx",
+    "matchesExistingBaseline": true
+  }
+]

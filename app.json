@@ -1,0 +1,56 @@
+{
+  "expo": {
+    "name": "Barakah",
+    "slug": "barakah-mobile",
+    "scheme": "barakah",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "icon": "./assets/icon.png",
+    "plugins": [
+      "expo-router",
+      "./plugins/withWindowsNativeBuildFixes",
+      "expo-secure-store",
+      [
+        "expo-sqlite",
+        {
+          "enableFTS": true
+        }
+      ],
+      [
+        "expo-audio",
+        {
+          "microphonePermission": false
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": true
+    },
+    "android": {
+      "package": "com.barakah.spiritualtracker",
+      "adaptiveIcon": {
+        "backgroundColor": "#274A3B",
+        "foregroundImage": "./assets/icon.png"
+      },
+      "allowBackup": false,
+      "usesCleartextTraffic": false,
+      "intentFilters": [
+        {
+          "action": "VIEW",
+          "autoVerify": false,
+          "data": [
+            {
+              "scheme": "barakah",
+              "host": "reset-password"
+            }
+          ],
+          "category": [
+            "BROWSABLE",
+            "DEFAULT"
+          ]
+        }
+      ]
+    }
+  }
+}

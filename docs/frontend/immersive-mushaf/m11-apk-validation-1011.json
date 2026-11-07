@@ -1,0 +1,33 @@
+{
+  "status": "PASS",
+  "apk": "C:\\Users\\wasif\\AppData\\Local\\Temp\\Barakah-B01-Staging\\native-staging-project\\android\\app\\build\\outputs\\apk\\release\\app-release.apk",
+  "buildType": "standalone release QA (debuggable, own signer; not a production artifact)",
+  "packageId": "com.barakah.spiritualtracker.staging",
+  "versionCode": "1011",
+  "versionName": "1.0.0-staging",
+  "minSdk": "24",
+  "targetSdk": "36",
+  "name": "Barakah STAGING",
+  "debuggable": true,
+  "bytes": 48067996,
+  "sha256": "f9190c9448cf7352c8c71e826e279876e3653bcc957d429907e20aa67c078a9a",
+  "signerSha256": "c0cb5a2431ee3e78d74d315c205ba04ee745698f9abb7cb448bf1c674185d352",
+  "productionSignerSha256": "37d1964f4c094fa8601b80a14b8faa143b31c0d89dad812d30e38dfa3f8f9911",
+  "differentSigner": true,
+  "stagingProject": "hskfztwamaogkvlmzxbf",
+  "isolation": {
+    "bundleSha256": "29e67b855eb35b3262d902f54648ae3048c679242bbdfc2bcbca53338680fd38",
+    "bundleBytes": 4658188,
+    "hermesMagic": "c61fbc03c103191f",
+    "stagingEndpointPresent": true,
+    "stagingDbPresent": true,
+    "stagingSecureStorePresent": true,
+    "privateKeyFiles": [],
+    "unsafeFindings": [],
+    "nativeArchitectures": [
+      "arm64-v8a"
+    ],
+    "hermesRuntimeStringsChecked": 23480,
+    "sdkSecretPrefixLiteralOnly": true
+  }
+}

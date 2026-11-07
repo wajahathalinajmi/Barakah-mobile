@@ -1,0 +1,186 @@
+{
+  "source": "Approved complete Home screenshots; supplied crops inspected, some light crop coordinates corrected.",
+  "method": "User-authorized continuous floral linework replacing raster traces; reference-measured badge/architecture and SVG sky/haze/lighting. No screenshots behind controls. Ornament linework is a reconstruction, not an exact original master.",
+  "assets": [
+    {
+      "filename": "badge-frame-dark.svg",
+      "width": 95,
+      "height": 97,
+      "exportScale": 3,
+      "pngWidth": 285,
+      "pngHeight": 291,
+      "transparent": true,
+      "sha256": "25d534aaf6cafa622d0e3e8fea833ad5f9d94701f4da7197a8c52c8f621e9d33"
+    },
+    {
+      "filename": "badge-frame-light.svg",
+      "width": 95,
+      "height": 97,
+      "exportScale": 3,
+      "pngWidth": 285,
+      "pngHeight": 291,
+      "transparent": true,
+      "sha256": "ff5de1999478527c0eb6ed8174646d5aacaf6c60061fc05569cd833b6bc36e20"
+    },
+    {
+      "filename": "dhikr-corner-dark.svg",
+      "width": 56,
+      "height": 64,
+      "exportScale": 3,
+      "pngWidth": 168,
+      "pngHeight": 192,
+      "transparent": true,
+      "sha256": "d6caf47f4ec71d34ba4da050bb55b81653c19d5cfeb0eb4b895288a406ee09ab"
+    },
+    {
+      "filename": "dhikr-corner-light.svg",
+      "width": 56,
+      "height": 64,
+      "exportScale": 3,
+      "pngWidth": 168,
+      "pngHeight": 192,
+      "transparent": true,
+      "sha256": "515bfee0a5c42db7eb14ff55cddbb6b03e2fa224528ba17654856b5a2c8412ab"
+    },
+    {
+      "filename": "header-atmosphere-dark.svg",
+      "width": 196,
+      "height": 111,
+      "exportScale": 3,
+      "pngWidth": 588,
+      "pngHeight": 333,
+      "transparent": true,
+      "sha256": "1015d6066df8e71ce99e870aecd199c0b842e464f01cfeba23f300cc695ed99a"
+    },
+    {
+      "filename": "header-atmosphere-light.svg",
+      "width": 196,
+      "height": 111,
+      "exportScale": 3,
+      "pngWidth": 588,
+      "pngHeight": 333,
+      "transparent": true,
+      "sha256": "53ce5dde66575b20445ecb1030dc9a4e68060ec0bf31e9aa4bf103a6da52602a"
+    },
+    {
+      "filename": "header-left-dark.svg",
+      "width": 91,
+      "height": 172,
+      "exportScale": 3,
+      "pngWidth": 273,
+      "pngHeight": 516,
+      "transparent": true,
+      "sha256": "f1a833332e636b4ec42d6e72b7f4c143e806f83fcefdf5596e95e56dc9ee1034"
+    },
+    {
+      "filename": "header-left-light.svg",
+      "width": 91,
+      "height": 172,
+      "exportScale": 3,
+      "pngWidth": 273,
+      "pngHeight": 516,
+      "transparent": true,
+      "sha256": "a9fd49f3aa29c65511a6ec6e24b558dea7a3269d489b33ce59cbb5d7755fd87e"
+    },
+    {
+      "filename": "header-right-dark.svg",
+      "width": 102,
+      "height": 193,
+      "exportScale": 3,
+      "pngWidth": 306,
+      "pngHeight": 579,
+      "transparent": true,
+      "sha256": "1ef23acc4414fe8ca49526c66cbf24a3aef01456abc3db910fc79290ff7cba58"
+    },
+    {
+      "filename": "header-right-light.svg",
+      "width": 102,
+      "height": 193,
+      "exportScale": 3,
+      "pngWidth": 306,
+      "pngHeight": 579,
+      "transparent": true,
+      "sha256": "d95bf3a02c882bb2364130228ba3fe95c7bf71b57d95920199989166b6766db3"
+    },
+    {
+      "filename": "prayer-architecture-dark.svg",
+      "width": 516,
+      "height": 144,
+      "exportScale": 3,
+      "pngWidth": 1548,
+      "pngHeight": 432,
+      "transparent": true,
+      "sha256": "2fdb6f4447f902d8d591045eb777a9595f15e914ebd9327216588b44de0838a8"
+    },
+    {
+      "filename": "prayer-architecture-light.svg",
+      "width": 516,
+      "height": 144,
+      "exportScale": 3,
+      "pngWidth": 1548,
+      "pngHeight": 432,
+      "transparent": true,
+      "sha256": "c2608f63bad823963a6eabd740c2eda05a8b7ef1bc1838a5e8d3d78f9bfd9aef"
+    },
+    {
+      "filename": "prayer-dark.svg",
+      "width": 516,
+      "height": 144,
+      "exportScale": 3,
+      "pngWidth": 1548,
+      "pngHeight": 432,
+      "transparent": false,
+      "sha256": "9e9df415ad9149990a25e2a6e70505af0278ac1b33f69cefd159c227fac5f138"
+    },
+    {
+      "filename": "prayer-light.svg",
+      "width": 516,
+      "height": 144,
+      "exportScale": 3,
+      "pngWidth": 1548,
+      "pngHeight": 432,
+      "transparent": false,
+      "sha256": "df8308ad89fbc256f933c4ef6e884f1bfeb9eef851e53e3346b9887800d62f47"
+    },
+    {
+      "filename": "prayer-sky-dark.svg",
+      "width": 516,
+      "height": 144,
+      "exportScale": 3,
+      "pngWidth": 1548,
+      "pngHeight": 432,
+      "transparent": false,
+      "sha256": "3dfd08251e0889e765471be16bac05009b1b77efafe7a399b1cb1ad82652c217"
+    },
+    {
+      "filename": "prayer-sky-light.svg",
+      "width": 516,
+      "height": 144,
+      "exportScale": 3,
+      "pngWidth": 1548,
+      "pngHeight": 432,
+      "transparent": false,
+      "sha256": "a7ad78debe9f07269159945a9327dd2b3e7da97157df2d7c59c984cfca936fae"
+    },
+    {
+      "filename": "quran-corner-dark.svg",
+      "width": 56,
+      "height": 65,
+      "exportScale": 3,
+      "pngWidth": 168,
+      "pngHeight": 195,
+      "transparent": true,
+      "sha256": "dd989264309df1fb0c24e2c5c76ee9042245a379d4f6ad689ad32d8e8b3b4982"
+    },
+    {
+      "filename": "quran-corner-light.svg",
+      "width": 56,
+      "height": 65,
+      "exportScale": 3,
+      "pngWidth": 168,
+      "pngHeight": 195,
+      "transparent": true,
+      "sha256": "5b48d0f947368c05d2002235572ecbb12cf3ed98686391bdce278be7cb7d5d58"
+    }
+  ]
+}

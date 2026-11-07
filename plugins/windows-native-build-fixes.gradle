@@ -1,0 +1,94 @@
+// @generated begin BarakahWindowsNativeBuildFixes
+if (System.getProperty("os.name").toLowerCase(Locale.ROOT).contains("windows")) {
+    def androidStudioDebugKey = new File(System.getProperty("user.home"), ".android/debug.keystore")
+    if (!androidStudioDebugKey.isFile()) {
+        throw new GradleException("Stable Android signing key not found at ${androidStudioDebugKey}. Install Android Studio once to create the local debug keystore.")
+    }
+    android.signingConfigs.debug.storeFile = androidStudioDebugKey
+    android.signingConfigs.debug.storePassword = "android"
+    android.signingConfigs.debug.keyAlias = "androiddebugkey"
+    android.signingConfigs.debug.keyPassword = "android"
+    android.buildTypes.debug.signingConfig = android.signingConfigs.debug
+    android.buildTypes.release.signingConfig = android.signingConfigs.debug
+
+    android {
+        externalNativeBuild {
+            cmake {
+                buildStagingDirectory new File("C:/_c/barakah")
+            }
+        }
+        defaultConfig {
+            externalNativeBuild {
+                cmake {
+                    arguments "-DCMAKE_OBJECT_PATH_MAX=240"
+                }
+            }
+        }
+    }
+
+    def windowsNativeAliases = [
+        "react-native-gesture-handler": new File("C:/_g/h"),
+        "react-native-reanimated": new File("C:/_g/reanimated"),
+        "react-native-safe-area-context": new File("C:/_g/safearea"),
+        "react-native-screens": new File("C:/_g/screens"),
+        "react-native-view-shot": new File("C:/_g/viewshot"),
+        "react-native-worklets": new File("C:/_g/worklets")
+    ]
+
+    def prepareWindowsAutolinkingCmake = tasks.register("prepareWindowsAutolinkingCmake") {
+        rootProject.allprojects.each { nativeProject ->
+            dependsOn(nativeProject.tasks.matching {
+                it.name == "generateAutolinkingNewArchitectureFiles" ||
+                    it.name.contains("generateCodegenArtifactsFromSchema")
+            })
+        }
+        doLast {
+            def cmakeFile = layout.buildDirectory.file("generated/autolinking/src/main/jni/Android-autolinking.cmake").get().asFile
+            if (!cmakeFile.isFile()) {
+                throw new GradleException("React Native did not generate ${cmakeFile}")
+            }
+
+            def contents = cmakeFile.getText("UTF-8")
+            windowsNativeAliases.each { packageName, aliasDir ->
+                def sourcePattern = java.util.regex.Pattern.compile(
+                    "([A-Za-z]:/[^\\\"]*/node_modules/${java.util.regex.Pattern.quote(packageName)})/"
+                )
+                def matcher = sourcePattern.matcher(contents)
+                if (!matcher.find()) {
+                    def stagedPath = aliasDir.absolutePath.replace('\\', '/')
+                    if (contents.contains(stagedPath)) return
+                    throw new GradleException("React Native autolinking did not include ${packageName}")
+                }
+                def longPath = matcher.group(1)
+                def packageDir = new File(longPath)
+                if (!packageDir.isDirectory()) {
+                    throw new GradleException("Autolinked native package path does not exist: ${packageDir}")
+                }
+
+                def sourceVersion = new File(packageDir, "package.json")
+                def stagedVersion = new File(aliasDir, "package.json")
+                def codegenSources = new File(packageDir, "android/build/generated/source/codegen/jni")
+                def stagedCodegenSources = new File(aliasDir, "android/build/generated/source/codegen/jni")
+                if (!stagedVersion.isFile() || stagedVersion.getText("UTF-8") != sourceVersion.getText("UTF-8") ||
+                    (codegenSources.isDirectory() && !stagedCodegenSources.isDirectory())) {
+                    copy {
+                        from(packageDir)
+                        into(aliasDir)
+                    }
+                }
+
+                def shortPath = aliasDir.absolutePath.replace('\\', '/')
+                contents = contents.replace(longPath, shortPath)
+            }
+            cmakeFile.setText(contents, "UTF-8")
+        }
+    }
+
+    tasks.configureEach { task ->
+        if (task.name.startsWith("configureCMake")) {
+            task.dependsOn(prepareWindowsAutolinkingCmake)
+        }
+    }
+
+}
+// @generated end BarakahWindowsNativeBuildFixes
