@@ -11,4 +11,13 @@ if(process.argv.includes('--android')){
  config.expo.android.package='com.barakah.spiritualtracker.cloudqa';
  config.expo.android.versionCode=10000+Number(process.env.GITHUB_RUN_NUMBER||1);
  fs.writeFileSync(file,JSON.stringify(config,null,2)+'\n');
+ if(process.env.BARAKAH_STAGING_JOURNEY==='true'){
+  // Only this verified staging build copy changes; canonical production stays off.
+  const flags='src/config/featureFlags.ts',source=fs.readFileSync(flags,'utf8');
+  const baseline="policy: 'off', developmentOverride: false";
+  if(!source.includes(baseline))throw Error('Unexpected Journey release configuration');
+  fs.writeFileSync(flags,source.replace(baseline,"policy: 'eligible-users', developmentOverride: false"));
+  console.log('Contextual Journey available in staging; saved user opt-in remains authoritative');
+ }
+
 }
