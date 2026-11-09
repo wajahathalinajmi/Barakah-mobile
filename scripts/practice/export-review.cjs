@@ -23,7 +23,7 @@ function literal(value){
 }
 function generateReview(manifest,raw){
  const rows=reviewRows(manifest,raw);
- const csv=[columns,...rows].map(row=>row.map(csvCell).join(',')).join('\r\n')+'\r\n';
+ const csv=[columns,...rows].map(row=>row.map(csvCell).join(',')).join('\n')+'\n';
  let markdown='# Morning and evening content review\n\nContent version: '+manifest.contentVersion+'. All manifest reviews remain draft; variants unresolved.\n\nSource fields below are copied verbatim. This export does not independently grade or approve content. Blank decision/citation/variant/reviewer fields are for human review; editing this export never changes the manifest automatically. No network was used.\n';
  for(const row of rows){markdown+='\n## '+row[0]+'\n';for(let i=1;i<columns.length;i++)markdown+='\n'+columns[i]+':\n\n'+literal(row[i])+'\n';}
  return {markdown,csv,rows};
