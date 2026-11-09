@@ -11,6 +11,10 @@ export function registerPracticeEntry(entry:PracticeEntry):string {
 }
 export function lookupPracticeEntry(ref:unknown,owner:string|null):PracticeEntry|undefined {
  if(typeof ref!=='string'||ref.length>900||!/^practice-v1\|(morning|evening)\|\d{4}-\d{2}-\d{2}\|1\|\d+\|\d+\|[^|]+$/.test(ref))return;
- const value=entries.get(ref);return value&&value.owner===owner&&practiceReference(value.window)===ref?value:undefined;
+ // Expo Router decodes local query values after the linking layer. Canonicalize
+ // only the issued timezone token; all identity fields and owner checks stay exact.
+ let canonical:string;
+ try{const fields=ref.split('|');fields[6]=encodeURIComponent(decodeURIComponent(fields[6]));canonical=fields.join('|');}catch{return;}
+ const value=entries.get(canonical);return value&&value.owner===owner&&practiceReference(value.window)===canonical?value:undefined;
 }
 export function practiceDismissalId(w:WindowInstance):string {return 'journey-v1|practice|'+practiceReference(w);}
