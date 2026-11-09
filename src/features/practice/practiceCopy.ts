@@ -15,6 +15,7 @@ export const practiceCopy = {
  more:'Practice options',notToday:'Not today',why:'Why now?',source:'Source details',
  sourceDetail:'Open the collection to read its original source references. Collection and timing details are under review.',
  affect:'What does this affect?',linkDetail:'Choosing Done only saves this practice confirmation without changing an intention. Choosing Done and update intention also marks the linked intention done. Undo leaves that intention unchanged.',
+ testBanner:'Test time - not real prayer times. Read-only preview. Clear test time before using actions.',
  testTitle:'Practice time evidence',testLabel:'Test time - not real prayer times',testReadOnly:'Read-only preview. Clear test time before using actions.',testNow:'Synthetic now (ISO with offset)',testDate:'Schedule date (YYYY-MM-DD)',testZone:'IANA timezone',testApply:'Apply test time',testClear:'Clear test time',testInvalid:'Enter a valid instant, timezone, date and seven plain clock values.',testNone:'No window returned',testResult:'Evaluated windows',testMorning:'Morning',testEvening:'Evening',testUpcoming:'Upcoming',testActive:'Active',testEnded:'Ended',testFajr:'Fajr',testSunrise:'Sunrise',testDhuhr:'Dhuhr',testAsr:'Asr',testSunset:'Sunset',testMaghrib:'Maghrib',testIsha:'Isha',
  settings:'Practice windows',enabledMorning:'Show morning window',enabledEvening:'Show evening window',
  linkMorning:'Morning intention',linkEvening:'Evening intention',none:'No linked intention',acceptLink:'Accept link',
