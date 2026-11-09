@@ -1,0 +1,185 @@
+{
+  "historySchemaVersion": 1,
+  "versions": {
+    "seen-me-1": {
+      "lockSchemaVersion": 1,
+      "contentVersion": "seen-me-1",
+      "sourcePath": "assets/data/morning-evening-adhkar-en.json",
+      "rawSha256": "eec053c4138bed6f3ec7dc3c0e06e926a935dca24663788e5b97a0bfb5f71896",
+      "canonicalSha256": "df8e67da344f8fb4a4605fc36680c120098cdb1b7b58eef0904ce03a8701e82f",
+      "identitySha256": "6959a9a80f9f093a3f8d6159e33292677bc8825d979e53b16e5eaec039f20a73",
+      "items": [
+        {
+          "itemKey": "seen-me-item-0001",
+          "sourceRecordOrder": 1,
+          "sourceDigest": "e0cb7dfa165e8b89378255ccd4adc5ae4b4f8fae45c131d46b661e5440b698f3"
+        },
+        {
+          "itemKey": "seen-me-item-0002",
+          "sourceRecordOrder": 2,
+          "sourceDigest": "a40f40afbe4e319d0887a46b06b9ebae7dbb37901887490c6d860b56365d5625"
+        },
+        {
+          "itemKey": "seen-me-item-0003",
+          "sourceRecordOrder": 3,
+          "sourceDigest": "000422fb1734ca98bbff42b69dbe7092832aa565f646ecdb57df3075324e85b6"
+        },
+        {
+          "itemKey": "seen-me-item-0004",
+          "sourceRecordOrder": 4,
+          "sourceDigest": "16df2a00facfe79384986f4803c6b178218741f17199f86925dab86f6a579468"
+        },
+        {
+          "itemKey": "seen-me-item-0005",
+          "sourceRecordOrder": 5,
+          "sourceDigest": "65b38ee00edc0d8cec22271945bd5d918597d19fa478fb9b01474e752d13a7ef"
+        },
+        {
+          "itemKey": "seen-me-item-0006",
+          "sourceRecordOrder": 6,
+          "sourceDigest": "5a84f6de8de714df34324a84d5852fb208f84af849cf2e87adc4171f80d6b36c"
+        },
+        {
+          "itemKey": "seen-me-item-0007",
+          "sourceRecordOrder": 7,
+          "sourceDigest": "0bee6c37fc8a4eeb678f54118f8c965acaf074b422ac69274bddc91de846c2fc"
+        },
+        {
+          "itemKey": "seen-me-item-0008",
+          "sourceRecordOrder": 8,
+          "sourceDigest": "f60eac7bc3967fe641350f968ffac25a3404bddb95bde79eee2d24f1b33fbef6"
+        },
+        {
+          "itemKey": "seen-me-item-0009",
+          "sourceRecordOrder": 9,
+          "sourceDigest": "eecaf49b3026163f8a0125d42672d2cb0252dd93e6f29fda545ff01a3a900e6c"
+        },
+        {
+          "itemKey": "seen-me-item-0010",
+          "sourceRecordOrder": 10,
+          "sourceDigest": "ffddd011bb330f7d259320e8e89a19d4270529c276557d744c75ba127975be10"
+        },
+        {
+          "itemKey": "seen-me-item-0011",
+          "sourceRecordOrder": 11,
+          "sourceDigest": "e3fdcdf1b340f714c9efdefa3e2e34b02765af5ec61e5bb8acd32ffe8b0fe495"
+        },
+        {
+          "itemKey": "seen-me-item-0012",
+          "sourceRecordOrder": 12,
+          "sourceDigest": "3eefe9336500abc61d21faf080ec54eff8b0dddfd8de4bc3151f30d4c6f25be3"
+        },
+        {
+          "itemKey": "seen-me-item-0013",
+          "sourceRecordOrder": 13,
+          "sourceDigest": "ac59b5b3e392c59c8a5000df154cc14e76f240d7282905c82f07b3daaec5f5ed"
+        },
+        {
+          "itemKey": "seen-me-item-0014",
+          "sourceRecordOrder": 14,
+          "sourceDigest": "b6a179d0f746c4c594bd189fa272253bd4533473297c167df516d4be17624e2d"
+        },
+        {
+          "itemKey": "seen-me-item-0015",
+          "sourceRecordOrder": 15,
+          "sourceDigest": "20f3b776dde616698212dd8ecdee566b83a1cf20ad4595d53871eaeb70be1097"
+        },
+        {
+          "itemKey": "seen-me-item-0016",
+          "sourceRecordOrder": 16,
+          "sourceDigest": "a022f8a39f6f8d09e78472df165294bf8b059c72287261095e4bb4183073533a"
+        },
+        {
+          "itemKey": "seen-me-item-0017",
+          "sourceRecordOrder": 17,
+          "sourceDigest": "feec73ac4b56f7db0d4a43255e80b67f564c01ead211f057465020c875f42bdd"
+        },
+        {
+          "itemKey": "seen-me-item-0018",
+          "sourceRecordOrder": 18,
+          "sourceDigest": "3e23799c181f2189c9cf163f961f543d51f4600f31e92f8e6cffadecfcf8e9d5"
+        },
+        {
+          "itemKey": "seen-me-item-0019",
+          "sourceRecordOrder": 19,
+          "sourceDigest": "02eb2ceee1ab97fd22be7afe76e05a72e14e76cb8f6447ea329321e8ed697ddd"
+        },
+        {
+          "itemKey": "seen-me-item-0020",
+          "sourceRecordOrder": 20,
+          "sourceDigest": "9c1922a7151687f179112cc13d7d65ba2bd272b3737153c2bb4926d9e55c4228"
+        },
+        {
+          "itemKey": "seen-me-item-0021",
+          "sourceRecordOrder": 21,
+          "sourceDigest": "4538d02420db1a357ff0afb028ecc7aca17c1245882e0de15b5f216c956d8ea9"
+        },
+        {
+          "itemKey": "seen-me-item-0022",
+          "sourceRecordOrder": 22,
+          "sourceDigest": "92a05540d84e420bd01d8f78e9222d479f11adba93f7f177bca74afddbfb3697"
+        },
+        {
+          "itemKey": "seen-me-item-0023",
+          "sourceRecordOrder": 23,
+          "sourceDigest": "87c7ee1d260230c260820dda2fed15eb6126e0452e4f6fcd1f8a43bfc88e2c44"
+        },
+        {
+          "itemKey": "seen-me-item-0024",
+          "sourceRecordOrder": 24,
+          "sourceDigest": "a35cb01013a8e95610d3c821269a4ec9d28b4b7c790bc27731627c7b67f9a72d"
+        },
+        {
+          "itemKey": "seen-me-item-0025",
+          "sourceRecordOrder": 25,
+          "sourceDigest": "7953f639a9b9542d3b61be73dccf88b22dd157129d83e16b67b7ac6aa14cea89"
+        },
+        {
+          "itemKey": "seen-me-item-0026",
+          "sourceRecordOrder": 26,
+          "sourceDigest": "78b3a1e7df10a3a3bb01a9404c69dfe484f85f2b59174d74cb88bb13aa3e9c7e"
+        },
+        {
+          "itemKey": "seen-me-item-0027",
+          "sourceRecordOrder": 27,
+          "sourceDigest": "390470fbb24aca5ed5a53718a6392dfb8249e7ec6c4fb626385dcecfef61923b"
+        },
+        {
+          "itemKey": "seen-me-item-0028",
+          "sourceRecordOrder": 28,
+          "sourceDigest": "7813a60d323a44c1da6527bee5cef74468a15796b5337d113289a977b20b5198"
+        },
+        {
+          "itemKey": "seen-me-item-0029",
+          "sourceRecordOrder": 29,
+          "sourceDigest": "90350c9be960de33e49c264195805b19194463edb34cbe774606ec0046f2743c"
+        },
+        {
+          "itemKey": "seen-me-item-0030",
+          "sourceRecordOrder": 30,
+          "sourceDigest": "83680d82b1f48c63103a79480b9dd72ba012f32a2e151a8cf3208fab6bc6a7d0"
+        },
+        {
+          "itemKey": "seen-me-item-0031",
+          "sourceRecordOrder": 31,
+          "sourceDigest": "caf8a3ebb5b5c922bc44714901c4350f229933a80494ccc2a7edade6292820c2"
+        },
+        {
+          "itemKey": "seen-me-item-0032",
+          "sourceRecordOrder": 32,
+          "sourceDigest": "324441eaae5cc3c9a51d613a5561db66d0158cce2dd3fbee1e3bf7bf72ec4774"
+        },
+        {
+          "itemKey": "seen-me-item-0033",
+          "sourceRecordOrder": 33,
+          "sourceDigest": "2b0a11310c1000f2b6000feae556708d0fa529c93132b37a44cd6da651c27f2a"
+        },
+        {
+          "itemKey": "seen-me-item-0034",
+          "sourceRecordOrder": 34,
+          "sourceDigest": "d97407937a57708ed9e6b31fd1c2da77391f0339aad3c396fcc26217f94dbd4d"
+        }
+      ]
+    }
+  }
+}

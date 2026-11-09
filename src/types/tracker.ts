@@ -27,6 +27,8 @@ export type TrackerState = {
   profile: { hijriAdjustment?: number; displayName?: string; location?: { city: string; country: string; method: number; methodName?: string } };
   // Optional versioned JSON; read/write only through journey/preferences helpers.
   journey?: unknown;
+  // Versioned practice JSON is preserved opaquely; use practice helpers for guarded writes.
+  practice?: unknown;
   appearance: 'light' | 'dark';
   [key: string]: unknown;
 };

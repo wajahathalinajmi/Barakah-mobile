@@ -1,0 +1,32 @@
+[
+  {
+    "windowId": "morning",
+    "definitionVersion": 1,
+    "collection": "morning",
+    "anchors": {
+      "start": "Fajr",
+      "end": "Sunrise"
+    },
+    "review": "draft",
+    "reviewNote": "",
+    "extended": {
+      "endpoint": "unset",
+      "enabled": false
+    }
+  },
+  {
+    "windowId": "evening",
+    "definitionVersion": 1,
+    "collection": "evening",
+    "anchors": {
+      "start": "Asr",
+      "end": "Sunset"
+    },
+    "review": "draft",
+    "reviewNote": "",
+    "extended": {
+      "endpoint": "unset",
+      "enabled": false
+    }
+  }
+]

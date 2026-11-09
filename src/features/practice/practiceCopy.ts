@@ -1,0 +1,23 @@
+/** Product UI only. Source content is never authored or rewritten here. */
+export const practiceCopy = {
+ titleMorning:'Morning adhkar', titleEvening:'Evening adhkar', draft:'Draft - not yet reviewed',
+ whyMorning:'Morning window open; timing under review.',
+ whyEvening:'Evening window open; timing under review.',
+ whyDetail:'This app uses the current prayer schedule to open this window. Timing details are under review.',
+ proxyDetail:'The schedule uses Maghrib as a proxy for Sunset. This timing detail is under review.',
+ start:'Start',continue:'Continue',markDone:'Mark as done',done:'Done for this window',undo:'Undo',
+ confirm:'Confirm',cancel:'Cancel',confirmHelp:'Counts and reading position do not confirm this practice.',
+ doneOnly:'Done only',doneAndLink:'Done and update intention',
+ linkDisclosure:'Also marking this intention affects your existing consecutive-day tracking, milestones and completion charts.',
+ localSaved:'Saved on this device',waiting:'Waiting to sync',saveError:'Could not save. Keep this screen open and try again.',
+ unsupported:'Update the app to use these saved settings.',
+ undoLinkUncertain:'The intention was left as it was. You can uncheck it on Intentions.',
+ more:'Practice options',notToday:'Not today',why:'Why now?',source:'Source details',
+ sourceDetail:'Open the collection to read its original source references. Collection and timing details are under review.',
+ affect:'What does this affect?',linkDetail:'Choosing Done only saves this practice confirmation without changing an intention. Choosing Done and update intention also marks the linked intention done. Undo leaves that intention unchanged.',
+ testTitle:'Practice time evidence',testLabel:'Test time - not real prayer times',testReadOnly:'Read-only preview. Clear test time before using actions.',testNow:'Synthetic now (ISO with offset)',testDate:'Schedule date (YYYY-MM-DD)',testZone:'IANA timezone',testApply:'Apply test time',testClear:'Clear test time',testInvalid:'Enter a valid instant, timezone, date and seven plain clock values.',testNone:'No window returned',testResult:'Evaluated windows',testMorning:'Morning',testEvening:'Evening',testUpcoming:'Upcoming',testActive:'Active',testEnded:'Ended',testFajr:'Fajr',testSunrise:'Sunrise',testDhuhr:'Dhuhr',testAsr:'Asr',testSunset:'Sunset',testMaghrib:'Maghrib',testIsha:'Isha',
+ settings:'Practice windows',enabledMorning:'Show morning window',enabledEvening:'Show evening window',
+ linkMorning:'Morning intention',linkEvening:'Evening intention',none:'No linked intention',acceptLink:'Accept link',
+ reset:'Reset practice settings',quranSetting:'Show Quran resume in this card',yours:'Yours',resumeQuran:'Resume Quran',
+ dismissed:'Hidden for this window',saved:'Practice confirmation saved',removed:'Practice confirmation removed',
+} as const;
