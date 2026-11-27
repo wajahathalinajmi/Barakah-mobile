@@ -4,7 +4,7 @@ import { Link } from 'expo-router';
 import { Button, Label, Title } from '@/components/ui';
 import { ArchivalScreen } from '@/features/sanctuary/ArchivalScreen';
 import { SanctuaryField, SanctuarySection } from '@/features/sanctuary/FormLayout';
-import { useSanctuaryTheme } from '@/features/sanctuary/material';
+import { typography, useSanctuaryTheme } from '@/features/sanctuary/material';
 import { useApp } from '@/state/AppProvider';
 import { supabaseConfigured } from '@/services/supabase';
 
@@ -45,7 +45,11 @@ export default function SignInScreen() {
         <Title eyebrow="Your private space" title={mode === 'sign-in' ? 'Welcome back.' : 'Begin with intention.'} subtitle="A quiet place to tend to what matters." />
       </View>
       <SanctuarySection>
-        {mode === 'sign-up' && <><Label>Your name</Label><SanctuaryField accessibilityLabel="Your name" editable={!busy} onSubmitEditing={()=>emailRef.current?.focus()} value={name} onChangeText={setName} autoCapitalize="words" placeholder="How should we greet you?" maxLength={60} returnKeyType="next" />
+        {mode === 'sign-up' && <>
+          <Text style={[typography.ui, { color: theme.secondary, fontSize: 14, lineHeight: 22, marginBottom: 12 }]}>
+            This app is for adults (18+)
+          </Text>
+          <Label>Your name</Label><SanctuaryField accessibilityLabel="Your name" editable={!busy} onSubmitEditing={()=>emailRef.current?.focus()} value={name} onChangeText={setName} autoCapitalize="words" placeholder="How should we greet you?" maxLength={60} returnKeyType="next" />
         </>}
         <Label>Email address</Label><SanctuaryField ref={emailRef} accessibilityLabel="Email address" editable={!busy} onSubmitEditing={()=>passwordRef.current?.focus()} value={email} onChangeText={setEmail} autoCapitalize="none" keyboardType="email-address" autoComplete="email" placeholder="you@example.com" returnKeyType="next" />
         <Label>Password</Label><SanctuaryField ref={passwordRef} accessibilityLabel="Password" editable={!busy} value={password} onChangeText={setPassword} secureTextEntry={!showPassword} autoComplete={mode === 'sign-in' ? 'password' : 'new-password'} placeholder="At least 8 characters" returnKeyType="done" onSubmitEditing={submit} />

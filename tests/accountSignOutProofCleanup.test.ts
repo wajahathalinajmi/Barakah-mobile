@@ -1,0 +1,3 @@
+import {signOutWithStatusProofCleanup} from '../src/features/account/signOutProofCleanup';
+it('forgets only the captured owner proof after successful ordinary logout',async()=>{const order:string[]=[];const forget=jest.fn(async(owner:string)=>{order.push('proof:'+owner);});await signOutWithStatusProofCleanup('A',async()=>{order.push('signOut');},forget);expect(order).toEqual(['signOut','proof:A']);expect(forget).not.toHaveBeenCalledWith('B');});
+it('does not discard the proof when sign-out itself fails',async()=>{const forget=jest.fn();await expect(signOutWithStatusProofCleanup('A',async()=>{throw Error('offline');},forget)).rejects.toThrow('offline');expect(forget).not.toHaveBeenCalled();});

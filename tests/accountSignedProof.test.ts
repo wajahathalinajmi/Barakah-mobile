@@ -1,0 +1,23 @@
+import {createClient} from '@supabase/supabase-js';
+import {accessProofVerifier} from '../supabase/functions/delete-account/verifyAccessProof';
+import {deletionHandler} from '../supabase/functions/delete-account/handler';
+const {webcrypto}=require('node:crypto');const {Buffer}=require('node:buffer');
+const owner='11111111-1111-4111-8111-111111111111',issuer='https://fixture.invalid/auth/v1',now=10000;
+let descriptor:PropertyDescriptor|undefined;beforeAll(()=>{descriptor=Object.getOwnPropertyDescriptor(globalThis,'crypto');Object.defineProperty(globalThis,'crypto',{value:webcrypto,configurable:true});});afterAll(()=>{if(descriptor)Object.defineProperty(globalThis,'crypto',descriptor);else delete (globalThis as any).crypto;});
+async function fixture(alg:'ES256'|'RS256'='ES256'){
+ const options=alg==='ES256'?{name:'ECDSA',namedCurve:'P-256'}:{name:'RSASSA-PKCS1-v1_5',modulusLength:2048,publicExponent:new Uint8Array([1,0,1]),hash:'SHA-256'};
+ const pair=await webcrypto.subtle.generateKey(options,true,['sign','verify']);const key={...await webcrypto.subtle.exportKey('jwk',pair.publicKey),kid:'synthetic-key',alg};
+ const network=jest.fn(async()=>{throw Error('Unexpected network request');});const client=createClient('https://fixture.invalid','synthetic-public',{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false},global:{fetch:network as any}});
+ const verify=accessProofVerifier({getClaims:(token,options)=>client.auth.getClaims(token,{...options,jwks:{keys:[key]}})});
+ async function sign(patch:Record<string,unknown>={}){const header=Buffer.from(JSON.stringify({alg,kid:key.kid,typ:'JWT'})).toString('base64url');const payload=Buffer.from(JSON.stringify({sub:owner,iss:issuer,aud:'authenticated',role:'authenticated',iat:9900,exp:11000,amr:[{method:'password',timestamp:9900}],...patch})).toString('base64url');const input=header+'.'+payload;const bytes=await webcrypto.subtle.sign(alg==='ES256'?{name:'ECDSA',hash:'SHA-256'}:{name:'RSASSA-PKCS1-v1_5'},pair.privateKey,Buffer.from(input));return input+'.'+Buffer.from(bytes).toString('base64url');}
+ const admin={lookup:jest.fn(async()=> 'exists' as 'exists'|'missing'),removeRows:jest.fn(async()=>{}),removeUser:jest.fn(async()=>{})};
+ const handler=deletionHandler({verify,admin,issuer,origins:[],now:()=>now});const call=(token:string,statusOnly=false)=>handler(new Request('https://fixture.invalid',{method:'POST',headers:{Authorization:'Bearer '+token},body:JSON.stringify({statusOnly})}));
+ return {sign,verify,admin,network,call};
+}
+it.each(['ES256','RS256'] as const)('verifies actual %s signatures using the real installed SDK without network',async alg=>{const f=await fixture(alg);const token=await f.sign();expect((await f.verify(token)).sub).toBe(owner);expect((await f.call(token)).status).toBe(200);expect(f.admin.removeUser).toHaveBeenCalledWith(owner);expect(f.network).not.toHaveBeenCalled();});
+it('rejects altered payload/signature and never invokes admin',async()=>{const f=await fixture();const token=await f.sign();const parts=token.split('.');parts[1]=Buffer.from(JSON.stringify({sub:owner,role:'authenticated'})).toString('base64url');expect((await f.call(parts.join('.'))).status).toBe(401);parts[2]=Buffer.from(new Uint8Array(64)).toString('base64url');expect((await f.call(parts.join('.'))).status).toBe(401);expect(f.admin.lookup).not.toHaveBeenCalled();expect(f.network).not.toHaveBeenCalled();});
+it('expired signed proof permits missing-owner status only, with no destructive operation',async()=>{const f=await fixture();const token=await f.sign({exp:9999});f.admin.lookup.mockResolvedValue('missing');const response=await f.call(token,true);expect(await response.json()).toEqual({status:'deleted',owner});expect((await f.call(token,false)).status).toBe(401);expect(f.admin.removeRows).not.toHaveBeenCalled();expect(f.network).not.toHaveBeenCalled();});
+it('string-only AMR cannot establish password recency',async()=>{const f=await fixture();expect((await f.call(await f.sign({amr:['password']}))).status).toBe(401);expect(f.admin.removeRows).not.toHaveBeenCalled();});
+it('HS256 is rejected before falling back to any Auth network request',async()=>{const f=await fixture();const token=await f.sign();const pieces=token.split('.');pieces[0]=Buffer.from(JSON.stringify({alg:'HS256',kid:'x'})).toString('base64url');expect((await f.call(pieces.join('.'))).status).toBe(401);expect(f.network).not.toHaveBeenCalled();});
+
+it('review entry pins the exact SDK version exercised by signature tests',()=>{const {readFileSync}=require('node:fs');const entry=readFileSync('supabase/functions/delete-account/index.ts','utf8');expect(entry).toContain('@supabase/supabase-js@'+require('@supabase/supabase-js/package.json').version);});

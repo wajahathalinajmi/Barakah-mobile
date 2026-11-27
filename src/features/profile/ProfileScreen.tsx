@@ -1,3 +1,4 @@
+import {AccountActions} from '../account/AccountActions';
 import React, { useCallback, useEffect, useState } from 'react';
 import { Alert, BackHandler, View } from 'react-native';
 import { useRouter, useFocusEffect } from 'expo-router';
@@ -47,6 +48,7 @@ export default function ProfileScreen() {
       <View style={{ marginTop: 17, padding: 12, borderRadius: 7, backgroundColor: c.dark ? '#202B23' : '#F3F5EF', flexDirection: 'row', justifyContent: 'space-between', gap: 12 }}><WebText style={{ fontSize: 10, lineHeight: 12.8, color: c.dark ? '#AAB6A9' : '#768175' }}>Account created</WebText><WebText style={{ fontSize: 10, lineHeight: 12.8, fontWeight: '700', color: c.dark ? '#D6E2D0' : '#405747' }}>{created}</WebText></View>
       <WebButton label={saving ? 'Saving…' : 'Save profile'} disabled={saving} onPress={() => void saveName()} style={{ marginTop: 15 }} /></WebPanel>
     <WebPanel style={{ marginBottom: 13 }}><ProfileHeading title="Appearance" subtitle="Choose the theme that feels comfortable for your journey." /><ProfileLabel first>Color theme</ProfileLabel><ProfileSelect label="Color theme" value={state.appearance} options={[{ value: 'light', label: 'Light' }, { value: 'dark', label: 'Dark' }]} onChange={value => updateState(draft => { draft.appearance = value === 'dark' ? 'dark' : 'light'; })} /></WebPanel>
+    <AccountActions />
     <JourneyPreferences />
     <WebPanel style={{ marginBottom: 13 }}><ProfileHeading title="Islamic date" subtitle="Match your local moon-sighting calendar. This adjusts the displayed Hijri date only, not prayer times or saved daily records." /><ProfileLabel first>Hijri date adjustment</ProfileLabel><ProfileSelect label="Hijri date adjustment" value={String(hijriAdjustment(state.profile.hijriAdjustment))} options={[-2,-1,0,1,2].map(value=>({value:String(value),label:value===0?'No adjustment':`${value>0?'+':''}${value} day${Math.abs(value)===1?'':'s'}`}))} onChange={value=>updateState(draft=>{draft.profile.hijriAdjustment=hijriAdjustment(Number(value));})}/></WebPanel>
     <WebPanel style={{ marginBottom: 13 }}><ProfileHeading title="Prayer times" subtitle="Choose a location and calculation convention for daily prayer times." /><ProfileLabel first>City</ProfileLabel><WebField accessibilityLabel="City" value={city} onChangeText={value => { setCity(value); setLocationDirty(true); }} placeholder="e.g. Bengaluru" autoCapitalize="words" maxLength={120} style={{ height: 40 }} />
