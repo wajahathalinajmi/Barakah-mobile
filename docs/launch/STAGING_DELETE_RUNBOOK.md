@@ -45,7 +45,7 @@ Verify no A tracker/receipt is created. Capture sanitized SQLSTATE: expected for
 ## Lost response / partial failure — performed by the owner
 - Simulate response loss after a committed synthetic deletion using a local test proxy; retry statusOnly:true with the original signed credential. Missing account => deleted; no writes. Expired proof may establish missing status only.
 - Existing account + statusOnly => 409 reauthenticate, no writes. A retry of destructive request still requires unexpired JWT and password AMR <=300s.
-- Interrupt/fail tracker, receipt and Auth operations in an isolated mocked/local rehearsal. Hosted API calls are NOT one transaction: partial failure returns deletion_unconfirmed and phase. Retrying can complete remaining deletes. Never display success for 503.
+- Verify validated ON DELETE CASCADE constraints on both tracker tables before deploying. The function sends one Auth hard-delete request and PostgreSQL cascades both tables in the same transaction. Simulate Auth failure before commit and a lost response after commit. Verify 503 never displays success and retry reconciles an already-deleted owner. Race a synthetic sync with deletion and confirm neither tracker rows nor receipts survive.
 - Auth deletion is hard deletion (`false` soft-delete option). Existing storage buckets/uploads are not part of current source; inspect dependencies before release.
 
 ## Offline devices — performed by the owner

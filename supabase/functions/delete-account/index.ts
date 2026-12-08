@@ -15,7 +15,6 @@ Deno.serve(deletionHandler({issuer,origins:(Deno.env.get('DELETE_ACCOUNT_ALLOWED
  verify:accessProofVerifier(admin.auth),
  admin:{
   async lookup(owner){const {data,error}=await admin.auth.admin.getUserById(owner);if(error){if(error.status===404&&error.code==='user_not_found')return 'missing';throw Error('Lookup failed.');}if(!data.user)throw Error('Ambiguous lookup.');return 'exists';},
-  async removeRows(table,owner){const {error}=await admin.from(table).delete().eq('user_id',owner);if(error)throw Error('Row deletion unconfirmed.');},
   async removeUser(owner){const {error}=await admin.auth.admin.deleteUser(owner,false);if(error&&!(error.status===404&&error.code==='user_not_found'))throw Error('Auth deletion unconfirmed.');},
  },
 }));

@@ -25,7 +25,20 @@ export async function loadReading(id:number,colored:boolean,signal:AbortSignal){
 }
 export async function loadRecitation(id:number,signal:AbortSignal){
  const value=chapter(await quranJson<Chapter>(`${API}/surah/${id}/ar.alafasy`,signal),id,'ar.alafasy');
- const audio:Record<number,string>={};for(const a of value.ayahs){if(a.audio&&/^https:\/\//.test(a.audio))audio[a.numberInSurah]=a.audio;}return audio;
+ const audio: Record<number, string> = {};
+ for (const ayah of value.ayahs) {
+  if (typeof ayah.audio !== 'string') continue;
+  try {
+   const url = new URL(ayah.audio);
+   const approvedHost = ['cdn.islamic.network', 'cdn.alislam.ru'].includes(url.hostname);
+   if (url.protocol === 'https:' && approvedHost && !url.port && !url.username && !url.password) {
+    audio[ayah.numberInSurah] = url.href;
+   }
+  } catch {
+   // A malformed media URL does not make the chapter unavailable.
+  }
+ }
+ return audio;
 }
 
 export async function loadJuzStart(juz:number,signal:AbortSignal){

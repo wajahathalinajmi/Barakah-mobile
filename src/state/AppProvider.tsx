@@ -67,7 +67,6 @@ export function AppProvider({ children }: React.PropsWithChildren) {
         const scheme=Constants.expoConfig?.scheme??'barakah';
         const credentials=recoveryCredentials(url,Array.isArray(scheme)?scheme:[scheme]);
         if(credentials?.kind==='code')await supabase.auth.exchangeCodeForSession(credentials.code);
-        else if(credentials?.kind==='tokens')await supabase.auth.setSession({access_token:credentials.access_token,refresh_token:credentials.refresh_token});
       } catch { /* recovery screen handles invalid links; link origin validation is handled by recoveryLinks */ }
     };
     const links = Linking.addEventListener('url', ({ url }) => { void handleLink(url); });
