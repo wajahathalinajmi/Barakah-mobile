@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Redirect, useLocalSearchParams } from 'expo-router';
+import { Redirect, useLocalSearchParams, useRouter } from 'expo-router';
 import { Pressable, StatusBar, Text, View } from 'react-native';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { ArchivalSurface } from '@/features/sanctuary/ArchivalSurface';
@@ -21,6 +21,7 @@ const refs = [
 ] as const;
 
 function Evidence({ paper, start }: { paper: 'light' | 'dark'; start?: string }) {
+  const router = useRouter();
   const [selected, setSelected] = useState('quran');
   const [canvas, setCanvas] = useState(start === 'reader' || start === 'sheet');
   const [open, setOpen] = useState(start === 'sheet');
@@ -57,6 +58,10 @@ function Evidence({ paper, start }: { paper: 'light' | 'dark'; start?: string })
           <Text accessibilityRole="header" style={[typography.editorial, {
             color: theme.ink, fontSize: 29, lineHeight: 34.22, letterSpacing: -0.29,
           }]}>{refs.find(tab => tab.id === selected)?.label}</Text>
+          {__DEV__ && <Pressable accessibilityRole="button" onPress={() => router.setParams({ paper: paper === 'light' ? 'dark' : 'light' })}
+            style={{ minHeight: 44, justifyContent: 'center', alignSelf: 'flex-start' }}>
+            <Text style={[typography.ui, { color: theme.ink }]}>{paper === 'light' ? 'Use dark theme' : 'Use light theme'}</Text>
+          </Pressable>}
           <InlineSearch label="Search" placeholder="Search by Surah name or number..." value={query} onChangeText={updateQuery} />
           <Pressable accessibilityRole="button" onPress={() => setCanvas(true)} style={{ paddingVertical: 14, alignSelf: 'flex-start' }}>
             <Text style={[typography.editorialItalic, { color: theme.secondary, fontSize: 15 }]}>Open reading surface →</Text>
@@ -76,7 +81,7 @@ function Evidence({ paper, start }: { paper: 'light' | 'dark'; start?: string })
 
 export default function SanctuaryEvidenceRoute() {
   const params = useLocalSearchParams<{ paper?: string; start?: string }>();
-  if (process.env.EXPO_PUBLIC_SANCTUARY_EVIDENCE !== '1') return <Redirect href="/" />;
+  if (!__DEV__ && process.env.EXPO_PUBLIC_SANCTUARY_EVIDENCE !== '1') return <Redirect href="/" />;
   const paper = params.paper === 'light' ? 'light' : 'dark';
   return <PreviewAppearance.Provider value={paper}>
     <Evidence key={paper + ':' + params.start} paper={paper} start={params.start} />

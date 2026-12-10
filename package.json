@@ -6,6 +6,7 @@
   "scripts": {
     "start": "expo start",
     "android": "node scripts/run-android.js",
+    "android:dev:build": "node scripts/android-dev-build.cjs",
     "android:dev": "node scripts/run-android.js --dev",
     "prebuild": "expo prebuild",
     "typecheck": "tsc --noEmit",

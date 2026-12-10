@@ -20,6 +20,8 @@ Use JDK 21 and the Android SDK, CMake and NDK versions requested by Expo prebuil
 
 Use `pnpm start` for Metro and Fast Refresh with the development host. `pnpm android:dev` builds or runs the Android development host and can install on a connected device. Use Wi-Fi debugging for phone checks. Run the existing **Cloud tests and Android QA** workflow with Android enabled for a staging review APK. Keep signing keys and staging credentials out of the repository.
 
+See the [Android development guide](docs/ANDROID_DEVELOPMENT.md) for the local Fast Refresh and pixel comparison workflow.
+
 ## Content and data
 
 The client uses Supabase with owner-scoped tracker data, SecureStore for auth tokens and SQLite for the tracker cache. Keep owner RLS and the deployed sync contract intact. Verify schema and RPC compatibility before deployment. Password recovery uses `barakah://reset-password` as an allowed redirect.

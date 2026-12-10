@@ -12,6 +12,9 @@ export default function More() {
     ['Hadith', () => router.navigate({ pathname: '/learn', params: { section: 'hadith', entry: String(Date.now()) } })],
     ['Rewards', () => router.navigate('/rewards')],
     ['Profile', () => router.navigate('/profile')],
+    ...(__DEV__ ? [
+      ['Component playground', () => router.push('/sanctuary-evidence')],
+    ] as const : []),
     ...(process.env.EXPO_PUBLIC_SANCTUARY_EVIDENCE === '1' ? [
       ['Gate 01 preview · light', () => router.push({ pathname: '/sanctuary-evidence', params: { paper: 'light' } })],
       ['Gate 01 preview · dark', () => router.push({ pathname: '/sanctuary-evidence', params: { paper: 'dark' } })],
