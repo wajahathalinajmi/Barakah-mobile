@@ -51,6 +51,10 @@ const TAJWEED_KEY: [string, string][] = [
 const readJson=quranJson;
 
 export default function QuranScreen() {
+  return <QuranReading />;
+}
+
+export function QuranReading({ listen = false }: { listen?: boolean }) {
   const c = useColors();
   const router = useRouter();
   const { resume } = useLocalSearchParams<{resume?:string}>();
@@ -74,7 +78,7 @@ export default function QuranScreen() {
   const [selectedAyah, setSelectedAyah] = useState(() => state.quran.progress?.surahId === state.quran.lastSurah ? state.quran.progress.ayah : 0);
   const [verseStart,setVerseStart]=useState(0);
   const [retryKey, setRetryKey] = useState(0);
-  const [mode, setMode] = useState<'verse' | 'mushaf'>(state.quran.mode || 'verse');
+  const [mode, setMode] = useState<'verse' | 'mushaf'>(listen ? 'verse' : state.quran.mode || 'verse');
   const [tajweed, setTajweed] = useState(Boolean(state.quran.tajweedEnabled));
   const [wordContext, setWordContext] = useState<{ key: string; word: string; index: number } | null>(null);
   const [script, setScript] = useState<'uthmani' | 'tajweed'>(state.quran.mushafScript || 'uthmani');

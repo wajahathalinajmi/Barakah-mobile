@@ -1,0 +1,3082 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Barakah — The Living Sanctuary</title>
+
+  <!-- Non-blocking Google Fonts with clean editorial serif/sans fallbacks -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap"
+    media="print"
+    onload="this.media='all'"
+  />
+
+  <style>
+    :root {
+      --font-serif: 'Newsreader', Georgia, 'Times New Roman', serif;
+      --font-sans: 'DM Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+      /* Dynamic semantic tokens updated live by the Solar/Lunar Polarity Engine */
+      --ink-primary: #1C1B18;
+      --ink-secondary: rgba(28, 27, 24, 0.72);
+      --ink-muted: rgba(28, 27, 24, 0.48);
+      --hairline: rgba(28, 27, 24, 0.13);
+      --arch-stroke: #9A7B4F;
+      --arch-glow: rgba(154, 123, 79, 0.40);
+      --accent-active: #9A7B4F;
+      --accent-glow-soft: rgba(154, 123, 79, 0.18);
+      --sage: #5B7A62;
+      --orb-color: #FFFDF8;
+      --surface-glass: rgba(246, 242, 233, 0.84);
+      --surface-reading-veil: rgba(246, 242, 233, 0.82);
+      --surface-reading-solid: #F6F2E9;
+      --surface-veil-fade: rgba(246, 242, 233, 0);
+      --scrim-color: rgba(246, 242, 233, 0.28);
+      --sheet-bg: #F6F2E9;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background: #111417;
+      color: #EDE7DB;
+      font-family: var(--font-sans);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .font-serif-editorial { font-family: var(--font-serif); }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .hidden { display: none !important; }
+
+    /* Centered Architectural Studio Stage */
+    .studio-shell {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 32px;
+      padding: 24px 16px;
+      flex-wrap: wrap;
+      background: radial-gradient(circle at 28% 18%, #181E23 0%, #111417 75%);
+    }
+
+    /* Sleek Frameless 390x844 Smartphone Viewport */
+    .device-frame {
+      position: relative;
+      width: min(390px, 100%);
+      height: min(844px, 92vh);
+      border-radius: 44px;
+      padding: 8px;
+      background: linear-gradient(155deg, #242A30 0%, #101418 55%, #1A2026 100%);
+      box-shadow:
+        0 34px 90px rgba(0, 0, 0, 0.78),
+        0 0 0 1px rgba(255, 255, 255, 0.08) inset;
+      flex-shrink: 0;
+    }
+
+    .device-screen {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 36px;
+      overflow: hidden;
+      background: #F6F2E9;
+      isolation: isolate;
+    }
+
+    /* Full-Bleed Living Sanctuary Sky Canvas */
+    #skyCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* Simulated Mobile Status Bar */
+    .status-bar {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 44px;
+      padding: 12px 24px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink-primary);
+      z-index: 30;
+      pointer-events: none;
+      transition: color 0.3s ease;
+    }
+
+    .status-icons {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .dynamic-island {
+      width: 92px;
+      height: 23px;
+      border-radius: 999px;
+      background: #06080A;
+    }
+
+    /* Pinned Scroll-to-Collapse Sanctuary Bar */
+    .sanctuary-bar {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      padding: 46px 22px 12px;
+      background: var(--surface-glass);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--hairline);
+      z-index: 25;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      color: var(--ink-primary);
+      opacity: 0;
+      transform: translateY(-10px);
+      pointer-events: none;
+      transition: opacity 0.28s ease, transform 0.28s ease, background-color 0.35s ease;
+      cursor: pointer;
+    }
+
+    .sanctuary-bar.visible {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    .sanctuary-bar-left {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    /* Scrollable App Viewport */
+    .phone-scroll {
+      position: relative;
+      z-index: 5;
+      width: 100%;
+      height: 100%;
+      overflow-y: auto;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+      scrollbar-width: none;
+      padding-bottom: 78px;
+    }
+
+    .phone-scroll::-webkit-scrollbar { display: none; }
+
+    /* VIEWPORT 1: ABOVE THE FOLD — LIVING SANCTUARY */
+    .hero-viewport {
+      min-height: calc(100% - 78px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 52px 22px 24px;
+      position: relative;
+    }
+
+    .top-bar {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      position: relative;
+      z-index: 4;
+    }
+
+    .date-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .hijri-line {
+      font-size: 11.5px;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+      color: var(--ink-primary);
+    }
+
+    .gregorian-line {
+      font-size: 10.5px;
+      color: var(--ink-secondary);
+    }
+
+    .icon-btn-clean {
+      background: transparent;
+      border: none;
+      padding: 4px;
+      color: var(--ink-primary);
+      opacity: 0.78;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .icon-btn-clean:hover { opacity: 1; }
+
+    /* Interactive Luminous Prayer Arch */
+    .arch-stage {
+      position: relative;
+      width: 100%;
+      max-width: 288px;
+      height: 364px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: grab;
+      user-select: none;
+      touch-action: pan-y;
+      transition: transform 0.14s ease-out;
+    }
+
+    .arch-stage:active { cursor: grabbing; }
+
+    .arch-scrim {
+      position: absolute;
+      inset: 44px 28px 26px;
+      border-radius: 140px 140px 24px 24px;
+      background: radial-gradient(ellipse at center, var(--scrim-color) 0%, transparent 74%);
+      pointer-events: none;
+      transition: background 0.35s ease;
+    }
+
+    .arch-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+      pointer-events: none;
+    }
+
+    .arch-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding-top: 38px;
+      pointer-events: none;
+    }
+
+    .hero-prayer-name {
+      font-family: var(--font-serif);
+      font-size: 26px;
+      letter-spacing: 0.01em;
+      font-weight: 400;
+      color: var(--ink-primary);
+    }
+
+    .hero-prayer-time {
+      font-family: var(--font-serif);
+      font-size: 48px;
+      line-height: 1.06;
+      letter-spacing: -0.02em;
+      margin: 4px 0;
+      color: var(--ink-primary);
+    }
+
+    .hero-prayer-ampm {
+      font-size: 25px;
+      font-weight: 400;
+      opacity: 0.8;
+    }
+
+    .hero-countdown {
+      font-size: 13px;
+      letter-spacing: 0.02em;
+      margin-top: 6px;
+      color: var(--ink-secondary);
+    }
+
+    .scrub-indicator {
+      position: absolute;
+      bottom: 6px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      opacity: 0;
+      white-space: nowrap;
+      transition: opacity 0.2s ease;
+      pointer-events: none;
+    }
+
+    .arch-stage.scrubbing .scrub-indicator { opacity: 1; }
+
+    /* Contextual B02 Slot Above Fold */
+    .cue-wrap {
+      text-align: center;
+      padding-bottom: 6px;
+      min-height: 44px;
+    }
+
+    .cue-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 16px;
+      color: var(--ink-primary);
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      padding: 8px 14px;
+      transition: opacity 0.25s ease;
+    }
+
+    .cue-btn .arrow {
+      font-family: var(--font-sans);
+      font-style: normal;
+      color: var(--accent-active);
+      transition: transform 0.25s ease;
+    }
+
+    .cue-btn:hover .arrow { transform: translateX(3px); }
+
+    /* BELOW THE FOLD: 82% FROSTED VELLUM vs 100% SOLID */
+    .veil-transition-cap {
+      height: 30px;
+      width: 100%;
+      pointer-events: none;
+      background: linear-gradient(to bottom, var(--surface-veil-fade) 0%, var(--surface-reading-veil) 100%);
+      transition: opacity 0.35s ease, background 0.35s ease;
+    }
+
+    .veil-transition-cap.solid-mode {
+      opacity: 0;
+      height: 0;
+    }
+
+    .editorial-below {
+      position: relative;
+      background: var(--surface-reading-veil);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      padding: 18px 22px 148px;
+      display: flex;
+      flex-direction: column;
+      gap: 26px;
+      transition: background-color 0.35s ease, border-radius 0.35s ease;
+    }
+
+    .editorial-below.solid-mode {
+      background: var(--surface-reading-solid);
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      border-top-left-radius: 28px;
+      border-top-right-radius: 28px;
+      padding-top: 24px;
+    }
+
+    .section-kicker {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .hairline-divider {
+      height: 1px;
+      width: 100%;
+      background: var(--hairline);
+    }
+
+    /* =========================================================================
+       ZONE 1: 6-ANCHOR PRAYER TIMINGS STRIP + MIRRORED CELESTIAL HAIRLINE TRACK
+       ========================================================================= */
+    .prayer-strip-wrap {
+      position: relative;
+      padding-bottom: 16px;
+    }
+
+    .timetable-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 2px;
+      text-align: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    .prayer-col {
+      padding: 6px 2px 8px;
+      cursor: pointer;
+      border-radius: 10px;
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+      transform: translateY(0);
+    }
+
+    .prayer-col.active {
+      transform: translateY(-2px);
+    }
+
+    .prayer-col-name {
+      font-size: 11px;
+      color: var(--ink-primary);
+      opacity: 0.72;
+      transition: color 0.25s ease, opacity 0.25s ease;
+    }
+
+    .prayer-col.active .prayer-col-name {
+      color: var(--accent-active);
+      opacity: 1;
+      font-weight: 500;
+    }
+
+    .prayer-col-time {
+      font-size: 9.5px;
+      margin-top: 3px;
+      color: var(--ink-secondary);
+      opacity: 0.75;
+      transition: color 0.25s ease, opacity 0.25s ease;
+    }
+
+    .prayer-col.active .prayer-col-time {
+      color: var(--ink-primary);
+      opacity: 1;
+    }
+
+    .sunrise-icon-slot {
+      height: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 2px;
+      opacity: 0.58;
+      color: var(--ink-primary);
+    }
+
+    /* Mirrored Celestial SVG Track beneath the 6 Prayer Columns */
+    .prayer-track-svg {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      width: 100%;
+      height: 18px;
+      overflow: visible;
+      pointer-events: none;
+    }
+
+    /* Zone 2: Side-by-Side QURAN & DHIKR */
+    .practice-pair {
+      display: grid;
+      grid-template-columns: 1fr 1px 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .practice-col {
+      cursor: pointer;
+      padding: 4px 0;
+      transition: opacity 0.2s ease;
+    }
+
+    .practice-col:hover { opacity: 0.86; }
+
+    .practice-kicker {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+      color: var(--accent-active);
+    }
+
+    .practice-title {
+      font-family: var(--font-serif);
+      font-size: 21px;
+      line-height: 1.25;
+      margin-bottom: 5px;
+      color: var(--ink-primary);
+    }
+
+    .practice-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--ink-secondary);
+    }
+
+    .vertical-hairline {
+      width: 1px;
+      height: 100%;
+      min-height: 66px;
+      background: var(--hairline);
+    }
+
+    .dhikr-pulse {
+      display: inline-block;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), color 0.2s ease;
+    }
+
+    .dhikr-pulse.pop {
+      transform: scale(1.32);
+      color: var(--accent-active);
+    }
+
+    /* Zone 3: Today's Intentions & Daily Hadith */
+    .intentions-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .intentions-header-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .intention-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 10px 0;
+      cursor: pointer;
+    }
+
+    .check-circle {
+      width: 20px;
+      height: 20px;
+      border-radius: 999px;
+      border: 1.4px solid var(--ink-muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .intention-row.done .check-circle {
+      background: var(--sage);
+      border-color: var(--sage);
+      color: #F6F2E9;
+    }
+
+    .intention-label {
+      font-size: 14px;
+      color: var(--ink-primary);
+      transition: color 0.2s ease;
+    }
+
+    .intention-row.done .intention-label {
+      color: var(--ink-muted);
+    }
+
+    .opacity-0 { opacity: 0; }
+
+    .stillness-spread {
+      text-align: center;
+      padding: 6px 6px 10px;
+    }
+
+    .hadith-quote {
+      font-family: var(--font-serif);
+      font-size: 19.5px;
+      line-height: 1.48;
+      margin: 0 0 10px;
+      color: var(--ink-primary);
+    }
+
+    .hadith-source {
+      font-size: 11px;
+      letter-spacing: 0.03em;
+      color: var(--ink-muted);
+      margin-bottom: 12px;
+    }
+
+    .reflect-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--accent-active);
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      padding: 4px 8px;
+    }
+
+    /* =========================================================================
+       FLOATING 82% FROSTED VELLUM LISTENING MINI-PLAYER (8px ABOVE 5-TAB BAR)
+       ========================================================================= */
+    .mini-player {
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      bottom: 88px;
+      border-radius: 14px;
+      background: var(--surface-reading-veil);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--hairline);
+      overflow: hidden;
+      z-index: 22;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+      cursor: pointer;
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.26s ease, background-color 0.35s ease;
+    }
+
+    .mini-player.hidden-player {
+      opacity: 0;
+      transform: translateY(18px);
+      pointer-events: none;
+    }
+
+    .mini-progress-track {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: var(--hairline);
+    }
+
+    .mini-progress-fill {
+      height: 100%;
+      width: 34%;
+      background: var(--accent-active);
+      transition: width 0.3s linear;
+    }
+
+    .mini-player-left {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+    }
+
+    .mini-mood-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      flex-shrink: 0;
+      background: var(--accent-active);
+      box-shadow: 0 0 8px var(--arch-glow);
+    }
+
+    /* =========================================================================
+       BOTTOM 5-TAB NAVIGATION BAR + HAIRLINE CRADLE & GLIDING GLOW
+       ========================================================================= */
+    .bottom-nav-wrap {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 80px;
+      z-index: 20;
+      background: var(--surface-reading-veil);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      transition: background-color 0.35s ease;
+    }
+
+    /* Live SVG Hairline Cradle Top Border (y=10 baseline, ~7px concave dip) */
+    .nav-cradle-svg {
+      position: absolute;
+      top: -10px;
+      left: 0;
+      width: 100%;
+      height: 24px;
+      overflow: visible;
+      pointer-events: none;
+      z-index: 4;
+    }
+
+    /* Gliding Diffused Sanctuary Gold Radial Glow (18% alpha) inside cradle pocket */
+    .nav-cradle-glow {
+      position: absolute;
+      top: -4px;
+      left: 0;
+      width: 68px;
+      height: 44px;
+      margin-left: -34px;
+      border-radius: 999px;
+      background: radial-gradient(ellipse at 50% 42%, var(--accent-glow-soft) 0%, transparent 72%);
+      pointer-events: none;
+      z-index: 1;
+      will-change: transform;
+    }
+
+    /* Gliding 3.5px Sanctuary Gold Active Dot */
+    .nav-gliding-dot {
+      position: absolute;
+      bottom: 12px;
+      left: 0;
+      width: 3.5px;
+      height: 3.5px;
+      margin-left: -1.75px;
+      border-radius: 999px;
+      background: var(--accent-active);
+      box-shadow: 0 0 6px var(--arch-glow);
+      pointer-events: none;
+      z-index: 3;
+      will-change: transform;
+    }
+
+    .bottom-nav {
+      position: relative;
+      z-index: 2;
+      height: 100%;
+      padding: 10px 8px 18px;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      align-items: center;
+    }
+
+    .nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      background: transparent;
+      border: none;
+      color: var(--ink-primary);
+      opacity: 0.52;
+      font-family: var(--font-sans);
+      font-size: 10px;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      padding: 4px 0;
+      transition: color 0.25s ease, opacity 0.25s ease;
+    }
+
+    .nav-item svg {
+      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), stroke 0.25s ease;
+      transform: translateY(0);
+    }
+
+    .nav-item.active {
+      color: var(--accent-active);
+      opacity: 1;
+      font-weight: 500;
+    }
+
+    .nav-item.active svg {
+      transform: translateY(-4px);
+    }
+
+    /* =========================================================================
+       FULL-SCREEN LISTENING SANCTUARY OVERLAY
+       ========================================================================= */
+    .listening-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 40;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 52px 24px 28px;
+      color: #EDE7DB;
+      background: linear-gradient(165deg, #162332 0%, #0E1822 55%, #0A1118 100%);
+      transform: translateY(100%);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.32s ease, background 0.5s ease;
+    }
+
+    .listening-overlay.open {
+      transform: translateY(0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .listening-overlay.mood-forest {
+      background: linear-gradient(165deg, #1B332A 0%, #10201A 55%, #0A1411 100%);
+    }
+
+    .listening-ambient-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .listening-forest-rays {
+      position: absolute;
+      inset: -20%;
+      background:
+        linear-gradient(132deg, rgba(246, 224, 178, 0.14) 0%, rgba(246, 224, 178, 0.03) 34%, transparent 62%),
+        linear-gradient(124deg, transparent 22%, rgba(246, 224, 178, 0.10) 42%, transparent 66%);
+      opacity: 0;
+      transition: opacity 0.6s ease;
+    }
+
+    .listening-overlay.mood-forest .listening-forest-rays {
+      opacity: 1;
+    }
+
+    .listening-top-bar {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .listening-mood-label {
+      font-size: 10.5px;
+      letter-spacing: 0.20em;
+      text-transform: uppercase;
+      color: rgba(237, 231, 219, 0.72);
+    }
+
+    .listening-arch-center {
+      position: relative;
+      z-index: 2;
+      width: 248px;
+      height: 300px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .listening-controls-wrap {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .scrub-bar-wrap {
+      position: relative;
+      padding: 8px 0 4px;
+    }
+
+    .scrub-track {
+      position: relative;
+      height: 1.5px;
+      width: 100%;
+      background: rgba(237, 231, 219, 0.18);
+    }
+
+    .scrub-fill {
+      position: absolute;
+      left: 0;
+      top: 0;
+      height: 100%;
+      width: 34%;
+      background: #E6CFA3;
+    }
+
+    .scrub-star-bead {
+      position: absolute;
+      top: 50%;
+      left: 34%;
+      transform: translate(-50%, -50%);
+      color: #F4E2BC;
+      filter: drop-shadow(0 0 6px rgba(230, 207, 163, 0.75));
+      pointer-events: none;
+    }
+
+    .scrub-times {
+      display: flex;
+      justify-content: space-between;
+      font-size: 10.5px;
+      color: rgba(237, 231, 219, 0.56);
+      margin-top: 8px;
+    }
+
+    .transport-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 36px;
+    }
+
+    .arch-play-btn {
+      background: transparent;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      color: #E6CFA3;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.2s ease;
+    }
+
+    .arch-play-btn:active { transform: scale(0.95); }
+
+    .utility-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding-top: 4px;
+    }
+
+    .ambience-slider-wrap {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* =========================================================================
+       MODAL SHEETS (PRIVATE REFLECTION & VERIFIED RAIN/THUNDER DUA)
+       ========================================================================= */
+    .modal-backdrop {
+      position: absolute;
+      inset: 0;
+      z-index: 50;
+      background: rgba(8, 12, 15, 0.58);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      display: flex;
+      align-items: flex-end;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-sheet {
+      width: 100%;
+      background: var(--sheet-bg);
+      color: var(--ink-primary);
+      border-top-left-radius: 26px;
+      border-top-right-radius: 26px;
+      padding: 20px 24px 30px;
+      border-top: 1px solid var(--hairline);
+      transform: translateY(24px);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .modal-backdrop.open .modal-sheet {
+      transform: translateY(0);
+    }
+
+    .sheet-handle {
+      width: 36px;
+      height: 3.5px;
+      border-radius: 999px;
+      background: var(--ink-muted);
+      opacity: 0.45;
+      margin: 0 auto 16px;
+    }
+
+    .reflection-textarea {
+      width: 100%;
+      min-height: 92px;
+      border-radius: 12px;
+      border: 1px solid var(--hairline);
+      background: transparent;
+      color: var(--ink-primary);
+      font-family: var(--font-serif);
+      font-size: 16px;
+      line-height: 1.5;
+      padding: 12px;
+      resize: none;
+      outline: none;
+      margin: 12px 0 14px;
+    }
+
+    .sheet-primary-btn {
+      width: 100%;
+      padding: 11px;
+      border-radius: 12px;
+      border: 1px solid var(--accent-active);
+      background: var(--accent-glow-soft);
+      color: var(--ink-primary);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    /* =========================================================================
+       EXTERNAL ARCHITECTURAL CONTROLS DOCK
+       ========================================================================= */
+    .controls-dock {
+      width: min(368px, 100%);
+      background: rgba(18, 22, 26, 0.94);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 24px;
+      padding: 20px 22px;
+      box-shadow: 0 26px 70px rgba(0, 0, 0, 0.55);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .dock-section {
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .dock-label-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11.5px;
+      margin-bottom: 8px;
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .chip-btn {
+      font-family: var(--font-sans);
+      font-size: 11px;
+      padding: 5.5px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.04);
+      color: rgba(255, 255, 255, 0.76);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .chip-btn:hover {
+      background: rgba(255, 255, 255, 0.10);
+      color: #FFFFFF;
+    }
+
+    .chip-btn.active {
+      background: rgba(230, 207, 163, 0.20);
+      border-color: rgba(230, 207, 163, 0.55);
+      color: #F2DFB6;
+    }
+
+    .dock-btn-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .dock-action-btn {
+      width: 100%;
+      padding: 8.5px 10px;
+      border-radius: 12px;
+      font-family: var(--font-sans);
+      font-size: 11.5px;
+      font-weight: 500;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.05);
+      color: rgba(255, 255, 255, 0.90);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .dock-action-btn:hover { background: rgba(255, 255, 255, 0.10); }
+
+    .dock-action-btn.gold {
+      border-color: rgba(230, 207, 163, 0.35);
+      background: rgba(230, 207, 163, 0.12);
+      color: #F2DFB6;
+    }
+
+    .dock-action-btn.gold:hover { background: rgba(230, 207, 163, 0.20); }
+
+    .segmented-control {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      padding: 4px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+    }
+
+    .seg-btn {
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 500;
+      padding: 7px 8px;
+      border-radius: 8px;
+      border: none;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.65);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .seg-btn.active {
+      background: rgba(230, 207, 163, 0.22);
+      color: #F2DFB6;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+    }
+
+    .dock-hint-card {
+      padding: 11px 13px;
+      border-radius: 14px;
+      background: rgba(230, 207, 163, 0.07);
+      border: 1px solid rgba(230, 207, 163, 0.18);
+      font-size: 11.5px;
+      line-height: 1.48;
+      color: rgba(237, 231, 219, 0.80);
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      outline: none;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 15px;
+      height: 15px;
+      border-radius: 999px;
+      background: #E6CFA3;
+      cursor: pointer;
+      box-shadow: 0 0 10px rgba(230, 207, 163, 0.45);
+    }
+  </style>
+</head>
+<body>
+  <div class="studio-shell">
+    <!-- Left/Center: Sleek 390x844 Smartphone Viewport -->
+    <div class="device-frame">
+      <div class="device-screen" id="deviceScreen">
+        <!-- Full-Bleed 60fps Living Sky Canvas -->
+        <canvas id="skyCanvas"></canvas>
+
+        <!-- Simulated Mobile Status Bar -->
+        <div class="status-bar">
+          <span class="tabular-nums" id="statusTime">7:45</span>
+          <div class="dynamic-island"></div>
+          <div class="status-icons">
+            <svg width="15" height="11" viewBox="0 0 16 12" fill="currentColor" aria-hidden="true">
+              <rect x="0" y="7" width="2.5" height="5" rx="0.8" />
+              <rect x="4" y="5" width="2.5" height="7" rx="0.8" />
+              <rect x="8" y="2.5" width="2.5" height="9.5" rx="0.8" />
+              <rect x="12" y="0" width="2.5" height="12" rx="0.8" />
+            </svg>
+            <svg width="21" height="11" viewBox="0 0 22 12" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
+              <rect x="0.8" y="1" width="17.5" height="10" rx="2.5" />
+              <rect x="2.6" y="2.8" width="13.5" height="6.4" rx="1.2" fill="currentColor" stroke="none" />
+              <path d="M20.2 4.2v3.6" stroke-linecap="round" />
+            </svg>
+          </div>
+        </div>
+
+        <!-- Pinned Scroll-to-Collapse Sanctuary Bar -->
+        <div class="sanctuary-bar" id="sanctuaryBar" title="Tap to return to Living Sanctuary sky">
+          <div class="sanctuary-bar-left">
+            <svg width="17" height="19" viewBox="0 0 24 24" fill="none" stroke="var(--accent-active)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 2.5C8.5 6.3 5 10 5 15c0 3.5 1.8 5.8 3.8 7 .7-3.4 3-5.8 6.4-5.8 1.6 0 2.9.6 3.8 1.5V15c0-5-3.5-8.7-7-12.5z" />
+            </svg>
+            <span class="font-serif-editorial" style="font-size: 16px; font-weight: 500;" id="pinnedPrayerName">Dhuhr</span>
+            <span style="opacity: 0.35;">·</span>
+            <span class="tabular-nums" style="font-size: 12.5px;" id="pinnedPrayerTime">12:28 PM</span>
+            <span style="opacity: 0.35;">·</span>
+            <span class="tabular-nums" style="font-size: 12px; opacity: 0.68;" id="pinnedCountdown">in 4h 43m</span>
+          </div>
+          <span style="font-size: 11px; opacity: 0.62;">Mumbai</span>
+        </div>
+
+        <!-- Scrollable App Viewport -->
+        <div class="phone-scroll" id="phoneScroll">
+          <!-- VIEWPORT 1: ABOVE THE FOLD -->
+          <section class="hero-viewport">
+            <header class="top-bar">
+              <div class="date-stack">
+                <div class="hijri-line tabular-nums">Mumbai · 14 Jumada II</div>
+                <div class="gregorian-line">Wed, 9 Dec</div>
+              </div>
+
+              <!-- Bespoke 1.5px Pointed Barakah Arch Emblem -->
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-label="Barakah Emblem">
+                <path
+                  d="M12 2.5C8.5 6.3 5 10 5 15c0 3.5 1.8 5.8 3.8 7 .7-3.4 3-5.8 6.4-5.8 1.6 0 2.9.6 3.8 1.5V15c0-5-3.5-8.7-7-12.5z"
+                  stroke="var(--ink-primary)"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+
+              <!-- 1.5px Profile Icon -->
+              <button aria-label="Profile" class="icon-btn-clean">
+                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="8.5" r="3.5" />
+                  <path d="M5.5 19.5c1.5-3 3.8-4.5 6.5-4.5s5 1.5 6.5 4.5" />
+                </svg>
+              </button>
+            </header>
+
+            <!-- Centerpiece Luminous Sanctuary Gold Pointed Prayer Arch -->
+            <div class="arch-stage" id="archStage" aria-label="Prayer Arch — Drag horizontally to preview day">
+              <div class="arch-scrim"></div>
+
+              <svg class="arch-svg" viewBox="0 0 288 364" fill="none">
+                <defs>
+                  <linearGradient id="archFade" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="var(--arch-stroke)" stop-opacity="0.95" />
+                    <stop offset="72%" stop-color="var(--arch-stroke)" stop-opacity="0.52" />
+                    <stop offset="100%" stop-color="var(--arch-stroke)" stop-opacity="0" />
+                  </linearGradient>
+                  <filter id="archGlowFilter" x="-30%" y="-30%" width="160%" height="160%">
+                    <feGaussianBlur stdDeviation="4.5" result="blur" />
+                    <feMerge>
+                      <feMergeNode in="blur" />
+                      <feMergeNode in="SourceGraphic" />
+                    </feMerge>
+                  </filter>
+                </defs>
+
+                <path
+                  d="M 28 348 L 28 190 C 28 104 88 68 144 18 C 200 68 260 104 260 190 L 260 348"
+                  stroke="var(--arch-glow)"
+                  stroke-width="3.5"
+                  stroke-linecap="round"
+                  opacity="0.38"
+                  filter="url(#archGlowFilter)"
+                />
+                <path
+                  id="archPath"
+                  d="M 28 348 L 28 190 C 28 104 88 68 144 18 C 200 68 260 104 260 190 L 260 348"
+                  stroke="url(#archFade)"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                />
+                <path
+                  d="M 38 340 L 38 193 C 38 113 94 80 144 34 C 194 80 250 113 250 193 L 250 340"
+                  stroke="url(#archFade)"
+                  stroke-width="0.7"
+                  opacity="0.28"
+                />
+
+                <circle id="archOrbHalo" cx="144" cy="18" r="11" fill="var(--arch-glow)" opacity="0.45" filter="url(#archGlowFilter)" />
+                <circle id="archOrb" cx="144" cy="18" r="4.2" fill="var(--orb-color)" />
+              </svg>
+
+              <div class="arch-content">
+                <div class="hero-prayer-name" id="heroPrayerName">Dhuhr</div>
+                <div class="hero-prayer-time tabular-nums" id="heroPrayerTime">
+                  12:28 <span class="hero-prayer-ampm">PM</span>
+                </div>
+                <div class="hero-countdown tabular-nums" id="heroCountdown">in 4h 43m</div>
+              </div>
+
+              <div class="scrub-indicator">Previewing Day · Release to Return</div>
+            </div>
+
+            <!-- Quiet Contextual B02 Slot -->
+            <div class="cue-wrap">
+              <button class="cue-btn" id="cueBtn">
+                <span id="cueText">Continue Listening · Surah Ar-Rahman · Rain</span>
+                <span class="arrow">→</span>
+              </button>
+            </div>
+          </section>
+
+          <!-- Soft Gradient Cap into 82% Frosted Vellum -->
+          <div class="veil-transition-cap" id="veilTransitionCap"></div>
+
+          <!-- BELOW THE FOLD: 3-ZONE HOME CONTENT -->
+          <div class="editorial-below" id="editorialBelow">
+            <!-- Zone 1: 6-Anchor Prayer Timings Strip + Mirrored Celestial Hairline Track -->
+            <section class="prayer-strip-wrap" id="prayerStripWrap">
+              <div class="timetable-grid" id="timetableGrid"></div>
+              <svg class="prayer-track-svg" id="prayerTrackSvg" preserveAspectRatio="none" aria-hidden="true">
+                <defs>
+                  <filter id="beadGlow" x="-100%" y="-100%" width="300%" height="300%">
+                    <feGaussianBlur stdDeviation="2.5" result="b" />
+                    <feMerge>
+                      <feMergeNode in="b" />
+                      <feMergeNode in="SourceGraphic" />
+                    </feMerge>
+                  </filter>
+                </defs>
+                <path id="prayerTrackPath" d="M 0 4 L 346 4" fill="none" stroke="var(--hairline)" stroke-width="1" />
+                <circle id="prayerBeadHalo" cx="144" cy="9.5" r="6" fill="var(--accent-glow-soft)" />
+                <circle id="prayerBead" cx="144" cy="9.5" r="2.5" fill="var(--accent-active)" filter="url(#beadGlow)" />
+              </svg>
+            </section>
+
+            <!-- Zone 2: Side-by-Side QURAN & DHIKR -->
+            <section class="practice-pair">
+              <div class="practice-col">
+                <div class="practice-kicker">QURAN</div>
+                <div class="practice-title">Surah Al-Mulk</div>
+                <div class="practice-meta tabular-nums">
+                  <span style="display: inline-flex; align-items: center; gap: 6px;">
+                    <svg width="10" height="12" viewBox="0 0 10 13" fill="var(--sage)" aria-hidden="true">
+                      <path d="M1 1.2C1 0.54 1.54 0 2.2 0h5.6C8.46 0 9 0.54 9 1.2V12l-4-2.6L1 12V1.2z" />
+                    </svg>
+                    <span>Ayah 14</span>
+                  </span>
+                  <!-- Clickable 1.5px Headphone Icon to open Listening Sanctuary -->
+                  <button
+                    id="quranListenCue"
+                    title="Open Listening Sanctuary"
+                    aria-label="Open Listening Sanctuary"
+                    class="icon-btn-clean"
+                    style="color: var(--ink-secondary); padding: 2px;"
+                  >
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M4 13v-1a8 8 0 0 1 16 0v1" />
+                      <rect x="3" y="13" width="3.5" height="6" rx="1.5" />
+                      <rect x="17.5" y="13" width="3.5" height="6" rx="1.5" />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+
+              <div class="vertical-hairline"></div>
+
+              <div class="practice-col" id="dhikrRow" title="Tap to increment Dhikr">
+                <div class="practice-kicker">DHIKR</div>
+                <div class="practice-title">SubhanAllah</div>
+                <div class="practice-meta tabular-nums">
+                  <span style="width: 6px; height: 6px; border-radius: 999px; display: inline-block; background: var(--sage);"></span>
+                  <span><span id="dhikrCount" class="dhikr-pulse">33</span> today</span>
+                </div>
+              </div>
+            </section>
+
+            <div class="hairline-divider"></div>
+
+            <!-- Zone 3: Today's Intentions -->
+            <section>
+              <div class="intentions-header">
+                <div class="intentions-header-left">
+                  <div class="section-kicker">TODAY’S INTENTIONS</div>
+                  <span class="tabular-nums" id="intentionsProgress" style="font-size: 11px; color: var(--ink-muted);">2 of 3</span>
+                </div>
+                <span style="font-size: 11.5px; font-weight: 500; color: var(--accent-active);">Manage</span>
+              </div>
+
+              <div id="intentionsList">
+                <div class="intention-row done">
+                  <div class="check-circle">
+                    <svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" class="check-icon"><path d="M2 6.5l2.5 2.5L10 3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </div>
+                  <span class="intention-label">Morning Adhkar</span>
+                </div>
+                <div class="intention-row done">
+                  <div class="check-circle">
+                    <svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" class="check-icon"><path d="M2 6.5l2.5 2.5L10 3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </div>
+                  <span class="intention-label">Read 1 page of Quran</span>
+                </div>
+                <div class="intention-row">
+                  <div class="check-circle">
+                    <svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" class="opacity-0 check-icon"><path d="M2 6.5l2.5 2.5L10 3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </div>
+                  <span class="intention-label">Evening Reflection</span>
+                </div>
+              </div>
+            </section>
+
+            <div class="hairline-divider"></div>
+
+            <!-- Zone 4: Unified Daily Hadith Editorial Spread -->
+            <section class="stillness-spread">
+              <blockquote class="hadith-quote">
+                “The most beloved of deeds to Allah are those that are most consistent, even if they are small.”
+              </blockquote>
+              <div class="hadith-source">Sahih al-Bukhari · 6464</div>
+              <button class="reflect-link" id="reflectBtn">
+                <span>Reflect on this</span>
+                <span>→</span>
+              </button>
+            </section>
+          </div>
+        </div>
+
+        <!-- Floating 82% Frosted Vellum Listening Mini-Player (8px above 5-tab bar) -->
+        <div class="mini-player" id="miniPlayer" role="region" aria-label="Quran Listening Mini-Player">
+          <div class="mini-progress-track">
+            <div class="mini-progress-fill" id="miniProgressFill"></div>
+          </div>
+          <div class="mini-player-left">
+            <span class="mini-mood-dot"></span>
+            <div style="min-width: 0;">
+              <div class="font-serif-editorial" style="font-size: 15px; line-height: 1.2; color: var(--ink-primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
+                Surah Ar-Rahman
+              </div>
+              <div id="miniMoodMeta" style="font-size: 11px; margin-top: 2px; color: var(--ink-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
+                Mishary Alafasy · Rain
+              </div>
+            </div>
+          </div>
+          <button id="miniPlayPauseBtn" class="icon-btn-clean" style="padding: 6px; opacity: 1;" aria-label="Play or Pause Recitation">
+            <svg id="miniPauseIcon" width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+              <line x1="6" y1="3.5" x2="6" y2="14.5" />
+              <line x1="12" y1="3.5" x2="12" y2="14.5" />
+            </svg>
+            <svg id="miniPlayIcon" class="hidden" width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5.5 3.5l9 5.5-9 5.5V3.5z" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Frameless 5-Tab Bottom Bar with Live SVG Hairline Cradle & Gliding Glow -->
+        <div class="bottom-nav-wrap" id="bottomNavWrap">
+          <svg class="nav-cradle-svg" id="navCradleSvg" preserveAspectRatio="none" aria-hidden="true">
+            <path id="navCradlePath" d="M 0 10 L 374 10" fill="none" stroke="var(--hairline)" stroke-width="1" />
+          </svg>
+          <div class="nav-cradle-glow" id="navCradleGlow"></div>
+          <div class="nav-gliding-dot" id="navGlidingDot"></div>
+
+          <nav class="bottom-nav" id="bottomNav" aria-label="Main navigation">
+            <button class="nav-item active" data-tab="0">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2.5C8.5 6.3 5 10 5 15c0 3.5 1.8 5.8 3.8 7 .7-3.4 3-5.8 6.4-5.8 1.6 0 2.9.6 3.8 1.5V15c0-5-3.5-8.7-7-12.5z" />
+              </svg>
+              <span>Home</span>
+            </button>
+            <button class="nav-item" data-tab="1">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 6.5C10 5 7 4.5 4 5.2v13c3-.7 6-.2 8 1.3m0-13c2-1.5 5-2 8-1.3v13c-3-.7-6-.2-8 1.3m0-13v13"/>
+              </svg>
+              <span>Quran</span>
+            </button>
+            <button class="nav-item" data-tab="2">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3v2M9 5h6M8 8.5c0-1.5 1.8-3.5 4-3.5s4 2 4 3.5v7c0 1.5-1.8 3.5-4 3.5s-4-2-4-3.5v-7zM9.5 21h5"/>
+              </svg>
+              <span>Learn</span>
+            </button>
+            <button class="nav-item" data-tab="3">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M19.5 14.5A7.5 7.5 0 0 1 9.5 4.5a7.5 7.5 0 1 0 10 10z"/>
+                <path d="M16.5 5.2l.55 1.35 1.35.55-1.35.55-.55 1.35-.55-1.35-1.35-.55 1.35-.55z" fill="currentColor" stroke="none"/>
+              </svg>
+              <span>Rewards</span>
+            </button>
+            <button class="nav-item" data-tab="4">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="8.5" r="3.5"/>
+                <path d="M5.5 19.5c1.5-3 3.8-4.5 6.5-4.5s5 1.5 6.5 4.5"/>
+              </svg>
+              <span>Profile</span>
+            </button>
+          </nav>
+        </div>
+
+        <!-- FULL-SCREEN LISTENING SANCTUARY OVERLAY -->
+        <div class="listening-overlay" id="listeningOverlay" aria-hidden="true">
+          <div class="listening-ambient-layer">
+            <div class="listening-forest-rays"></div>
+          </div>
+
+          <!-- Quiet Top Bar -->
+          <div class="listening-top-bar">
+            <button class="icon-btn-clean" id="closeListeningBtn" style="color: #EDE7DB;" aria-label="Collapse Listening Sanctuary">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6 9l6 6 6-6" />
+              </svg>
+            </button>
+            <span class="listening-mood-label" id="listeningMoodLabel">RAINY SANCTUARY</span>
+            <button class="icon-btn-clean" id="readAyahBtn" style="color: #EDE7DB;" title="Read Ayah in Quran Reader" aria-label="Read Ayah">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 6.5C10 5 7 4.5 4 5.2v13c3-.7 6-.2 8 1.3m0-13c2-1.5 5-2 8-1.3v13c-3-.7-6-.2-8 1.3m0-13v13"/>
+              </svg>
+            </button>
+          </div>
+
+          <!-- Centered Luminous Pointed Barakah Arch Progress Halo -->
+          <div class="listening-arch-center">
+            <svg style="position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible;" viewBox="0 0 248 300" fill="none">
+              <path
+                d="M 24 286 L 24 156 C 24 84 76 54 124 14 C 172 54 224 84 224 156 L 224 286"
+                stroke="rgba(230, 207, 163, 0.22)"
+                stroke-width="1.6"
+                stroke-linecap="round"
+              />
+              <path
+                d="M 24 286 L 24 156 C 24 84 76 54 124 14 C 172 54 204 74 218 118"
+                stroke="#E6CFA3"
+                stroke-width="2"
+                stroke-linecap="round"
+              />
+              <circle cx="218" cy="118" r="4.5" fill="#FFF7E6" />
+            </svg>
+
+            <div class="font-serif-editorial" style="font-size: 31px; line-height: 1.18; color: #F4EFE6;">
+              Surah<br/>Ar-Rahman
+            </div>
+            <div style="font-size: 13px; color: rgba(237, 231, 219, 0.68); margin-top: 8px;">
+              Mishary Alafasy
+            </div>
+            <div class="tabular-nums" style="font-size: 11px; color: rgba(237, 231, 219, 0.48); margin-top: 6px;">
+              Ayah 13 of 78
+            </div>
+          </div>
+
+          <!-- Bespoke 1.5px Architectural Player Controls -->
+          <div class="listening-controls-wrap">
+            <div class="scrub-bar-wrap">
+              <div class="scrub-track">
+                <div class="scrub-fill" id="listeningScrubFill"></div>
+                <svg class="scrub-star-bead" id="listeningStarBead" width="12" height="12" viewBox="0 0 12 12" fill="currentColor">
+                  <path d="M6 0L7.4 4.6L12 6L7.4 7.4L6 12L4.6 7.4L0 6L4.6 4.6Z" />
+                </svg>
+              </div>
+              <div class="scrub-times tabular-nums">
+                <span>04:12</span>
+                <span>14:30</span>
+              </div>
+            </div>
+
+            <div class="transport-row">
+              <!-- Hairline Previous Ayah -->
+              <button class="icon-btn-clean" style="color: #E6CFA3;" aria-label="Previous Ayah">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="6" y1="6" x2="6" y2="18" />
+                  <path d="M18 6l-8 6 8 6" />
+                </svg>
+              </button>
+
+              <!-- Bespoke Pointed-Arch Pause/Play Frame -->
+              <button class="arch-play-btn" id="listeningPlayPauseBtn" aria-label="Play or Pause">
+                <svg width="56" height="60" viewBox="0 0 56 60" fill="none">
+                  <path
+                    d="M 10 52 L 10 28 C 10 18 19 12 28 5 C 37 12 46 18 46 28 L 46 52 Z"
+                    stroke="#E6CFA3"
+                    stroke-width="1.5"
+                    stroke-linejoin="round"
+                  />
+                  <g id="listeningPauseStrokes" stroke="#E6CFA3" stroke-width="1.6" stroke-linecap="round">
+                    <line x1="23.5" y1="24" x2="23.5" y2="38" />
+                    <line x1="32.5" y1="24" x2="32.5" y2="38" />
+                  </g>
+                  <path id="listeningPlayStroke" class="hidden" d="M24 23l11 8-11 8V23z" stroke="#E6CFA3" stroke-width="1.5" stroke-linejoin="round" />
+                </svg>
+              </button>
+
+              <!-- Hairline Next Ayah -->
+              <button class="icon-btn-clean" style="color: #E6CFA3;" aria-label="Next Ayah">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M6 6l8 6-8 6" />
+                  <line x1="18" y1="6" x2="18" y2="18" />
+                </svg>
+              </button>
+            </div>
+
+            <div class="utility-row">
+              <!-- Breeze Mood Switcher Icon -->
+              <button class="icon-btn-clean" id="toggleMoodBtn" style="color: #E6CFA3;" title="Switch Rainy Sanctuary / Forest Dawn">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+                  <path d="M4 9h10.5a2.5 2.5 0 1 0-2.5-2.5" />
+                  <path d="M4 13h14a2 2 0 1 1-2 2" />
+                  <path d="M4 17h7.5a1.5 1.5 0 1 1-1.5 1.5" />
+                </svg>
+              </button>
+
+              <!-- Ambience 18% Mix Slider -->
+              <div class="ambience-slider-wrap">
+                <input type="range" id="ambienceSlider" min="0" max="35" value="18" />
+                <span class="tabular-nums" id="ambienceLabel" style="font-size: 10.5px; color: rgba(237, 231, 219, 0.56);">Ambience 18%</span>
+              </div>
+
+              <!-- Crescent Sleep Timer Icon -->
+              <button class="icon-btn-clean" style="color: #E6CFA3;" title="Sleep Timer: End of Surah">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+                  <path d="M18.5 14.5A6.5 6.5 0 0 1 9.5 5.5a6.5 6.5 0 1 0 9 9z" />
+                  <path d="M14.5 5.5a6.5 6.5 0 0 1 4.5 4.5" stroke-dasharray="1.5 3" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- PRIVATE REFLECTION MODAL SHEET -->
+        <div class="modal-backdrop" id="reflectionModal">
+          <div class="modal-sheet">
+            <div class="sheet-handle"></div>
+            <div class="section-kicker" style="margin-bottom: 4px;">PRIVATE REFLECTION</div>
+            <div class="font-serif-editorial" style="font-size: 20px;">Sahih al-Bukhari · 6464</div>
+            <textarea class="reflection-textarea" id="reflectionInput" placeholder="Write a quiet note to yourself on consistency today..."></textarea>
+            <button class="sheet-primary-btn" id="saveReflectionBtn">Save Quietly</button>
+          </div>
+        </div>
+
+        <!-- VERIFIED RAIN & THUNDER DUA MODAL SHEET -->
+        <div class="modal-backdrop" id="duaModal">
+          <div class="modal-sheet">
+            <div class="sheet-handle"></div>
+            <div class="section-kicker" style="margin-bottom: 6px;">VERIFIED SUNNAH DUA</div>
+            <div class="font-serif-editorial" style="font-size: 20px; margin-bottom: 10px;">When Rain Falls</div>
+            <div style="font-size: 20px; text-align: right; line-height: 1.7; margin-bottom: 8px; direction: rtl;">
+              اللَّهُمَّ صَيِّبًا نَافِعًا
+            </div>
+            <div class="font-serif-editorial" style="font-style: italic; font-size: 15px; color: var(--ink-secondary); margin-bottom: 14px;">
+              “O Allah, make it a beneficial rain.” — Sahih al-Bukhari 1032
+            </div>
+            <div class="hairline-divider" style="margin-bottom: 14px;"></div>
+            <div class="font-serif-editorial" style="font-size: 18px; margin-bottom: 8px;">Upon Hearing Thunder</div>
+            <div style="font-size: 18px; text-align: right; line-height: 1.7; margin-bottom: 6px; direction: rtl;">
+              سُبْحَانَ الَّذِي يُسَبِّحُ الرَّعْدُ بِحَمْدِهِ وَالْمَلَائِكَةُ مِنْ خِيفَتِهِ
+            </div>
+            <div class="font-serif-editorial" style="font-style: italic; font-size: 14px; color: var(--ink-secondary); margin-bottom: 16px;">
+              “Glory be to Him Whom the thunder glorifies with His praise, and the angels out of awe of Him.” — Al-Muwatta 2/992
+            </div>
+            <button class="sheet-primary-btn" id="closeDuaBtn">Ameen</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right: Clean Controls Dock -->
+    <aside class="controls-dock">
+      <div>
+        <div style="font-size: 10px; text-transform: uppercase; letter-spacing: 0.18em; color: rgba(230, 207, 163, 0.82);">Barakah Prototype</div>
+        <h2 class="font-serif-editorial" style="font-size: 20px; font-weight: 400; margin: 2px 0 0; color: rgba(255, 255, 255, 0.95);">
+          Sanctuary Controls
+        </h2>
+      </div>
+
+      <!-- 1. Time of Day Slider + Presets + Play/Pause 24h Cycle -->
+      <div>
+        <div class="dock-label-row">
+          <span style="color: rgba(255, 255, 255, 0.65);">Time of Day</span>
+          <span class="tabular-nums" style="color: #E6CFA3; font-weight: 500;" id="dockTimeLabel">7:45 AM · Dhuhr</span>
+        </div>
+        <input type="range" id="timeSlider" min="0" max="1439" value="465" />
+        <div class="chip-row" id="prayerJumpBtns">
+          <button class="chip-btn" data-mins="315">Fajr</button>
+          <button class="chip-btn active" data-mins="465">Sunrise/Duha</button>
+          <button class="chip-btn" data-mins="748">Dhuhr</button>
+          <button class="chip-btn" data-mins="941">Asr</button>
+          <button class="chip-btn" data-mins="1068">Maghrib</button>
+          <button class="chip-btn" data-mins="1212">Isha</button>
+        </div>
+        <button id="playCycleBtn" class="dock-action-btn" style="margin-top: 8px;">▶ Play 24h Cycle</button>
+      </div>
+
+      <!-- 2. Weather Selector + Pulse Lightning + Rain & Thunder Dua -->
+      <div class="dock-section">
+        <div class="dock-label-row">
+          <span style="color: rgba(255, 255, 255, 0.65);">Weather Mode</span>
+          <span style="color: rgba(255, 255, 255, 0.48); font-size: 10.5px;" id="dockWeatherLabel">Clear</span>
+        </div>
+        <div class="chip-row" id="weatherBtns" style="margin-top: 0;">
+          <button class="chip-btn active" data-weather="clear">Clear</button>
+          <button class="chip-btn" data-weather="misty">Misty</button>
+          <button class="chip-btn" data-weather="cloudy">Cloudy</button>
+          <button class="chip-btn" data-weather="rain">Rain</button>
+          <button class="chip-btn" data-weather="thunderstorm">Thunderstorm</button>
+        </div>
+        <div class="dock-btn-grid">
+          <button id="pulseLightningBtn" class="dock-action-btn gold">⚡ Pulse Lightning</button>
+          <button id="openDuaDockBtn" class="dock-action-btn">Rain &amp; Thunder Dua</button>
+        </div>
+      </div>
+
+      <!-- 3. View & Surface Controls -->
+      <div class="dock-section">
+        <div class="dock-label-row">
+          <span style="color: rgba(255, 255, 255, 0.70);">Surface Veil</span>
+          <span style="font-size: 10.5px; color: #E6CFA3;" id="veilStatusLabel">82% Frosted Vellum</span>
+        </div>
+        <div class="segmented-control" id="veilToggleGroup">
+          <button class="seg-btn active" data-veil="vellum">82% Frosted Vellum</button>
+          <button class="seg-btn" data-veil="solid">100% Solid</button>
+        </div>
+        <div class="dock-btn-grid">
+          <button id="scrollToggleBtn" class="dock-action-btn gold">↓ Scroll to 3-Zone</button>
+          <button id="miniPlayerToggleBtn" class="dock-action-btn">Toggle Mini-Player</button>
+        </div>
+        <button id="openListeningDockBtn" class="dock-action-btn" style="margin-top: 8px;">Open Listening Sanctuary</button>
+      </div>
+
+      <!-- 4. Hairline Cradle Motion Hint Card -->
+      <div class="dock-hint-card">
+        <strong style="color: #E6CFA3; font-weight: 500;">Hairline Cradle Physics:</strong>
+        Tap across the <strong>5 Bottom Nav tabs</strong> and the <strong>6 Prayer Timings</strong> (below the fold) to test the critically damped concave hairline dip and gliding Sanctuary Gold glow.
+      </div>
+    </aside>
+  </div>
+
+  <script>
+    /* =========================================================================
+       BARAKAH — THE LIVING SANCTUARY ENGINE
+       Locked 60fps canvas + Critically Damped Hairline Cradle Spring Physics
+       ========================================================================= */
+    (function () {
+      'use strict';
+
+      const PRAYERS = [
+        { id: 'fajr',    name: 'Fajr',    mins: 332,  label: '5:32 AM',  short: '5:32a',  isObligatory: true },
+        { id: 'sunrise', name: 'Sunrise', mins: 418,  label: '6:58 AM',  short: '6:58a',  isObligatory: false },
+        { id: 'dhuhr',   name: 'Dhuhr',   mins: 748,  label: '12:28 PM', short: '12:28p', isObligatory: true },
+        { id: 'asr',     name: 'Asr',     mins: 941,  label: '3:41 PM',  short: '3:41p',  isObligatory: true },
+        { id: 'maghrib', name: 'Maghrib', mins: 1068, label: '5:48 PM',  short: '5:48p',  isObligatory: true },
+        { id: 'isha',    name: 'Isha',    mins: 1212, label: '8:12 PM',  short: '8:12p',  isObligatory: true }
+      ];
+
+      const SKY_ANCHORS = [
+        { mins: 0,    top: [11, 19, 23],   mid: [15, 28, 30],   bot: [19, 34, 33],   isDark: true,  warmth: 0.05 },
+        { mins: 332,  top: [26, 37, 53],   mid: [60, 77, 98],   bot: [215, 194, 175],isDark: true,  warmth: 0.45 },
+        { mins: 418,  top: [168, 184, 198],mid: [222, 214, 198],bot: [244, 232, 212],isDark: false, warmth: 0.72 },
+        { mins: 465,  top: [184, 196, 206],mid: [228, 224, 212],bot: [246, 240, 228],isDark: false, warmth: 0.58 },
+        { mins: 748,  top: [216, 224, 228],mid: [237, 234, 226],bot: [246, 242, 233],isDark: false, warmth: 0.24 },
+        { mins: 941,  top: [217, 200, 180],mid: [232, 212, 183],bot: [242, 228, 206],isDark: false, warmth: 0.65 },
+        { mins: 1068, top: [58, 49, 66],   mid: [124, 83, 78],  bot: [201, 123, 83], isDark: true,  warmth: 0.95 },
+        { mins: 1212, top: [11, 19, 23],   mid: [15, 28, 30],   bot: [19, 34, 33],   isDark: true,  warmth: 0.05 },
+        { mins: 1440, top: [11, 19, 23],   mid: [15, 28, 30],   bot: [19, 34, 33],   isDark: true,  warmth: 0.05 }
+      ];
+
+      const state = {
+        minutes: 465,          // Default: 7:45 AM Sunrise / Duha
+        weather: 'clear',      // Default: Clear
+        veilMode: 'vellum',    // Default: 82% Frosted Vellum
+        miniPlayerVisible: true,
+        miniPlaying: true,
+        miniProgress: 34,
+        listeningMood: 'rain', // 'rain' | 'forest'
+        autoPlay: false,
+        scrollProgress: 0,
+        dhikrCount: 33,
+        activeTabIndex: 0,
+        activePrayerIndex: 2,  // Dhuhr at 7:45 AM
+        isScrubbing: false,
+        scrubMinutes: 465,
+        springActive: false,
+        springVel: 0,
+        lightning: { active: false, startTime: 0, intensity: 0, veins: [] },
+        nextLightningAt: 0
+      };
+
+      const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
+      const lerp = (a, b, t) => a + (b - a) * t;
+      const smoothstep = (e0, e1, x) => {
+        const t = clamp((x - e0) / (e1 - e0), 0, 1);
+        return t * t * (3 - 2 * t);
+      };
+      const lerpRGB = (c1, c2, t) => [
+        Math.round(lerp(c1[0], c2[0], t)),
+        Math.round(lerp(c1[1], c2[1], t)),
+        Math.round(lerp(c1[2], c2[2], t))
+      ];
+      const rgbStr = (c, a = 1) => `rgba(${c[0]}, ${c[1]}, ${c[2]}, ${a})`;
+
+      /* =======================================================================
+         SHARED CRITICALLY DAMPED SPRING PHYSICS (ZERO OVERSHOOT)
+         zeta = 1.0 -> damping = 2 * sqrt(stiffness)
+         ======================================================================= */
+      function createCriticalSpring(initialValue, stiffness = 210) {
+        return {
+          value: initialValue,
+          target: initialValue,
+          velocity: 0,
+          stiffness,
+          damping: 2 * Math.sqrt(stiffness)
+        };
+      }
+
+      function stepCriticalSpring(sp, dt) {
+        const force = (sp.target - sp.value) * sp.stiffness;
+        const accel = force - sp.velocity * sp.damping;
+        sp.velocity += accel * dt;
+        sp.value += sp.velocity * dt;
+        if (Math.abs(sp.target - sp.value) < 0.08 && Math.abs(sp.velocity) < 0.08) {
+          sp.value = sp.target;
+          sp.velocity = 0;
+        }
+        return sp.value;
+      }
+
+      /* Build graceful cubic Bezier concave hairline cradle path */
+      function buildCradlePath(width, baseY, centerX, dipDepth, halfWidth) {
+        const leftX = clamp(centerX - halfWidth, 0, width);
+        const rightX = clamp(centerX + halfWidth, 0, width);
+        const cpOffset = halfWidth * 0.48;
+        const dipY = baseY + dipDepth;
+        return [
+          `M 0 ${baseY}`,
+          `L ${leftX.toFixed(2)} ${baseY}`,
+          `C ${(leftX + cpOffset).toFixed(2)} ${baseY}, ${(centerX - cpOffset * 0.72).toFixed(2)} ${dipY.toFixed(2)}, ${centerX.toFixed(2)} ${dipY.toFixed(2)}`,
+          `C ${(centerX + cpOffset * 0.72).toFixed(2)} ${dipY.toFixed(2)}, ${(rightX - cpOffset).toFixed(2)} ${baseY}, ${rightX.toFixed(2)} ${baseY}`,
+          `L ${width.toFixed(2)} ${baseY}`
+        ].join(' ');
+      }
+
+      /* =======================================================================
+         1. ZERO-PIXELATION TWO-BAND MULTI-LOBED CLOUDS
+         ======================================================================= */
+      function bakeSmoothCloudLayer(w, h, seed, isHighWispy) {
+        const off = document.createElement('canvas');
+        off.width = w;
+        off.height = h;
+        const octx = off.getContext('2d');
+
+        let s = seed;
+        const rand = () => {
+          s = (s * 16807) % 2147483647;
+          return (s - 1) / 2147483646;
+        };
+
+        const puffCount = isHighWispy ? 18 : 26;
+        for (let i = 0; i < puffCount; i++) {
+          const t = i / Math.max(1, puffCount - 1);
+          const cx = w * (0.14 + t * 0.72 + (rand() - 0.5) * 0.14);
+          const archLift = Math.sin(t * Math.PI) * (isHighWispy ? 0.14 : 0.24);
+          const cy = h * (0.58 - archLift + (rand() - 0.5) * 0.16);
+          const rx = w * (isHighWispy ? (0.14 + rand() * 0.14) : (0.12 + rand() * 0.12));
+          const ry = rx * (isHighWispy ? (0.34 + rand() * 0.14) : (0.52 + rand() * 0.18));
+
+          octx.save();
+          octx.translate(cx, cy);
+          octx.scale(1, ry / rx);
+
+          const grad = octx.createRadialGradient(0, 0, rx * 0.05, 0, 0, rx);
+          const alpha = isHighWispy ? (0.14 + rand() * 0.10) : (0.20 + rand() * 0.14);
+          grad.addColorStop(0.0,  `rgba(255, 255, 255, ${alpha})`);
+          grad.addColorStop(0.45, `rgba(255, 255, 255, ${alpha * 0.55})`);
+          grad.addColorStop(0.78, `rgba(255, 255, 255, ${alpha * 0.16})`);
+          grad.addColorStop(1.0,  'rgba(255, 255, 255, 0)');
+
+          octx.fillStyle = grad;
+          octx.beginPath();
+          octx.arc(0, 0, rx, 0, Math.PI * 2);
+          octx.fill();
+          octx.restore();
+        }
+        return off;
+      }
+
+      const HIGH_CLOUD_SPRITES = [
+        bakeSmoothCloudLayer(384, 160, 104729, true),
+        bakeSmoothCloudLayer(384, 160, 224737, true)
+      ];
+      const LOW_CLOUD_SPRITES = [
+        bakeSmoothCloudLayer(384, 192, 350377, false),
+        bakeSmoothCloudLayer(384, 192, 479909, false)
+      ];
+
+      const HIGH_CLOUDS = [
+        { x: -0.18, y: 0.04, w: 0.96, h: 0.20, speed: 0.0045, opacity: 0.52, type: 0 },
+        { x:  0.46, y: 0.09, w: 0.92, h: 0.19, speed: 0.0055, opacity: 0.46, type: 1 }
+      ];
+      const LOW_CLOUDS = [
+        { x: -0.12, y: 0.14, w: 0.90, h: 0.26, speed: 0.009,  opacity: 0.84, type: 0 },
+        { x:  0.40, y: 0.19, w: 0.94, h: 0.28, speed: 0.0115, opacity: 0.88, type: 1 },
+        { x: -0.48, y: 0.23, w: 0.88, h: 0.25, speed: 0.008,  opacity: 0.78, type: 0 }
+      ];
+
+      const cloudTintCanvas = document.createElement('canvas');
+      cloudTintCanvas.width = 384;
+      cloudTintCanvas.height = 192;
+      const cloudTintCtx = cloudTintCanvas.getContext('2d');
+
+      /* =======================================================================
+         2. ATMOSPHERIC PARTICLES & PROCEDURAL LIGHTNING
+         ======================================================================= */
+      const TYNDALL_MOTES = Array.from({ length: 30 }, (_, i) => ({
+        x: (i * 0.0333 + Math.random() * 0.025) % 1,
+        y: 0.05 + Math.random() * 0.62,
+        vx: 0.0016 + Math.random() * 0.0028,
+        vy: -0.0022 + Math.random() * 0.0044,
+        r: 0.52 + Math.random() * 0.23, // 1px - 1.5px diameter
+        phaseX: Math.random() * Math.PI * 2,
+        phaseY: Math.random() * Math.PI * 2,
+        shimmerPhase: Math.random() * Math.PI * 2,
+        shimmerSpeed: 0.0012 + Math.random() * 0.0016
+      }));
+
+      const STARS = Array.from({ length: 54 }, () => ({
+        x: Math.random(),
+        y: Math.random() * 0.56,
+        r: 0.5 + Math.random() * 1.0,
+        phase: Math.random() * Math.PI * 2,
+        speed: 0.001 + Math.random() * 0.0015
+      }));
+
+      const RAINDROPS = Array.from({ length: 120 }, (_, i) => {
+        const near = i % 2 === 0;
+        return {
+          x: Math.random() * 1.18,
+          y: Math.random(),
+          speed: near ? 1.08 : 0.68,
+          len: near ? 20 : 13,
+          width: 0.75,
+          alpha: near ? 0.34 : 0.18
+        };
+      });
+
+      function generateLightningVeins() {
+        const veins = [];
+        const startX = 0.22 + Math.random() * 0.56;
+        const startY = 0.04 + Math.random() * 0.08;
+        const endX = clamp(startX + (Math.random() - 0.5) * 0.36, 0.12, 0.88);
+        const endY = startY + 0.16 + Math.random() * 0.10;
+
+        const buildBranch = (x0, y0, x1, y1, steps, jitter, width) => {
+          const pts = [{ x: x0, y: y0 }];
+          for (let i = 1; i < steps; i++) {
+            const t = i / steps;
+            pts.push({
+              x: lerp(x0, x1, t) + (Math.random() - 0.5) * jitter,
+              y: lerp(y0, y1, t) + (Math.random() - 0.5) * jitter * 0.45
+            });
+          }
+          pts.push({ x: x1, y: y1 });
+          return { pts, width };
+        };
+
+        const main = buildBranch(startX, startY, endX, endY, 10, 0.075, 1.5);
+        veins.push(main);
+        const p1 = main.pts[3];
+        veins.push(buildBranch(p1.x, p1.y, p1.x + (Math.random() > 0.5 ? 0.12 : -0.12), p1.y + 0.09, 5, 0.04, 0.85));
+        const p2 = main.pts[6];
+        veins.push(buildBranch(p2.x, p2.y, p2.x + (Math.random() > 0.5 ? 0.09 : -0.09), p2.y + 0.07, 4, 0.035, 0.7));
+        return veins;
+      }
+
+      // Multi-pulse strobe: 100% (40ms) -> 15% (45ms) -> 75% (30ms) -> 260ms decay
+      function evaluateLightningEnvelope(elapsedMs) {
+        if (elapsedMs < 0) return 0;
+        if (elapsedMs < 40) return 1.0;
+        if (elapsedMs < 85) return 0.15;
+        if (elapsedMs < 115) return 0.75;
+        if (elapsedMs < 375) {
+          const decayT = (elapsedMs - 115) / 260;
+          return 0.75 * Math.pow(1 - decayT, 2.2);
+        }
+        return 0;
+      }
+
+      function triggerLightning() {
+        state.lightning.active = true;
+        state.lightning.startTime = performance.now();
+        state.lightning.veins = generateLightningVeins();
+      }
+
+      /* =======================================================================
+         3. TIME, PRAYER & SKY INTERPOLATION
+         ======================================================================= */
+      function formatMinutes(m) {
+        const wrapped = ((Math.round(m) % 1440) + 1440) % 1440;
+        const h24 = Math.floor(wrapped / 60);
+        const min = wrapped % 60;
+        const ampm = h24 >= 12 ? 'PM' : 'AM';
+        const h12 = h24 % 12 === 0 ? 12 : h24 % 12;
+        return {
+          full: `${h12}:${String(min).padStart(2, '0')} ${ampm}`,
+          hm: `${h12}:${String(min).padStart(2, '0')}`,
+          ampm
+        };
+      }
+
+      function getNextPrayer(mins) {
+        const m = ((mins % 1440) + 1440) % 1440;
+        for (let i = 0; i < PRAYERS.length; i++) {
+          if (m < PRAYERS[i].mins) {
+            const prev = PRAYERS[(i - 1 + PRAYERS.length) % PRAYERS.length];
+            const diff = PRAYERS[i].mins - m;
+            const span = i === 0 ? (PRAYERS[0].mins + 1440 - prev.mins) : (PRAYERS[i].mins - prev.mins);
+            return { next: PRAYERS[i], index: i, diff, progress: clamp((span - diff) / span, 0, 1) };
+          }
+        }
+        const prev = PRAYERS[PRAYERS.length - 1];
+        const next = PRAYERS[0];
+        const diff = (1440 - m) + next.mins;
+        const span = (1440 - prev.mins) + next.mins;
+        return { next, index: 0, diff, progress: clamp((span - diff) / span, 0, 1) };
+      }
+
+      function formatCountdown(diffMins) {
+        const d = Math.max(1, Math.round(diffMins));
+        const h = Math.floor(d / 60);
+        const m = d % 60;
+        if (h === 0) return `in ${m}m`;
+        if (m === 0) return `in ${h}h`;
+        return `in ${h}h ${m}m`;
+      }
+
+      function getSkyState(mins) {
+        const m = ((mins % 1440) + 1440) % 1440;
+        let a = SKY_ANCHORS[0], b = SKY_ANCHORS[1];
+        for (let i = 0; i < SKY_ANCHORS.length - 1; i++) {
+          if (m >= SKY_ANCHORS[i].mins && m <= SKY_ANCHORS[i + 1].mins) {
+            a = SKY_ANCHORS[i];
+            b = SKY_ANCHORS[i + 1];
+            break;
+          }
+        }
+        const t = (m - a.mins) / Math.max(1, b.mins - a.mins);
+        let top = lerpRGB(a.top, b.top, t);
+        let mid = lerpRGB(a.mid, b.mid, t);
+        let bot = lerpRGB(a.bot, b.bot, t);
+        let isDark = t < 0.5 ? a.isDark : b.isDark;
+
+        if (state.weather === 'rain') {
+          const slateTop = isDark ? [18, 28, 36] : [86, 102, 112];
+          const slateBot = isDark ? [28, 42, 50] : [126, 140, 148];
+          top = lerpRGB(top, slateTop, 0.54);
+          mid = lerpRGB(mid, slateTop, 0.46);
+          bot = lerpRGB(bot, slateBot, 0.50);
+          isDark = true;
+        } else if (state.weather === 'thunderstorm') {
+          top = lerpRGB(top, [14, 21, 31], 0.80);
+          mid = lerpRGB(mid, [24, 34, 46], 0.74);
+          bot = lerpRGB(bot, [36, 46, 56], 0.70);
+          isDark = true;
+        } else if (state.weather === 'misty') {
+          const mist = isDark ? [48, 58, 64] : [224, 222, 216];
+          bot = lerpRGB(bot, mist, 0.36);
+        }
+
+        let nightFactor = 0;
+        if (m >= 1068) nightFactor = clamp((m - 1068) / 90, 0, 1);
+        else if (m <= 360) nightFactor = clamp((360 - m) / 65, 0, 1);
+
+        const daySpan = 1120 - 370;
+        const solarT = clamp((m - 370) / daySpan, 0, 1);
+        const sunX = lerp(0.15, 0.88, solarT);
+        const sunY = lerp(0.22, 0.36, solarT) - Math.sin(solarT * Math.PI) * 0.16;
+        const dayVisibility = smoothstep(370, 415, m) * (1 - smoothstep(1065, 1120, m));
+
+        const sunriseCore = 1 - smoothstep(0.02, 0.24, solarT);
+        const maghribCore = smoothstep(0.76, 0.96, solarT);
+        const horizonCoreFactor = clamp((sunriseCore + maghribCore) * dayVisibility, 0, 1);
+
+        return {
+          top, mid, bot, isDark, nightFactor,
+          sunX, sunY, solarT, dayVisibility, horizonCoreFactor,
+          warmth: lerp(a.warmth, b.warmth, t)
+        };
+      }
+
+      function applyThemeTokens(sky) {
+        const root = document.documentElement.style;
+        if (sky.isDark) {
+          root.setProperty('--ink-primary', '#EDE7DB');
+          root.setProperty('--ink-secondary', 'rgba(237, 231, 219, 0.72)');
+          root.setProperty('--ink-muted', 'rgba(237, 231, 219, 0.45)');
+          root.setProperty('--hairline', 'rgba(237, 231, 219, 0.12)');
+          root.setProperty('--arch-stroke', '#E6CFA3');
+          root.setProperty('--arch-glow', 'rgba(230, 207, 163, 0.52)');
+          root.setProperty('--accent-active', '#E6CFA3');
+          root.setProperty('--accent-glow-soft', 'rgba(230, 207, 163, 0.18)');
+          root.setProperty('--orb-color', '#FFF9EB');
+          root.setProperty('--surface-glass', 'rgba(11, 19, 23, 0.84)');
+          root.setProperty('--surface-reading-veil', 'rgba(11, 19, 23, 0.82)');
+          root.setProperty('--surface-reading-solid', '#0B1317');
+          root.setProperty('--surface-veil-fade', 'rgba(11, 19, 23, 0)');
+          root.setProperty('--scrim-color', 'rgba(10, 16, 20, 0.28)');
+          root.setProperty('--sheet-bg', '#0E171C');
+        } else {
+          root.setProperty('--ink-primary', '#1C1B18');
+          root.setProperty('--ink-secondary', 'rgba(28, 27, 24, 0.72)');
+          root.setProperty('--ink-muted', 'rgba(28, 27, 24, 0.48)');
+          root.setProperty('--hairline', 'rgba(28, 27, 24, 0.13)');
+          root.setProperty('--arch-stroke', '#9A7B4F');
+          root.setProperty('--arch-glow', 'rgba(154, 123, 79, 0.40)');
+          root.setProperty('--accent-active', '#9A7B4F');
+          root.setProperty('--accent-glow-soft', 'rgba(154, 123, 79, 0.18)');
+          root.setProperty('--orb-color', '#FFFDF8');
+          root.setProperty('--surface-glass', 'rgba(246, 242, 233, 0.86)');
+          root.setProperty('--surface-reading-veil', 'rgba(246, 242, 233, 0.82)');
+          root.setProperty('--surface-reading-solid', '#F6F2E9');
+          root.setProperty('--surface-veil-fade', 'rgba(246, 242, 233, 0)');
+          root.setProperty('--scrim-color', 'rgba(246, 242, 233, 0.28)');
+          root.setProperty('--sheet-bg', '#F6F2E9');
+        }
+      }
+
+      /* =======================================================================
+         4. BOOTSTRAP ON DOMContentLoaded
+         ======================================================================= */
+      function init() {
+        const byId = (id) => document.getElementById(id);
+        const on = (id, evt, fn) => {
+          const el = byId(id);
+          if (el) el.addEventListener(evt, fn);
+        };
+
+        const deviceScreen = byId('deviceScreen');
+        const skyCanvas = byId('skyCanvas');
+        const archPath = byId('archPath');
+        const archOrb = byId('archOrb');
+        const archOrbHalo = byId('archOrbHalo');
+        const archStage = byId('archStage');
+        const phoneScroll = byId('phoneScroll');
+        const sanctuaryBar = byId('sanctuaryBar');
+        const editorialBelow = byId('editorialBelow');
+        const veilTransitionCap = byId('veilTransitionCap');
+        const miniPlayer = byId('miniPlayer');
+        const timeSlider = byId('timeSlider');
+        const scrollToggleBtn = byId('scrollToggleBtn');
+        const playCycleBtn = byId('playCycleBtn');
+
+        // Hairline Cradle DOM elements
+        const bottomNavWrap = byId('bottomNavWrap');
+        const navCradlePath = byId('navCradlePath');
+        const navCradleGlow = byId('navCradleGlow');
+        const navGlidingDot = byId('navGlidingDot');
+        const navItems = Array.from(document.querySelectorAll('#bottomNav .nav-item'));
+
+        const prayerStripWrap = byId('prayerStripWrap');
+        const timetableGrid = byId('timetableGrid');
+        const prayerTrackPath = byId('prayerTrackPath');
+        const prayerBead = byId('prayerBead');
+        const prayerBeadHalo = byId('prayerBeadHalo');
+
+        if (!deviceScreen || !skyCanvas || !archPath) return;
+        const ctx = skyCanvas.getContext('2d');
+        const archTotalLen = archPath.getTotalLength();
+
+        // Two critically damped springs for Bottom Nav & Prayer Strip
+        const navSpring = createCriticalSpring(40, 210);
+        const prayerSpring = createCriticalSpring(140, 210);
+
+        function getTabCenterX(index) {
+          if (!bottomNavWrap || !navItems[index]) return 40;
+          const wrapRect = bottomNavWrap.getBoundingClientRect();
+          const btnRect = navItems[index].getBoundingClientRect();
+          return (btnRect.left - wrapRect.left) + btnRect.width * 0.5;
+        }
+
+        function getPrayerColCenterX(index) {
+          if (!prayerStripWrap || !timetableGrid) return 140;
+          const cols = timetableGrid.querySelectorAll('.prayer-col');
+          if (!cols[index]) return 140;
+          const wrapRect = prayerStripWrap.getBoundingClientRect();
+          const colRect = cols[index].getBoundingClientRect();
+          return (colRect.left - wrapRect.left) + colRect.width * 0.5;
+        }
+
+        function syncCradleTargets(snapImmediate) {
+          const navTarget = getTabCenterX(state.activeTabIndex);
+          navSpring.target = navTarget;
+          if (snapImmediate) {
+            navSpring.value = navTarget;
+            navSpring.velocity = 0;
+          }
+
+          const prayerTarget = getPrayerColCenterX(state.activePrayerIndex);
+          prayerSpring.target = prayerTarget;
+          if (snapImmediate) {
+            prayerSpring.value = prayerTarget;
+            prayerSpring.velocity = 0;
+          }
+        }
+
+        function resizeCanvas() {
+          const rect = deviceScreen.getBoundingClientRect();
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          const w = Math.max(1, Math.round(rect.width));
+          const h = Math.max(1, Math.round(rect.height));
+          if (skyCanvas.width !== w * dpr || skyCanvas.height !== h * dpr) {
+            skyCanvas.width = w * dpr;
+            skyCanvas.height = h * dpr;
+          }
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          ctx.imageSmoothingEnabled = true;
+          syncCradleTargets(true);
+        }
+        window.addEventListener('resize', resizeCanvas);
+
+        /* --- Build 6-Anchor Prayer Timetable Once (Preserves Smooth Transitions) --- */
+        if (timetableGrid) {
+          timetableGrid.innerHTML = PRAYERS.map((p, idx) => {
+            const topIcon = p.isObligatory
+              ? ''
+              : `<div class="sunrise-icon-slot"><svg width="12" height="9" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M2 9.5h12M4.5 9.5a3.5 3.5 0 0 1 7 0M8 2.5v2M3.8 4.8l1.2 1.2M12.2 4.8L11 6" stroke-linecap="round"/></svg></div>`;
+            const nameStyle = p.isObligatory ? '' : 'font-style: italic;';
+            return `
+              <div class="prayer-col ${idx === state.activePrayerIndex ? 'active' : ''}" data-index="${idx}" data-mins="${p.mins}">
+                ${topIcon}
+                <div class="prayer-col-name" style="${nameStyle}">${p.name}</div>
+                <div class="prayer-col-time tabular-nums">${p.short}</div>
+              </div>
+            `;
+          }).join('');
+
+          timetableGrid.querySelectorAll('.prayer-col').forEach((col) => {
+            col.addEventListener('click', () => {
+              const idx = Number(col.dataset.index);
+              state.activePrayerIndex = idx;
+              state.minutes = Number(col.dataset.mins) - 2;
+              if (timeSlider) timeSlider.value = state.minutes;
+              updatePrayerStripActiveClass();
+              syncCradleTargets(false);
+              updateUI(false);
+            });
+          });
+        }
+
+        function updatePrayerStripActiveClass() {
+          if (!timetableGrid) return;
+          timetableGrid.querySelectorAll('.prayer-col').forEach((col, i) => {
+            col.classList.toggle('active', i === state.activePrayerIndex);
+          });
+        }
+
+        /* --- Bottom 5-Tab Navigation Click Handlers --- */
+        navItems.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const idx = Number(btn.dataset.tab);
+            state.activeTabIndex = idx;
+            navItems.forEach((b, i) => b.classList.toggle('active', i === idx));
+            syncCradleTargets(false);
+            if (idx === 0 && phoneScroll && phoneScroll.scrollTop > 120) {
+              phoneScroll.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+          });
+        });
+
+        /* --- Canvas Drawing Functions (ZERO ctx.filter) --- */
+        function drawStars(w, h, sky, now) {
+          if (sky.nightFactor <= 0.05 || state.weather === 'thunderstorm' || state.weather === 'rain') return;
+          const weatherMult = state.weather === 'clear' ? 1.0 : 0.35;
+          ctx.save();
+          STARS.forEach((s) => {
+            const twinkle = 0.55 + 0.45 * Math.sin(now * s.speed + s.phase);
+            const alpha = sky.nightFactor * weatherMult * twinkle * 0.65;
+            ctx.fillStyle = `rgba(244, 239, 230, ${alpha})`;
+            ctx.beginPath();
+            ctx.arc(s.x * w, s.y * h, s.r, 0, Math.PI * 2);
+            ctx.fill();
+          });
+          ctx.restore();
+        }
+
+        function drawMoon(w, h, sky, activeMins) {
+          if (sky.nightFactor <= 0.02 || state.weather === 'thunderstorm') return null;
+          const m = ((activeMins % 1440) + 1440) % 1440;
+          const nightElapsed = m >= 1068 ? (m - 1068) : (m + 1440 - 1068);
+          const nightTotal = (1440 - 1068) + 340;
+          const arcT = clamp(nightElapsed / nightTotal, 0, 1);
+
+          const mx = lerp(0.14, 0.86, arcT) * w;
+          const my = (0.28 - Math.sin(arcT * Math.PI) * 0.14) * h;
+          const r = 18;
+
+          const weatherAtten =
+            state.weather === 'clear' ? 1.0 :
+            state.weather === 'misty' ? 0.65 :
+            state.weather === 'cloudy' ? 0.52 : 0.25;
+          const vis = sky.nightFactor * weatherAtten;
+
+          ctx.save();
+          const halo = ctx.createRadialGradient(mx, my, r * 0.4, mx, my, r * 5.2);
+          halo.addColorStop(0, `rgba(235, 240, 246, ${0.32 * vis})`);
+          halo.addColorStop(0.5, `rgba(215, 226, 236, ${0.12 * vis})`);
+          halo.addColorStop(1, 'rgba(215, 226, 236, 0)');
+          ctx.fillStyle = halo;
+          ctx.beginPath();
+          ctx.arc(mx, my, r * 5.2, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.fillStyle = `rgba(246, 242, 232, ${0.92 * vis})`;
+          ctx.beginPath();
+          ctx.arc(mx, my, r, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+
+          return { mx, my };
+        }
+
+        function drawSun(w, h, sky) {
+          if (sky.dayVisibility <= 0.01 || state.weather === 'thunderstorm') return null;
+
+          const sx = sky.sunX * w;
+          const sy = sky.sunY * h;
+          const weatherAtten =
+            state.weather === 'clear'  ? 1.0 :
+            state.weather === 'misty'  ? 0.72 :
+            state.weather === 'cloudy' ? 0.58 : 0.25;
+          const scrollRestraint = lerp(1.0, 0.60, state.scrollProgress);
+          const vis = sky.dayVisibility * weatherAtten * scrollRestraint;
+
+          const morningColor = [255, 224, 162];
+          const zenithColor  = [255, 251, 238];
+          const sunsetColor  = [244, 152, 102];
+          const bloomRGB = sky.solarT < 0.5
+            ? lerpRGB(morningColor, zenithColor, smoothstep(0.05, 0.45, sky.solarT))
+            : lerpRGB(zenithColor, sunsetColor, smoothstep(0.55, 0.95, sky.solarT));
+
+          ctx.save();
+          ctx.globalCompositeOperation = 'screen';
+
+          if (sky.horizonCoreFactor > 0.02 && state.weather !== 'rain') {
+            const hazeAlpha = sky.horizonCoreFactor * vis * 0.22;
+            const hazeGrad = ctx.createLinearGradient(0, h * 0.18, 0, h * 0.62);
+            hazeGrad.addColorStop(0.0, rgbStr(bloomRGB, 0));
+            hazeGrad.addColorStop(0.45, rgbStr(bloomRGB, hazeAlpha));
+            hazeGrad.addColorStop(1.0, rgbStr(bloomRGB, 0));
+            ctx.fillStyle = hazeGrad;
+            ctx.fillRect(0, h * 0.18, w, h * 0.44);
+          }
+
+          const bloomRadius = lerp(220, 265, 1 - sky.horizonCoreFactor);
+          const peakBloomAlpha = clamp((0.24 + sky.horizonCoreFactor * 0.08) * vis, 0, 0.32);
+          const bloomGrad = ctx.createRadialGradient(sx, sy, 6, sx, sy, bloomRadius);
+          bloomGrad.addColorStop(0.0,  rgbStr(bloomRGB, peakBloomAlpha));
+          bloomGrad.addColorStop(0.42, rgbStr(bloomRGB, peakBloomAlpha * 0.46));
+          bloomGrad.addColorStop(0.78, rgbStr(bloomRGB, peakBloomAlpha * 0.12));
+          bloomGrad.addColorStop(1.0,  rgbStr(bloomRGB, 0));
+          ctx.fillStyle = bloomGrad;
+          ctx.beginPath();
+          ctx.arc(sx, sy, bloomRadius, 0, Math.PI * 2);
+          ctx.fill();
+
+          if (sky.horizonCoreFactor > 0.02 && state.weather !== 'rain') {
+            const coreStrength = sky.horizonCoreFactor * vis * (state.weather === 'cloudy' ? 0.42 : 1.0);
+            const coreGrad = ctx.createRadialGradient(sx, sy, 0, sx, sy, 38);
+            coreGrad.addColorStop(0.0,  `rgba(255, 248, 230, ${0.46 * coreStrength})`);
+            coreGrad.addColorStop(0.50, rgbStr(bloomRGB, 0.28 * coreStrength));
+            coreGrad.addColorStop(0.85, rgbStr(bloomRGB, 0.08 * coreStrength));
+            coreGrad.addColorStop(1.0,  rgbStr(bloomRGB, 0));
+            ctx.fillStyle = coreGrad;
+            ctx.beginPath();
+            ctx.arc(sx, sy, 38, 0, Math.PI * 2);
+            ctx.fill();
+          }
+
+          ctx.restore();
+          return { sx, sy, bloomRGB, vis };
+        }
+
+        function drawMorningSunbeamsAndTyndallMotes(w, h, sky, sunPos, activeMins, dt, now) {
+          if (!sunPos || (state.weather !== 'clear' && state.weather !== 'misty')) return;
+
+          const m = ((activeMins % 1440) + 1440) % 1440;
+          const fadeIn = smoothstep(375, 425, m);
+          const fadeOut = 1 - smoothstep(695, 760, m);
+          const weatherMult = state.weather === 'misty' ? 0.58 : 1.0;
+          const scrollRestraint = lerp(1.0, 0.65, state.scrollProgress);
+          const rayStrength = fadeIn * fadeOut * weatherMult * scrollRestraint;
+          if (rayStrength <= 0.01) return;
+
+          const originX = -w * 0.20;
+          const originY = -h * 0.20;
+          const prog = clamp((m - 390) / (750 - 390), 0, 1);
+          const baseAngle = lerp(0.88, 1.18, prog);
+          const rayRGB = lerpRGB([255, 228, 174], [255, 249, 234], prog);
+
+          const shaftSpecs = [
+            { offsetX: -w * 0.08, width: w * 0.26, len: h * 1.24, opacity: 0.055 },
+            { offsetX:  w * 0.12, width: w * 0.34, len: h * 1.32, opacity: 0.085 },
+            { offsetX:  w * 0.34, width: w * 0.28, len: h * 1.26, opacity: 0.068 },
+            { offsetX:  w * 0.54, width: w * 0.24, len: h * 1.18, opacity: 0.050 }
+          ];
+
+          const dx = Math.cos(baseAngle);
+          const dy = Math.sin(baseAngle);
+          const nx = -dy;
+          const ny = dx;
+          const activeShafts = [];
+
+          ctx.save();
+          shaftSpecs.forEach((s, idx) => {
+            const drift = Math.sin(now * 0.00035 + idx * 1.6) * 8;
+            const sx = originX + s.offsetX + drift;
+            const sy = originY;
+            const halfW = s.width * 0.5;
+            const peakAlpha = s.opacity * rayStrength;
+
+            ctx.save();
+            ctx.translate(sx, sy);
+            ctx.rotate(baseAngle);
+
+            const latGrad = ctx.createLinearGradient(0, -halfW, 0, halfW);
+            latGrad.addColorStop(0.00, rgbStr(rayRGB, 0));
+            latGrad.addColorStop(0.22, rgbStr(rayRGB, peakAlpha * 0.32));
+            latGrad.addColorStop(0.50, rgbStr(rayRGB, peakAlpha));
+            latGrad.addColorStop(0.78, rgbStr(rayRGB, peakAlpha * 0.32));
+            latGrad.addColorStop(1.00, rgbStr(rayRGB, 0));
+
+            ctx.fillStyle = latGrad;
+            ctx.fillRect(0, -halfW, s.len, s.width);
+            ctx.restore();
+
+            activeShafts.push({ sx, sy, halfW, len: s.len, opacity: s.opacity });
+          });
+          ctx.restore();
+
+          ctx.save();
+          TYNDALL_MOTES.forEach((mote) => {
+            const driftX = Math.sin(now * 0.00038 + mote.phaseX) * 0.004;
+            const driftY = Math.cos(now * 0.00032 + mote.phaseY) * 0.0035;
+            mote.x = (mote.x + (mote.vx + driftX) * dt + 1) % 1;
+            mote.y = mote.y + (mote.vy + driftY) * dt;
+            if (mote.y < 0.03) mote.y = 0.68;
+            if (mote.y > 0.70) mote.y = 0.05;
+
+            const px = mote.x * w;
+            const py = mote.y * h;
+
+            let beamCore = 0;
+            for (let i = 0; i < activeShafts.length; i++) {
+              const s = activeShafts[i];
+              const vx = px - s.sx;
+              const vy = py - s.sy;
+              const along = vx * dx + vy * dy;
+              if (along <= 0 || along >= s.len) continue;
+
+              const perp = Math.abs(vx * nx + vy * ny);
+              const coreHalfW = s.halfW * 0.72;
+              if (perp < coreHalfW) {
+                const radialMask = Math.pow(1 - perp / coreHalfW, 1.8);
+                const lengthMask = 1 - smoothstep(s.len * 0.45, s.len * 0.92, along);
+                const hit = radialMask * lengthMask * (s.opacity / 0.085);
+                if (hit > beamCore) beamCore = hit;
+              }
+            }
+
+            if (beamCore <= 0.03) return;
+            const shimmer = 0.58 + 0.42 * Math.sin(now * mote.shimmerSpeed + mote.shimmerPhase);
+            const alpha = clamp(beamCore * rayStrength * shimmer * 0.62, 0, 0.65);
+
+            ctx.fillStyle = `rgba(255, 248, 228, ${alpha})`;
+            ctx.beginPath();
+            ctx.arc(px, py, mote.r, 0, Math.PI * 2);
+            ctx.fill();
+          });
+          ctx.restore();
+        }
+
+        function drawCloudBand(clouds, sprites, w, h, sky, sunPos, moonPos, dt, isLowerBand) {
+          const isStorm = state.weather === 'thunderstorm';
+          const isRain = state.weather === 'rain';
+          const speedMult = isStorm ? 2.1 : isRain ? 1.4 : 1.0;
+
+          let bodyRGB;
+          if (isStorm) {
+            bodyRGB = isLowerBand ? [28, 36, 46] : [52, 62, 74];
+          } else if (isRain) {
+            bodyRGB = sky.isDark ? [44, 54, 64] : [156, 166, 174];
+          } else if (sky.isDark) {
+            bodyRGB = isLowerBand ? [42, 52, 62] : [68, 78, 88];
+          } else if (sky.horizonCoreFactor > 0.15) {
+            bodyRGB = isLowerBand ? [246, 224, 204] : [255, 242, 224];
+          } else {
+            bodyRGB = isLowerBand ? [244, 242, 236] : [255, 253, 248];
+          }
+
+          const rimRGB = sky.isDark ? [204, 216, 228] : [255, 245, 228];
+
+          clouds.forEach((cl) => {
+            cl.x += cl.speed * speedMult * dt;
+            if (cl.x > 1.25) cl.x = -cl.w - 0.18;
+
+            const sprite = sprites[cl.type];
+            const sw = sprite.width;
+            const sh = sprite.height;
+
+            cloudTintCtx.clearRect(0, 0, sw, sh);
+            cloudTintCtx.globalCompositeOperation = 'source-over';
+            cloudTintCtx.drawImage(sprite, 0, 0, sw, sh);
+
+            cloudTintCtx.globalCompositeOperation = 'source-in';
+            cloudTintCtx.fillStyle = rgbStr(bodyRGB, 1);
+            cloudTintCtx.fillRect(0, 0, sw, sh);
+
+            const cx = cl.x * w;
+            const cy = cl.y * h;
+            const cw = cl.w * w;
+            const ch = cl.h * h;
+
+            const lightSource = (sunPos && sky.dayVisibility > 0.05 && !isStorm)
+              ? { x: sunPos.sx, y: sunPos.sy, strength: (0.28 + sky.warmth * 0.25) * sky.dayVisibility }
+              : (moonPos && sky.nightFactor > 0.25 && !isStorm)
+              ? { x: moonPos.mx, y: moonPos.my, strength: 0.24 * sky.nightFactor }
+              : null;
+
+            if (lightSource) {
+              const lx = clamp((lightSource.x - cx) / cw, 0, 1) * sw;
+              const ly = clamp((lightSource.y - cy) / ch, 0, 1) * sh;
+              const rimGrad = cloudTintCtx.createRadialGradient(lx, ly, 4, lx, ly, sw * 0.55);
+              rimGrad.addColorStop(0, rgbStr(rimRGB, lightSource.strength));
+              rimGrad.addColorStop(1, rgbStr(rimRGB, 0));
+              cloudTintCtx.globalCompositeOperation = 'source-atop';
+              cloudTintCtx.fillStyle = rimGrad;
+              cloudTintCtx.fillRect(0, 0, sw, sh);
+            }
+
+            if (isStorm && isLowerBand && state.lightning.intensity > 0.02) {
+              const lRim = cloudTintCtx.createLinearGradient(0, 0, 0, sh);
+              lRim.addColorStop(0, `rgba(210, 220, 255, ${state.lightning.intensity * 0.36})`);
+              lRim.addColorStop(0.55, 'rgba(210, 220, 255, 0)');
+              cloudTintCtx.globalCompositeOperation = 'source-atop';
+              cloudTintCtx.fillStyle = lRim;
+              cloudTintCtx.fillRect(0, 0, sw, sh);
+            }
+
+            ctx.save();
+            ctx.globalCompositeOperation = 'source-over';
+            const weatherOpacity = isStorm ? 0.94 : isRain ? 0.62 : 0.86;
+            ctx.globalAlpha = clamp(cl.opacity * weatherOpacity, 0.15, 0.94);
+            ctx.drawImage(cloudTintCanvas, 0, 0, sw, sh, cx, cy, cw, ch);
+            ctx.restore();
+          });
+        }
+
+        function drawVeiledLightning(w, h) {
+          const intensity = state.lightning.intensity;
+          if (intensity <= 0.01) return;
+
+          ctx.save();
+          const skyLift = ctx.createLinearGradient(0, 0, 0, h * 0.72);
+          skyLift.addColorStop(0.0, `rgba(176, 192, 238, ${intensity * 0.08})`);
+          skyLift.addColorStop(0.55, `rgba(148, 168, 218, ${intensity * 0.05})`);
+          skyLift.addColorStop(1.0, 'rgba(148, 168, 218, 0)');
+          ctx.fillStyle = skyLift;
+          ctx.fillRect(0, 0, w, h * 0.72);
+
+          state.lightning.veins.forEach((branch) => {
+            if (branch.pts.length < 2) return;
+            ctx.strokeStyle = `rgba(196, 206, 255, ${intensity * 0.44})`;
+            ctx.lineWidth = branch.width * 4.2;
+            ctx.lineCap = 'round';
+            ctx.lineJoin = 'round';
+            ctx.beginPath();
+            ctx.moveTo(branch.pts[0].x * w, branch.pts[0].y * h);
+            for (let i = 1; i < branch.pts.length; i++) {
+              ctx.lineTo(branch.pts[i].x * w, branch.pts[i].y * h);
+            }
+            ctx.stroke();
+
+            ctx.strokeStyle = `rgba(242, 245, 255, ${intensity * 0.90})`;
+            ctx.lineWidth = branch.width;
+            ctx.stroke();
+          });
+          ctx.restore();
+        }
+
+        function drawMist(w, h, sky, now) {
+          if (state.weather !== 'misty') return;
+          const t = now * 0.00018;
+          ctx.save();
+          for (let i = 0; i < 3; i++) {
+            const x = ((i * 0.45 + t * (0.25 + i * 0.12)) % 1.4 - 0.2) * w;
+            const y = h * (0.52 + i * 0.12);
+            const grad = ctx.createRadialGradient(x, y, 20, x, y, w * 0.68);
+            const c = sky.isDark ? '185, 198, 204' : '248, 245, 238';
+            grad.addColorStop(0, `rgba(${c}, 0.28)`);
+            grad.addColorStop(1, `rgba(${c}, 0)`);
+            ctx.fillStyle = grad;
+            ctx.fillRect(0, h * 0.3, w, h * 0.7);
+          }
+          ctx.restore();
+        }
+
+        function drawRain(w, h, dt) {
+          if (state.weather !== 'rain' && state.weather !== 'thunderstorm') return;
+          const mult = state.weather === 'thunderstorm' ? 1.45 : 1.0;
+          const scrollFade = lerp(1.0, 0.70, state.scrollProgress);
+          const angle = 0.20;
+
+          ctx.save();
+          ctx.lineCap = 'round';
+          RAINDROPS.forEach((r) => {
+            r.y += r.speed * mult * dt;
+            r.x -= r.speed * mult * angle * dt * 0.42;
+            if (r.y > 1.08) { r.y = -0.08; r.x = Math.random() * 1.18; }
+            if (r.x < -0.1) r.x = 1.12;
+
+            const x = r.x * w;
+            const y = r.y * h;
+            ctx.strokeStyle = `rgba(226, 236, 245, ${r.alpha * scrollFade})`;
+            ctx.lineWidth = r.width;
+            ctx.beginPath();
+            ctx.moveTo(x, y);
+            ctx.lineTo(x - r.len * angle, y + r.len);
+            ctx.stroke();
+          });
+
+          const haze = ctx.createLinearGradient(0, h * 0.70, 0, h);
+          haze.addColorStop(0, 'rgba(180, 196, 208, 0)');
+          haze.addColorStop(1, `rgba(180, 196, 208, ${0.14 * scrollFade})`);
+          ctx.fillStyle = haze;
+          ctx.fillRect(0, h * 0.70, w, h * 0.30);
+          ctx.restore();
+        }
+
+        /* --- UI Sync --- */
+        function updateUI(syncPrayerStrip = true) {
+          const activeMins = state.isScrubbing || state.springActive ? state.scrubMinutes : state.minutes;
+          const sky = getSkyState(activeMins);
+          applyThemeTokens(sky);
+
+          const { next, index, diff, progress } = getNextPrayer(activeMins);
+          const nowFmt = formatMinutes(activeMins);
+          const nextParts = next.label.split(' ');
+          const cd = formatCountdown(diff);
+
+          const statusTime = byId('statusTime');
+          if (statusTime) statusTime.textContent = nowFmt.hm;
+
+          const heroPrayerName = byId('heroPrayerName');
+          if (heroPrayerName) heroPrayerName.textContent = next.name;
+
+          const heroPrayerTime = byId('heroPrayerTime');
+          if (heroPrayerTime) {
+            heroPrayerTime.innerHTML = `${nextParts[0]} <span class="hero-prayer-ampm">${nextParts[1]}</span>`;
+          }
+
+          const heroCountdown = byId('heroCountdown');
+          if (heroCountdown) heroCountdown.textContent = cd;
+
+          const pinnedPrayerName = byId('pinnedPrayerName');
+          if (pinnedPrayerName) pinnedPrayerName.textContent = next.name;
+          const pinnedPrayerTime = byId('pinnedPrayerTime');
+          if (pinnedPrayerTime) pinnedPrayerTime.textContent = next.label;
+          const pinnedCountdown = byId('pinnedCountdown');
+          if (pinnedCountdown) pinnedCountdown.textContent = cd;
+
+          const dockTimeLabel = byId('dockTimeLabel');
+          if (dockTimeLabel) dockTimeLabel.textContent = `${nowFmt.full} · ${next.name}`;
+
+          // Contextual B02 Slot
+          const cueText = byId('cueText');
+          if (cueText) {
+            if (state.weather === 'thunderstorm' || state.weather === 'rain') {
+              cueText.textContent = 'Rain & Thunder · Verified Sunnah Dua';
+            } else {
+              cueText.textContent = 'Continue Listening · Surah Ar-Rahman · Rain';
+            }
+          }
+
+          // Update luminous arch bead position
+          const pt = archPath.getPointAtLength(archTotalLen * lerp(0.14, 0.86, progress));
+          if (archOrb) {
+            archOrb.setAttribute('cx', pt.x.toFixed(1));
+            archOrb.setAttribute('cy', pt.y.toFixed(1));
+          }
+          if (archOrbHalo) {
+            archOrbHalo.setAttribute('cx', pt.x.toFixed(1));
+            archOrbHalo.setAttribute('cy', pt.y.toFixed(1));
+          }
+
+          // Automatically glide Prayer Strip cradle to active prayer window
+          if (syncPrayerStrip && state.activePrayerIndex !== index) {
+            state.activePrayerIndex = index;
+            updatePrayerStripActiveClass();
+            syncCradleTargets(false);
+          }
+        }
+
+        /* --- Listening Sanctuary & Modals --- */
+        const listeningOverlay = byId('listeningOverlay');
+        const reflectionModal = byId('reflectionModal');
+        const duaModal = byId('duaModal');
+
+        function openListening() {
+          if (listeningOverlay) {
+            listeningOverlay.classList.add('open');
+            listeningOverlay.setAttribute('aria-hidden', 'false');
+          }
+        }
+
+        function closeListening() {
+          if (listeningOverlay) {
+            listeningOverlay.classList.remove('open');
+            listeningOverlay.setAttribute('aria-hidden', 'true');
+          }
+        }
+
+        function togglePlayState() {
+          state.miniPlaying = !state.miniPlaying;
+          const miniPause = byId('miniPauseIcon');
+          const miniPlay = byId('miniPlayIcon');
+          const listPause = byId('listeningPauseStrokes');
+          const listPlay = byId('listeningPlayStroke');
+          if (miniPause) miniPause.classList.toggle('hidden', !state.miniPlaying);
+          if (miniPlay) miniPlay.classList.toggle('hidden', state.miniPlaying);
+          if (listPause) listPause.classList.toggle('hidden', !state.miniPlaying);
+          if (listPlay) listPlay.classList.toggle('hidden', state.miniPlaying);
+        }
+
+        on('miniPlayer', 'click', openListening);
+        on('quranListenCue', 'click', (e) => { e.stopPropagation(); openListening(); });
+        on('openListeningDockBtn', 'click', openListening);
+        on('closeListeningBtn', 'click', closeListening);
+        on('readAyahBtn', 'click', closeListening);
+
+        on('miniPlayPauseBtn', 'click', (e) => { e.stopPropagation(); togglePlayState(); });
+        on('listeningPlayPauseBtn', 'click', togglePlayState);
+
+        on('toggleMoodBtn', 'click', () => {
+          state.listeningMood = state.listeningMood === 'rain' ? 'forest' : 'rain';
+          const isForest = state.listeningMood === 'forest';
+          if (listeningOverlay) listeningOverlay.classList.toggle('mood-forest', isForest);
+          const lbl = byId('listeningMoodLabel');
+          if (lbl) lbl.textContent = isForest ? 'FOREST DAWN' : 'RAINY SANCTUARY';
+          const meta = byId('miniMoodMeta');
+          if (meta) meta.textContent = isForest ? 'Mishary Alafasy · Forest Dawn' : 'Mishary Alafasy · Rain';
+        });
+
+        on('ambienceSlider', 'input', (e) => {
+          const lbl = byId('ambienceLabel');
+          if (lbl) lbl.textContent = `Ambience ${e.target.value}%`;
+        });
+
+        on('miniPlayerToggleBtn', 'click', () => {
+          state.miniPlayerVisible = !state.miniPlayerVisible;
+          if (miniPlayer) miniPlayer.classList.toggle('hidden-player', !state.miniPlayerVisible);
+        });
+
+        // Modals
+        on('reflectBtn', 'click', () => reflectionModal && reflectionModal.classList.add('open'));
+        on('saveReflectionBtn', 'click', () => reflectionModal && reflectionModal.classList.remove('open'));
+        if (reflectionModal) {
+          reflectionModal.addEventListener('click', (e) => {
+            if (e.target === reflectionModal) reflectionModal.classList.remove('open');
+          });
+        }
+
+        const openDua = () => duaModal && duaModal.classList.add('open');
+        on('openDuaDockBtn', 'click', openDua);
+        on('closeDuaBtn', 'click', () => duaModal && duaModal.classList.remove('open'));
+        if (duaModal) {
+          duaModal.addEventListener('click', (e) => {
+            if (e.target === duaModal) duaModal.classList.remove('open');
+          });
+        }
+
+        // B02 Contextual Cue Click
+        on('cueBtn', 'click', () => {
+          if (state.weather === 'rain' || state.weather === 'thunderstorm') openDua();
+          else openListening();
+        });
+
+        /* --- Scroll, Time, Weather & Surface Controls --- */
+        const scrollToTop = () => phoneScroll && phoneScroll.scrollTo({ top: 0, behavior: 'smooth' });
+        const scrollToZones = () => phoneScroll && phoneScroll.scrollTo({ top: 680, behavior: 'smooth' });
+
+        on('scrollToggleBtn', 'click', () => {
+          if (!phoneScroll) return;
+          if (phoneScroll.scrollTop > 120) scrollToTop();
+          else scrollToZones();
+        });
+        on('sanctuaryBar', 'click', scrollToTop);
+
+        if (phoneScroll) {
+          phoneScroll.addEventListener('scroll', () => {
+            const y = phoneScroll.scrollTop;
+            state.scrollProgress = clamp(y / 240, 0, 1);
+            if (sanctuaryBar) sanctuaryBar.classList.toggle('visible', y > 120);
+            if (scrollToggleBtn) {
+              scrollToggleBtn.textContent = y > 120 ? '↑ Back to Sky' : '↓ Scroll to 3-Zone';
+            }
+            if (archStage) {
+              const fade = clamp(1 - y / 220, 0.15, 1);
+              archStage.style.opacity = fade.toFixed(2);
+              archStage.style.transform = `scale(${(0.92 + fade * 0.08).toFixed(3)})`;
+            }
+          });
+        }
+
+        on('timeSlider', 'input', (e) => {
+          state.minutes = Number(e.target.value);
+          state.springActive = false;
+          updateUI(true);
+        });
+
+        document.querySelectorAll('#prayerJumpBtns .chip-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            document.querySelectorAll('#prayerJumpBtns .chip-btn').forEach((b) => b.classList.remove('active'));
+            btn.classList.add('active');
+            state.minutes = Number(btn.dataset.mins);
+            if (timeSlider) timeSlider.value = state.minutes;
+            updateUI(true);
+          });
+        });
+
+        on('playCycleBtn', 'click', () => {
+          state.autoPlay = !state.autoPlay;
+          if (playCycleBtn) {
+            playCycleBtn.textContent = state.autoPlay ? '⏸ Pause 24h Cycle' : '▶ Play 24h Cycle';
+          }
+        });
+
+        document.querySelectorAll('#weatherBtns .chip-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            document.querySelectorAll('#weatherBtns .chip-btn').forEach((b) => b.classList.remove('active'));
+            btn.classList.add('active');
+            state.weather = btn.dataset.weather;
+            const label = byId('dockWeatherLabel');
+            if (label) label.textContent = btn.textContent;
+            if (state.weather === 'thunderstorm') triggerLightning();
+            updateUI(false);
+          });
+        });
+
+        on('pulseLightningBtn', 'click', () => {
+          if (state.weather !== 'thunderstorm') {
+            state.weather = 'thunderstorm';
+            document.querySelectorAll('#weatherBtns .chip-btn').forEach((b) => {
+              b.classList.toggle('active', b.dataset.weather === 'thunderstorm');
+            });
+            const label = byId('dockWeatherLabel');
+            if (label) label.textContent = 'Thunderstorm';
+            updateUI(false);
+          }
+          triggerLightning();
+        });
+
+        document.querySelectorAll('#veilToggleGroup .seg-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            document.querySelectorAll('#veilToggleGroup .seg-btn').forEach((b) => b.classList.remove('active'));
+            btn.classList.add('active');
+            state.veilMode = btn.dataset.veil;
+            const isSolid = state.veilMode === 'solid';
+            if (editorialBelow) editorialBelow.classList.toggle('solid-mode', isSolid);
+            if (veilTransitionCap) veilTransitionCap.classList.toggle('solid-mode', isSolid);
+            const status = byId('veilStatusLabel');
+            if (status) status.textContent = isSolid ? '100% Solid' : '82% Frosted Vellum';
+          });
+        });
+
+        // Prayer Arch Horizontal Scrub-to-Preview + Spring-Back
+        let scrubStartX = 0;
+        let scrubStartMins = 0;
+
+        function startScrub(clientX) {
+          state.isScrubbing = true;
+          state.springActive = false;
+          scrubStartX = clientX;
+          scrubStartMins = state.minutes;
+          state.scrubMinutes = state.minutes;
+          if (archStage) archStage.classList.add('scrubbing');
+        }
+
+        function moveScrub(clientX) {
+          if (!state.isScrubbing) return;
+          const dx = clientX - scrubStartX;
+          state.scrubMinutes = (scrubStartMins + dx * 2.6 + 1440) % 1440;
+          updateUI(true);
+        }
+
+        function endScrub() {
+          if (!state.isScrubbing) return;
+          state.isScrubbing = false;
+          if (archStage) archStage.classList.remove('scrubbing');
+          state.springActive = true;
+          state.springVel = 0;
+        }
+
+        if (archStage) {
+          archStage.addEventListener('mousedown', (e) => startScrub(e.clientX));
+          archStage.addEventListener('touchstart', (e) => startScrub(e.touches[0].clientX), { passive: true });
+          archStage.addEventListener('touchmove', (e) => moveScrub(e.touches[0].clientX), { passive: true });
+          archStage.addEventListener('touchend', endScrub);
+        }
+        window.addEventListener('mousemove', (e) => moveScrub(e.clientX));
+        window.addEventListener('mouseup', endScrub);
+
+        // Tappable Dhikr Counter
+        on('dhikrRow', 'click', () => {
+          state.dhikrCount += 1;
+          const el = byId('dhikrCount');
+          if (el) {
+            el.textContent = state.dhikrCount;
+            el.classList.add('pop');
+            setTimeout(() => el.classList.remove('pop'), 200);
+          }
+        });
+
+        // Checkable Today's Intentions
+        document.querySelectorAll('.intention-row').forEach((row) => {
+          row.addEventListener('click', () => {
+            row.classList.toggle('done');
+            const icon = row.querySelector('.check-icon');
+            if (icon) icon.classList.toggle('opacity-0', !row.classList.contains('done'));
+            const total = document.querySelectorAll('.intention-row').length;
+            const done = document.querySelectorAll('.intention-row.done').length;
+            const prog = byId('intentionsProgress');
+            if (prog) prog.textContent = `${done} of ${total}`;
+          });
+        });
+
+        /* --- Main 60fps Animation Loop --- */
+        let lastTime = performance.now();
+        state.nextLightningAt = lastTime + 8000;
+
+        function animate(now) {
+          const dt = Math.min((now - lastTime) / 1000, 0.05);
+          lastTime = now;
+
+          // 1. Auto-play 24h cycle
+          if (state.autoPlay && !state.isScrubbing) {
+            state.minutes = (state.minutes + dt * 55) % 1440;
+            if (timeSlider) timeSlider.value = Math.round(state.minutes);
+            updateUI(true);
+          }
+
+          // 2. Mini-player & Listening Sanctuary progress
+          if (state.miniPlaying) {
+            state.miniProgress = (state.miniProgress + dt * 0.45) % 100;
+            const pct = `${state.miniProgress.toFixed(2)}%`;
+            const miniFill = byId('miniProgressFill');
+            const listFill = byId('listeningScrubFill');
+            const starBead = byId('listeningStarBead');
+            if (miniFill) miniFill.style.width = pct;
+            if (listFill) listFill.style.width = pct;
+            if (starBead) starBead.style.left = pct;
+          }
+
+          // 3. Prayer Arch scrub spring-back
+          if (state.springActive) {
+            let diff = state.minutes - state.scrubMinutes;
+            if (diff > 720) diff -= 1440;
+            if (diff < -720) diff += 1440;
+            const acc = diff * 170 - state.springVel * 26;
+            state.springVel += acc * dt;
+            state.scrubMinutes = (state.scrubMinutes + state.springVel * dt + 1440) % 1440;
+            if (Math.abs(diff) < 0.8 && Math.abs(state.springVel) < 2) {
+              state.scrubMinutes = state.minutes;
+              state.springActive = false;
+            }
+            updateUI(true);
+          }
+
+          // 4. Critically Damped Hairline Cradle Updates (Bottom Nav + Prayer Strip)
+          const navX = stepCriticalSpring(navSpring, dt);
+          if (bottomNavWrap && navCradlePath) {
+            const navW = bottomNavWrap.clientWidth || 374;
+            // y=10 baseline, ~7px deep concave dip, ~64px wide (halfWidth=32)
+            navCradlePath.setAttribute('d', buildCradlePath(navW, 10, navX, 7, 32));
+            if (navCradleGlow) navCradleGlow.style.transform = `translate3d(${navX.toFixed(2)}px, 0, 0)`;
+            if (navGlidingDot) navGlidingDot.style.transform = `translate3d(${navX.toFixed(2)}px, 0, 0)`;
+          }
+
+          const prayerX = stepCriticalSpring(prayerSpring, dt);
+          if (prayerStripWrap && prayerTrackPath) {
+            const stripW = prayerStripWrap.clientWidth || 330;
+            // y=4 baseline, ~5.5px deep concave dip, ~46px wide (halfWidth=23)
+            prayerTrackPath.setAttribute('d', buildCradlePath(stripW, 4, prayerX, 5.5, 23));
+            if (prayerBead) {
+              prayerBead.setAttribute('cx', prayerX.toFixed(2));
+              prayerBead.setAttribute('cy', '9.5');
+            }
+            if (prayerBeadHalo) {
+              prayerBeadHalo.setAttribute('cx', prayerX.toFixed(2));
+              prayerBeadHalo.setAttribute('cy', '9.5');
+            }
+          }
+
+          // 5. Arch Orb Breathing
+          if (archOrbHalo) {
+            const pulse = 0.5 + 0.5 * Math.sin(now * 0.0012);
+            archOrbHalo.setAttribute('r', (9.5 + pulse * 3.5).toFixed(1));
+            archOrbHalo.setAttribute('opacity', (0.34 + pulse * 0.22).toFixed(2));
+          }
+
+          // 6. Thunderstorm Multi-Pulse Lightning
+          if (state.weather === 'thunderstorm' && now > state.nextLightningAt) {
+            triggerLightning();
+            state.nextLightningAt = now + 7200 + Math.random() * 4800;
+          }
+
+          if (state.lightning.active) {
+            const elapsed = now - state.lightning.startTime;
+            state.lightning.intensity = evaluateLightningEnvelope(elapsed);
+            if (elapsed >= 380) {
+              state.lightning.active = false;
+              state.lightning.intensity = 0;
+            }
+          } else {
+            state.lightning.intensity = 0;
+          }
+
+          // 7. Render Living Sky Canvas
+          const rect = deviceScreen.getBoundingClientRect();
+          const w = rect.width;
+          const h = rect.height;
+          const activeMins = state.isScrubbing || state.springActive ? state.scrubMinutes : state.minutes;
+          const sky = getSkyState(activeMins);
+
+          const skyGrad = ctx.createLinearGradient(0, 0, 0, h);
+          skyGrad.addColorStop(0, rgbStr(sky.top));
+          skyGrad.addColorStop(0.52, rgbStr(sky.mid));
+          skyGrad.addColorStop(1, rgbStr(sky.bot));
+          ctx.fillStyle = skyGrad;
+          ctx.fillRect(0, 0, w, h);
+
+          drawStars(w, h, sky, now);
+          const moonPos = drawMoon(w, h, sky, activeMins);
+          const sunPos = drawSun(w, h, sky);
+          drawMorningSunbeamsAndTyndallMotes(w, h, sky, sunPos, activeMins, dt, now);
+
+          const hasClouds = state.weather === 'cloudy' || state.weather === 'rain' || state.weather === 'thunderstorm';
+          if (hasClouds) {
+            drawCloudBand(HIGH_CLOUDS, HIGH_CLOUD_SPRITES, w, h, sky, sunPos, moonPos, dt, false);
+          }
+          if (state.weather === 'thunderstorm') {
+            drawVeiledLightning(w, h);
+          }
+          if (hasClouds) {
+            drawCloudBand(LOW_CLOUDS, LOW_CLOUD_SPRITES, w, h, sky, sunPos, moonPos, dt, true);
+          }
+
+          drawMist(w, h, sky, now);
+          drawRain(w, h, dt);
+
+          requestAnimationFrame(animate);
+        }
+
+        resizeCanvas();
+        updateUI(true);
+        syncCradleTargets(true);
+        requestAnimationFrame(animate);
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+      } else {
+        init();
+      }
+    })();
+  </script>
+</body>
+</html>

@@ -39,7 +39,7 @@ export function defaultTrackerState(): TrackerState {
     tasbeeh: [{ id: 'starter-subhanallah', name: 'SubhanAllah', count: 0 }],
     tasbeehHistory: [], tasbeehNameExclusions: [], adhkarCounts: {}, learnNotes: [], savedDuaIds: [],
     quran: { mode: 'verse', page: 1, lastSurah: 1, bookmarks: [], mushafScript: 'uthmani' },
-    profile: {}, appearance: 'light',
+    profile: {}, appearance: 'dark',
   };
 }
 
@@ -64,6 +64,6 @@ export function normalizeTrackerState(input: unknown): TrackerState {
     savedDuaIds: Array.isArray(value.savedDuaIds) ? value.savedDuaIds : Array.isArray(legacy.savedDuas) ? legacy.savedDuas.filter((item): item is string => typeof item === 'string') : [],
     quran: { ...defaults.quran, ...quran, bookmarks, ...(savedBookmarks.archive ? { bookmarkArchive: savedBookmarks.archive as TrackerState['quran']['bookmarkArchive'] } : {}) },
     profile: value.profile && typeof value.profile === 'object' ? value.profile : {},
-    appearance: value.appearance === 'dark' ? 'dark' : 'light',
+    appearance: value.appearance === 'light' ? 'light' : 'dark',
   };
 }

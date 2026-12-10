@@ -8,12 +8,14 @@ import { StatusBar } from 'expo-status-bar';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { AppProvider, useApp } from '@/state/AppProvider';
 import { useColors } from '@/components/ui';
+import { sanctuaryFonts, useSanctuaryTheme } from '@/features/sanctuary/material';
 
 export function AppShell() {
   const reduceMotion=useReducedMotion(); const c = useColors(); const { session, loading, syncError, signOut } = useApp();
+  const sanctuary = useSanctuaryTheme();
   return <View style={{flex:1}}>
     <StatusBar style={c.dark ? 'light' : 'dark'} />
-    <View style={{flex:1}} importantForAccessibility={session&&loading?'no-hide-descendants':'auto'}><Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: String(c.background) }, animation: reduceMotion?'none':'fade_from_bottom' }}>
+    <View style={{flex:1}} importantForAccessibility={session&&loading?'no-hide-descendants':'auto'}><Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: sanctuary.background }, animation: reduceMotion?'none':'fade_from_bottom' }}>
       <Stack.Screen name="index" />
       <Stack.Protected guard={!session} redirectTo="/(tabs)"><Stack.Screen name="(auth)" options={{ animation: 'none' }} /></Stack.Protected>
       <Stack.Protected guard={!!session} redirectTo="/(auth)/sign-in"><Stack.Screen name="(tabs)" options={{ animation: 'none' }} />
@@ -24,12 +26,13 @@ export function AppShell() {
   </View>;
 }
 
-export default function RootLayout() {
-  const [fontsReady,fontError]=useFonts({AppBody:require('../assets/fonts/DMSans.ttf'),AppHeading:require('../assets/fonts/Manrope.ttf')});
-  if(!fontsReady&&!fontError)return <SafeAreaProvider><View style={{flex:1,backgroundColor:'#FAF8F2',justifyContent:'center'}}><ActivityIndicator accessibilityLabel="Preparing Barakah" color="#405B48"/></View></SafeAreaProvider>;
-  return <SafeAreaProvider><AppProvider><AppShell /></AppProvider></SafeAreaProvider>;
+function FontGate() {
+  const [fontsReady,fontError]=useFonts({AppBody:require('../assets/fonts/DMSans.ttf'),AppHeading:require('../assets/fonts/Manrope.ttf'),...sanctuaryFonts});
+  const theme = useSanctuaryTheme();
+  if(!fontsReady&&!fontError)return <View style={{flex:1,backgroundColor:theme.background,justifyContent:'center'}}><ActivityIndicator accessibilityLabel="Preparing Barakah" color={theme.gold}/></View>;
+  return <AppShell />;
 }
 
-
-
-
+export default function RootLayout() {
+  return <SafeAreaProvider><AppProvider><FontGate /></AppProvider></SafeAreaProvider>;
+}

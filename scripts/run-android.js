@@ -23,6 +23,15 @@ try {
   process.env.ANDROID_HOME = sdkPath;
   process.env.ANDROID_SDK_ROOT = sdkPath;
   process.env.JAVA_HOME = javaHome;
+  // Gradle runs the Worklets validator from a short Windows alias outside the
+  // package's dependency tree. Preserve its own semver resolution there.
+  const worklets = path.dirname(require.resolve('react-native-worklets/package.json', { paths: [projectRoot] }));
+  const semver = require.resolve('semver/package.json', { paths: [worklets] });
+  process.env.NODE_PATH = [
+    path.dirname(path.dirname(semver)),
+    path.join(projectRoot, 'node_modules'),
+    process.env.NODE_PATH,
+  ].filter(Boolean).join(path.delimiter);
   process.env.PATH = [
     path.join(javaHome, 'bin'),
     path.join(sdkPath, 'platform-tools'),
