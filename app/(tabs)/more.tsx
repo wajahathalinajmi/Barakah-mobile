@@ -12,6 +12,10 @@ export default function More() {
     ['Hadith', () => router.navigate({ pathname: '/learn', params: { section: 'hadith', entry: String(Date.now()) } })],
     ['Rewards', () => router.navigate('/rewards')],
     ['Profile', () => router.navigate('/profile')],
+    ...(process.env.EXPO_PUBLIC_SANCTUARY_EVIDENCE === '1' ? [
+      ['Gate 01 preview · light', () => router.push({ pathname: '/sanctuary-evidence', params: { paper: 'light' } })],
+      ['Gate 01 preview · dark', () => router.push({ pathname: '/sanctuary-evidence', params: { paper: 'dark' } })],
+    ] as const : []),
   ] as const;
 
   return <ArchivalSurface>
