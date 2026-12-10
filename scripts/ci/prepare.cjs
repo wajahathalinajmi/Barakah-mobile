@@ -6,8 +6,9 @@ if (process.argv.includes('--android') && process.env.GITHUB_REF_NAME === 'codex
  const file = 'app.json';
  const config = JSON.parse(fs.readFileSync(file, 'utf8'));
  config.expo.name = 'Barakah Gate 01 QA';
- config.expo.scheme = 'barakah-cloud-qa';
- config.expo.android.package = 'com.barakah.spiritualtracker.cloudqa';
+ config.expo.scheme = 'barakah-gate01-qa';
+ config.expo.android.package = 'com.barakah.spiritualtracker.gate01qa';
+ config.expo.android.versionCode = Number(process.env.GITHUB_RUN_NUMBER || 1);
  fs.writeFileSync(file, JSON.stringify(config, null, 2) + '\n');
  fs.appendFileSync(process.env.GITHUB_ENV, [
   'EXPO_PUBLIC_SUPABASE_URL=https://offline-test.invalid',
