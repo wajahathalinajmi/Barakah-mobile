@@ -2,7 +2,7 @@ const fs=require('node:fs');
 if(process.env.CI!=='true')throw Error('Cloud preparation is CI-only');
 const workspace='pnpm-workspace.yaml';
 fs.writeFileSync(workspace,fs.readFileSync(workspace,'utf8').replace(/^virtualStoreDir:.*$/m,'virtualStoreDir: node_modules/.pnpm'));
-if (process.argv.includes('--android') && process.env.GITHUB_REF_NAME === 'codex/gate-01-actions') {
+if (process.argv.includes('--android') && process.env.GITHUB_REF_NAME === 'codex/gate-01-actions' && process.env.GITHUB_JOB === 'android') {
  const file = 'app.json';
  const config = JSON.parse(fs.readFileSync(file, 'utf8'));
  config.expo.name = 'Barakah Gate 01 QA';
