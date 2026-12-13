@@ -10,6 +10,7 @@ import android.text.style.BackgroundColorSpan
 import android.text.style.ForegroundColorSpan
 import android.util.TypedValue
 import android.view.Gravity
+import android.view.HapticFeedbackConstants
 import android.view.MotionEvent
 import android.view.ViewConfiguration
 import android.widget.TextView
@@ -25,6 +26,25 @@ import kotlin.math.ceil
 class BarakahQuranTextModule : Module() {
   override fun definition() = ModuleDefinition {
     Name("BarakahQuranText")
+    AsyncFunction("sanctuaryHaptic") { pulse: String ->
+      appContext.currentActivity?.let { activity ->
+        activity.runOnUiThread {
+          val view = activity.window.decorView
+          val tick = if (android.os.Build.VERSION.SDK_INT >= 34) HapticFeedbackConstants.SEGMENT_TICK
+            else HapticFeedbackConstants.CLOCK_TICK
+          val impact = if (android.os.Build.VERSION.SDK_INT >= 30) HapticFeedbackConstants.CONFIRM
+            else HapticFeedbackConstants.VIRTUAL_KEY
+          when (pulse) {
+            "selection" -> view.performHapticFeedback(tick)
+            "impact" -> view.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY)
+            "completion" -> {
+              view.performHapticFeedback(impact)
+              view.postDelayed({ view.performHapticFeedback(tick) }, 85)
+            }
+          }
+        }
+      }
+    }
     AsyncFunction("setReaderImmersive") { enabled: Boolean ->
       appContext.currentActivity?.let { activity -> activity.runOnUiThread {
         val window = activity.window

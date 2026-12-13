@@ -7,7 +7,10 @@ import { fetchQuranChapters } from '@/services/quranChapters';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { ActivityIndicator, Alert, FlatList, PanResponder, Pressable, Text, View } from 'react-native';
 import { useAudioPlayer, useAudioPlayerStatus } from 'expo-audio';
-import { Card, Label, Screen } from '@/components/ui';
+import { Label } from '@/components/ui';
+import { ArchivalScreen } from '@/features/sanctuary/ArchivalScreen';
+import { SanctuarySection } from '@/features/sanctuary/FormLayout';
+import { sanctuaryStroke } from '@/features/sanctuary/material';
 import { useApp } from '@/state/AppProvider';
 import { useFonts } from 'expo-font';
 import {verseWindow} from '@/features/quran/readerWindow';
@@ -51,6 +54,10 @@ const TAJWEED_KEY: [string, string][] = [
 const readJson=quranJson;
 
 export default function QuranScreen() {
+  return <QuranReading />;
+}
+
+export function QuranReading({ listen = false }: { listen?: boolean }) {
   const c = useColors();
   const router = useRouter();
   const { resume } = useLocalSearchParams<{resume?:string}>();
@@ -74,7 +81,7 @@ export default function QuranScreen() {
   const [selectedAyah, setSelectedAyah] = useState(() => state.quran.progress?.surahId === state.quran.lastSurah ? state.quran.progress.ayah : 0);
   const [verseStart,setVerseStart]=useState(0);
   const [retryKey, setRetryKey] = useState(0);
-  const [mode, setMode] = useState<'verse' | 'mushaf'>(state.quran.mode || 'verse');
+  const [mode, setMode] = useState<'verse' | 'mushaf'>(listen ? 'verse' : state.quran.mode || 'verse');
   const [tajweed, setTajweed] = useState(Boolean(state.quran.tajweedEnabled));
   const [wordContext, setWordContext] = useState<{ key: string; word: string; index: number } | null>(null);
   const [script, setScript] = useState<'uthmani' | 'tajweed'>(state.quran.mushafScript || 'uthmani');
@@ -249,49 +256,48 @@ export default function QuranScreen() {
     }catch{setAudioError('Recitation could not start. Check your connection and retry.');}
   }
 
-  if (!fontsLoaded && !fontError) return <Screen scroll={false}><View style={styles.status}><ActivityIndicator color={c.accent} /></View></Screen>;
+  if (!fontsLoaded && !fontError) return <ArchivalScreen scroll={false}><View style={styles.status}><ActivityIndicator color={c.accent} /></View></ArchivalScreen>;
 
   const header = <View style={{ paddingHorizontal: 18, zIndex: 20 }}>
-    <View style={{ height: 54, borderBottomWidth: 1, borderBottomColor: c.line, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 27 }}><Text style={{ color: c.muted, fontFamily: 'QuranBody', fontSize: 9, fontWeight: '700', letterSpacing: 1.2 }}>YOUR SPACE  /  QUR’AN</Text><View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}><Text style={{ color: c.muted, fontFamily: 'QuranBody', fontSize: 10 }}>{new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}</Text><Pressable accessibilityRole="button" accessibilityLabel="Go to Home" onPress={() => router.navigate('/(tabs)')} style={{ width: 48, height: 48, alignItems: 'center', justifyContent: 'center', borderRadius: 7, borderWidth: 1, borderColor: c.line, backgroundColor: c.dark ? '#202B23' : '#FFFFFF' }}><Text style={{ color: c.accent }}>⌂</Text></Pressable></View></View>
+    <View style={{ height: 54, borderBottomWidth: sanctuaryStroke, borderBottomColor: c.line, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 27 }}><Text style={{ color: c.muted, fontFamily: 'QuranBody', fontSize: 9, fontWeight: '700', letterSpacing: 1.2 }}>YOUR SPACE  /  QUR’AN</Text><View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}><Text style={{ color: c.muted, fontFamily: 'QuranBody', fontSize: 10 }}>{new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}</Text><Pressable accessibilityRole="button" accessibilityLabel="Go to Home" onPress={() => router.navigate('/(tabs)')} style={{ width: 48, height: 48, alignItems: 'center', justifyContent: 'center' }}><Text style={{ color: c.accent }}>⌂</Text></Pressable></View></View>
     <View style={{ marginBottom: 20, gap: 7 }}>
-      <Text style={{ color: c.dark ? '#A2AFA3' : '#9DA297', fontFamily: 'QuranBody', fontSize: 9, fontWeight: '700', letterSpacing: 1.45 }}>READ, LISTEN, RETURN</Text>
-      <Text accessibilityRole="header" style={{ color: c.text, fontFamily: 'QuranHeading', fontSize: 25, lineHeight: 32, fontWeight: '700', letterSpacing: -1.2 }}>The Qur’an<Text style={{ color: '#9EAA74' }}>.</Text></Text>
-      <Text style={{ color: c.dark ? '#A5B1A6' : '#92998F', fontFamily: 'QuranBody', fontSize: 12, lineHeight: 18 }}>A quiet space for your recitation and reflection.</Text>
-      {mode === 'verse' && <Pressable accessibilityRole="button" accessibilityState={{ expanded: showBookmarks }} onPress={() => setShowBookmarks((value) => !value)} style={{ alignSelf: 'flex-start', marginTop: 5, paddingHorizontal: 12, paddingVertical: 10, borderRadius: 7, backgroundColor: c.dark ? '#263329' : '#F3F5EF' }}><Text style={{ color: c.accent, fontFamily: 'QuranBody', fontWeight: '600', fontSize: 11 }}>♡ Saved ayahs ({state.quran.bookmarks.length})</Text></Pressable>}
+      <Text style={{ color: c.muted, fontFamily: 'QuranBody', fontSize: 9, fontWeight: '700', letterSpacing: 1.45 }}>READ, LISTEN, RETURN</Text>
+      <Text accessibilityRole="header" style={{ color: c.text, fontFamily: 'QuranHeading', fontSize: 25, lineHeight: 32, fontWeight: '700', letterSpacing: -1.2 }}>The Qur’an<Text style={{ color: c.accent }}>.</Text></Text>
+      <Text style={{ color: c.muted, fontFamily: 'QuranBody', fontSize: 12, lineHeight: 18 }}>A quiet space for your recitation and reflection.</Text>
+      {mode === 'verse' && <Pressable accessibilityRole="button" accessibilityState={{ expanded: showBookmarks }} onPress={() => setShowBookmarks((value) => !value)} style={{ alignSelf: 'flex-start', marginTop: 5, minWidth: 48, minHeight: 48, justifyContent: 'center' }}><Text style={{ color: c.accent, fontFamily: 'QuranBody', fontWeight: '600', fontSize: 11 }}>♡ Saved ayahs ({state.quran.bookmarks.length})</Text></Pressable>}
     </View>
     <QuranToolbar textScale={textScale} onTextScale={value=>{setTextScale(value);updateState(d=>{d.quran.readerScale=value;});}} query={query} onQuery={setQuery} suggestions={suggestions} onSurah={chooseSurah} mode={mode} onMode={changeMode} script={script} onScript={(next) => { setScript(next); updateState((draft) => { draft.quran.mushafScript = next; }); }} tajweed={tajweed} onTajweed={() => { const next = !tajweed; setTajweed(next); updateState((draft) => { draft.quran.tajweedEnabled = next; }); }} />
-    {mode === 'verse' && tajweed && <View style={[styles.legendPanel, { backgroundColor: c.dark ? '#1C2820' : '#F8F9F5', borderColor: c.dark ? '#354238' : '#E3E8DC' }]}>
+    {mode === 'verse' && tajweed && <View style={[styles.legendPanel, { borderColor: c.line }]}>
       <View style={styles.legendHeading}><Label style={{ color: c.text, fontFamily: 'QuranHeading', fontWeight: '700', fontSize: 10 }}>Tajweed color key</Label><Label style={{ color: c.muted, fontFamily: 'QuranBody', fontSize: 9 }}>Verified color-coded text</Label></View>
       {TAJWEED_KEY.map(([color, label], index) => <View key={index} style={styles.legendItem}><View style={{ width: 8, height: 8, borderRadius: 4, backgroundColor: c.dark ? darkTajweedColor(color) : color }} /><Label style={{ color: c.muted, fontFamily: 'QuranBody', fontSize: 9 }}>{label}</Label></View>)}
     </View>}
     {loading && <View style={styles.status}><ActivityIndicator color={c.accent} /><Label style={{ color: c.muted, marginTop: 8 }}>Loading verified Quran text…</Label></View>}
     <View style={{marginBottom:15}}><QuranSelect label="Jump to Juz" value="" options={[{value:'',label:'Jump to Juz'},...Array.from({length:30},(_,i)=>({value:String(i+1),label:`Juz ${i+1}`}))]} onChange={value=>{if(value)void chooseJuz(Number(value));}}/></View>
-    {!!readingWarning&&!loading&&<Card><Label>{readingWarning}</Label><ReaderButton title="Retry meaning" onPress={()=>setRetryKey(v=>v+1)}/></Card>}
-    {!!audioError&&<Card><Label>{audioError}</Label><ReaderButton title="Retry audio" onPress={()=>setRetryKey(v=>v+1)}/></Card>}
-    {!!error && !loading && <Card><Label style={{ color: '#A54D3D' }}>{error}</Label><Pressable onPress={() => { setError(''); setRetryKey((value) => value + 1); }}><Label style={{ color: c.accent, marginTop: 9, fontWeight: '700' }}>Try again</Label></Pressable></Card>}
-    {!loading && !error && surah && mode === 'verse' && <View style={[styles.surahHeader, { backgroundColor: c.panel, borderColor: c.line }]}><View style={[styles.surahOrnament, { backgroundColor: c.raised }]}><Text style={{ color: c.accent, fontSize: 20 }}>۞</Text></View><View style={{ flex: 1 }}><Label style={{ color: c.muted, fontFamily: 'QuranBody', fontSize: 9, fontWeight: '700', letterSpacing: 0.8 }}>SURAH {String(surah.number).padStart(3, '0')}</Label><Label style={{ fontFamily: 'QuranHeading', fontWeight: '700', fontSize: 16, marginTop: 3 }}>{surah.englishName}</Label><Label style={{ color: c.muted, fontFamily: 'QuranBody', marginTop: 4, fontSize: 10, lineHeight: 15 }}>{surah.englishNameTranslation} · {surah.numberOfAyahs} ayahs · {surah.revelationType}</Label></View><Text style={{ fontFamily: 'QuranArabic', fontSize: 19, color: c.accent, marginLeft: 5, maxWidth: 90, textAlign: 'right' }} accessibilityLanguage="ar">{surah.name}</Text></View>}
+    {!!readingWarning&&!loading&&<SanctuarySection><Label>{readingWarning}</Label><ReaderButton title="Retry meaning" onPress={()=>setRetryKey(v=>v+1)}/></SanctuarySection>}
+    {!!audioError&&<SanctuarySection><Label>{audioError}</Label><ReaderButton title="Retry audio" onPress={()=>setRetryKey(v=>v+1)}/></SanctuarySection>}
+    {!!error && !loading && <SanctuarySection><Label style={{ color: c.error }}>{error}</Label><ReaderButton title="Try again" onPress={() => { setError(''); setRetryKey(value => value + 1); }} /></SanctuarySection>}
+    {!loading && !error && surah && mode === 'verse' && <View style={[styles.surahHeader, { borderColor: c.line }]}><View style={styles.surahOrnament}><Text style={{ color: c.accent, fontSize: 20 }}>۞</Text></View><View style={{ flex: 1 }}><Label style={{ color: c.muted, fontFamily: 'QuranBody', fontSize: 9, fontWeight: '700', letterSpacing: 0.8 }}>SURAH {String(surah.number).padStart(3, '0')}</Label><Label style={{ fontFamily: 'QuranHeading', fontWeight: '700', fontSize: 16, marginTop: 3 }}>{surah.englishName}</Label><Label style={{ color: c.muted, fontFamily: 'QuranBody', marginTop: 4, fontSize: 10, lineHeight: 15 }}>{surah.englishNameTranslation} · {surah.numberOfAyahs} ayahs · {surah.revelationType}</Label></View><Text style={{ fontFamily: 'QuranArabic', fontSize: 19, color: c.accent, marginLeft: 5, maxWidth: 90, textAlign: 'right' }} accessibilityLanguage="ar">{surah.name}</Text></View>}
     {!loading && !error && mode === 'verse' && <Label style={{ fontFamily: 'QuranBody', color: c.muted, fontSize: 9, marginHorizontal: 2, marginTop: 2, marginBottom: 7 }}>Arabic text and Saheeh International meaning · Al Quran Cloud</Label>}
-    {mode === 'verse' && showBookmarks && <View style={{ padding: 12, borderWidth: 1, borderColor: c.line, borderRadius: 9, backgroundColor: c.panel, marginBottom: 12, flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
-      {state.quran.bookmarks.length ? state.quran.bookmarks.map((item) => <Pressable key={item.surahId + ':' + item.ayah} accessibilityRole="button" accessibilityLabel={item.surahName + ', ayah ' + item.ayah} onPress={() => openBookmark(item)} style={{ backgroundColor: c.raised, borderRadius: 6, padding: 9 }}><Label style={{ fontFamily: 'QuranBody', fontSize: 10, color: c.accent }}>{item.surahId}:{item.ayah} ↗</Label></Pressable>) : <Label style={{ color: c.muted, fontFamily: 'QuranBody', fontSize: 11 }}>No ayahs saved yet.</Label>}
+    {mode === 'verse' && showBookmarks && <View style={{ paddingVertical: 8, borderTopWidth: sanctuaryStroke, borderColor: c.line, marginBottom: 12, flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
+      {state.quran.bookmarks.length ? state.quran.bookmarks.map((item) => <Pressable key={item.surahId + ':' + item.ayah} accessibilityRole="button" accessibilityLabel={item.surahName + ', ayah ' + item.ayah} onPress={() => openBookmark(item)} style={{ minWidth: 48, minHeight: 48, paddingHorizontal: 8, justifyContent: 'center' }}><Label style={{ fontFamily: 'QuranBody', fontSize: 10, color: c.accent }}>{item.surahId}:{item.ayah} ↗</Label></Pressable>) : <Label style={{ color: c.muted, fontFamily: 'QuranBody', fontSize: 11 }}>No ayahs saved yet.</Label>}
     </View>}
     {mode === 'verse' && !loading && !error && <QuranAudioControls buffering={audioStatus.isBuffering} error={audioStatus.error} playing={audioStatus.playing} currentTime={audioStatus.currentTime || 0} duration={audioStatus.duration || 0} enabled={!!activeAudio} onToggle={() => { if (audioStatus.playing) player.pause(); else player.play(); }} onSeek={(seconds) => { void player.seekTo(seconds); }} />}
   </View>;
 
-  const renderItem = ({ item, index }: { item: Ayah; index: number }) => <AyahCard textScale={textScale} first={index === 0} last={index === visibleVerses.length - 1} ayah={item as Ayah} tajweed={tajweed} c={c} wordContext={wordContext} bookmarked={bookmark(item as Ayah)} onBookmark={() => toggleBookmark(item as Ayah)} onAudio={() => play(item as Ayah)} onTafsir={() => setTafseerKey(`${surahId}:${(item as Ayah).numberInSurah}`)} onRead={() => updateState((draft) => { draft.quran.progress = { surahId, surahName: surah?.englishName ?? `Surah ${surahId}`, ayah: (item as Ayah).numberInSurah }; draft.quran.lastSurah = surahId; })} onWord={(index, word) => { const key = `${surahId}:${(item as Ayah).numberInSurah}`; setWordContext({ key, word, index }); updateState((draft) => { draft.quran.focus = { key, index }; }); }} />;
+  const renderItem = ({ item }: { item: Ayah }) => <AyahSection textScale={textScale} ayah={item as Ayah} tajweed={tajweed} c={c} wordContext={wordContext} bookmarked={bookmark(item as Ayah)} onBookmark={() => toggleBookmark(item as Ayah)} onAudio={() => play(item as Ayah)} onTafsir={() => setTafseerKey(`${surahId}:${(item as Ayah).numberInSurah}`)} onRead={() => updateState((draft) => { draft.quran.progress = { surahId, surahName: surah?.englishName ?? `Surah ${surahId}`, ayah: (item as Ayah).numberInSurah }; draft.quran.lastSurah = surahId; })} onWord={(index, word) => { const key = `${surahId}:${(item as Ayah).numberInSurah}`; setWordContext({ key, word, index }); updateState((draft) => { draft.quran.focus = { key, index }; }); }} />;
 
   const verseFooter = mode === 'verse' && !loading && !error ? <View style={{ paddingHorizontal: 18, paddingTop: 16, paddingBottom: 18 }}><View style={{flexDirection:'row',alignItems:'center',justifyContent:'space-between',gap:8,marginBottom:14}}><ReaderButton title="Previous ayahs" disabled={!window.hasPrevious} onPress={()=>turnVerses(window.previous)}/><Label style={{fontSize:11,color:c.muted}}>Ayahs {window.start+1}–{window.end} of {verses.length}</Label><ReaderButton title="Next ayahs" disabled={!window.hasNext} onPress={()=>turnVerses(window.next)}/></View><Label style={{ fontFamily: 'QuranBody', color: c.muted, fontSize: 9, lineHeight: 15 }}>Translation: Saheeh International. Interpretive translations are meanings of the Qur’an, not the Arabic text.</Label></View> : null;
 
   const pageFooter = mode === 'mushaf' && !loading && !error && pageAyahs.length > 0 && <View style={{ paddingHorizontal: 18, paddingBottom: 26 }}>
     {stagingCurlEnabled()&&<ReaderButton title="Open page-curl reader" onPress={()=>router.push('../mushaf-reader')}/>}
-    <View style={[styles.mushafPage, { backgroundColor: c.dark ? '#1D211B' : '#FFFEF9', borderColor: c.dark ? '#4B4939' : '#DED7C4' }]} {...playerPan.panHandlers}>
-      <View style={[styles.paperInner, { borderColor: c.dark ? '#28291F' : '#F8F5EA' }]} pointerEvents="none" />
-      <Text style={{ color: c.dark ? '#B8C39F' : '#718060', fontFamily: 'QuranArabic', fontSize: 11, lineHeight: 28, textAlign: 'center', paddingBottom: 9, marginBottom: 15, borderBottomWidth: 1, borderBottomColor: c.dark ? '#403F34' : '#E9E3D3' }}>{script === 'tajweed' ? 'Color-coded Tajweed edition' : 'الرَّسْمُ العُثْمَانِيّ'}</Text>
-      <View style={{ backgroundColor: c.dark ? '#202B23' : '#F5F5ED', borderRadius: 6, paddingHorizontal: 9, paddingVertical: 7, gap: 3, marginTop: -8, marginBottom: 13 }}>
-        <Text style={{ color: c.dark ? '#C3CFAE' : '#78836B', fontFamily: 'QuranBody', fontSize: 8, lineHeight: 12, fontWeight: '600' }}>Juz {[...new Set(pageRanges(pageAyahs).map((range) => range.juz))].join(', ')}</Text>
-        <Text style={{ color: c.dark ? '#C3CFAE' : '#78836B', fontFamily: 'QuranBody', fontSize: 8, lineHeight: 12, fontWeight: '600' }}>{pageRanges(pageAyahs).map((range) => range.surahName + ' · Ayahs ' + range.first + '–' + range.last).join('  /  ')}</Text>
+    <View style={styles.mushafPage} {...playerPan.panHandlers}>
+      <Text style={{ color: c.muted, fontFamily: 'QuranArabic', fontSize: 11, lineHeight: 28, textAlign: 'center', paddingBottom: 9, marginBottom: 15, borderBottomWidth: sanctuaryStroke, borderBottomColor: c.line }}>{script === 'tajweed' ? 'Color-coded Tajweed edition' : 'الرَّسْمُ العُثْمَانِيّ'}</Text>
+      <View style={{ paddingVertical: 7, gap: 3, marginTop: -8, marginBottom: 13 }}>
+        <Text style={{ color: c.muted, fontFamily: 'QuranBody', fontSize: 8, lineHeight: 12, fontWeight: '600' }}>Juz {[...new Set(pageRanges(pageAyahs).map((range) => range.juz))].join(', ')}</Text>
+        <Text style={{ color: c.muted, fontFamily: 'QuranBody', fontSize: 8, lineHeight: 12, fontWeight: '600' }}>{pageRanges(pageAyahs).map((range) => range.surahName + ' · Ayahs ' + range.first + '–' + range.last).join('  /  ')}</Text>
       </View>
       <QuranText ayahs={pageAyahs} colored={script === 'tajweed'} dark={c.dark} scale={textScale} mushaf />
-      <Text style={{ color: c.dark ? '#B8C39F' : '#8C9384', fontFamily: 'QuranBody', fontSize: 10, textAlign: 'center', marginTop: 20 }}>{page}</Text>
+      <Text style={{ color: c.muted, fontFamily: 'QuranBody', fontSize: 10, textAlign: 'center', marginTop: 20 }}>{page}</Text>
     </View>
     <View style={styles.pageControls}>
       <ReaderButton title="← Previous" disabled={page <= 1} onPress={() => changePage(-1)} />
@@ -300,7 +306,7 @@ export default function QuranScreen() {
     </View>
   </View>;
 
-  return <Screen scroll={false}>
+  return <ArchivalScreen scroll={false}>
     <FlatList
       ref={listRef}
       onScroll={pageScroll.onScroll}
@@ -322,45 +328,44 @@ export default function QuranScreen() {
       windowSize={9}
       removeClippedSubviews={false}
     />
-    <BackToTop visible={pageScroll.showTop && !tafseerKey} onPress={pageScroll.top} />
+    <BackToTop archival visible={pageScroll.showTop && !tafseerKey} onPress={pageScroll.top} />
     <QuranTafsir verseKey={tafseerKey} surahName={surah?.englishName} ayah={verses.find((item) => item.numberInSurah === Number(tafseerKey.split(':')[1]))} text={tafseerText} loading={tafseerLoading} error={tafsirError} onRetry={()=>setTafsirRetry(v=>v+1)} onClose={() => setTafseerKey('')} />
-  </Screen>;
+  </ArchivalScreen>;
 }
 
-function AyahCard({ textScale, first, last, ayah, tajweed, c, wordContext, bookmarked, onBookmark, onAudio, onTafsir, onRead, onWord }: { textScale:number; first: boolean; last: boolean; ayah: Ayah; tajweed: boolean; c: ReturnType<typeof useColors>; wordContext: { key: string; word: string; index: number } | null; bookmarked: boolean; onBookmark: () => void; onAudio: () => void; onTafsir: () => void; onRead: () => void; onWord: (index: number, word: string) => void }) {
+function AyahSection({ textScale, ayah, tajweed, c, wordContext, bookmarked, onBookmark, onAudio, onTafsir, onRead, onWord }: { textScale:number; ayah: Ayah; tajweed: boolean; c: ReturnType<typeof useColors>; wordContext: { key: string; word: string; index: number } | null; bookmarked: boolean; onBookmark: () => void; onAudio: () => void; onTafsir: () => void; onRead: () => void; onWord: (index: number, word: string) => void }) {
   const wordKey = (ayah.surahId ?? 0) + ':' + ayah.numberInSurah;
-  return <View style={{ marginHorizontal: 18, paddingHorizontal: 12, paddingVertical: 13, backgroundColor: c.panel, borderColor: c.dark ? '#2B372E' : '#E5E8DC', borderLeftWidth: 1, borderRightWidth: 1, borderBottomWidth: 1, borderTopWidth: first ? 1 : 0, borderTopLeftRadius: first ? 11 : 0, borderTopRightRadius: first ? 11 : 0, borderBottomLeftRadius: last ? 11 : 0, borderBottomRightRadius: last ? 11 : 0 }}>
+  return <View style={{ marginHorizontal: 18, paddingVertical: 16, borderBottomWidth: sanctuaryStroke, borderColor: c.line }}>
     <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 5 }}>
-      <View style={[styles.ayahNumber, { backgroundColor: c.dark ? '#263329' : '#F1F3ED', marginRight: 'auto' }]}><Text style={{ color: c.dark ? '#C2D1B7' : '#74816E', fontFamily: 'QuranBody', fontWeight: '700', fontSize: 9 }}>{wordKey}</Text></View>
-      <ActionChip label="▶ Listen" onPress={onAudio} c={c} /><ActionChip label="▱ Tafsir" onPress={onTafsir} c={c} /><ActionChip label={bookmarked ? '♥ Saved' : '♡ Save'} onPress={onBookmark} c={c} /><ActionChip label="↗ Set last read" onPress={onRead} c={c} />
+      <View style={[styles.ayahNumber, { marginRight: 'auto' }]}><Text style={{ color: c.muted, fontFamily: 'QuranBody', fontWeight: '700', fontSize: 9 }}>{wordKey}</Text></View>
+      <AyahAction label="▶ Listen" onPress={onAudio} c={c} /><AyahAction label="▱ Tafsir" onPress={onTafsir} c={c} /><AyahAction label={bookmarked ? '♥ Saved' : '♡ Save'} onPress={onBookmark} c={c} /><AyahAction label="↗ Set last read" onPress={onRead} c={c} />
     </View>
     <QuranText scale={textScale} ayahs={[ayah]} colored={tajweed} dark={c.dark} focusedWord={wordContext?.key === wordKey ? wordContext.index : undefined} onWord={onWord} style={{ marginTop: 12, marginBottom: 14 }} />
-    {!!ayah.translation && <Label style={{ fontFamily: 'QuranBody', fontSize: 12, lineHeight: 21, color: c.dark ? '#E0E9DF' : '#6F796F', textAlign: 'left', writingDirection: 'ltr' }}>{ayah.translation}</Label>}
-    {wordContext?.key === wordKey && <View style={[styles.wordContext, { backgroundColor: c.dark ? '#263329' : '#F4F5EF' }]}><Label style={{ color: c.accent, fontFamily: 'QuranBody', fontSize: 9, fontWeight: '700' }}>Word {wordContext.index + 1} selected</Label><Label style={{ color: c.muted, fontFamily: 'QuranBody', fontSize: 9, lineHeight: 14, marginTop: 4 }}>Arabic word focus · the translation below is for the complete ayah.</Label></View>}
+    {!!ayah.translation && <Label style={{ fontFamily: 'QuranBody', fontSize: 12, lineHeight: 21, color: c.text, textAlign: 'left', writingDirection: 'ltr' }}>{ayah.translation}</Label>}
+    {wordContext?.key === wordKey && <View style={[styles.wordContext, { borderColor: c.line }]}><Label style={{ color: c.accent, fontFamily: 'QuranBody', fontSize: 9, fontWeight: '700' }}>Word {wordContext.index + 1} selected</Label><Label style={{ color: c.muted, fontFamily: 'QuranBody', fontSize: 9, lineHeight: 14, marginTop: 4 }}>Arabic word focus · the translation below is for the complete ayah.</Label></View>}
   </View>;
 }
 
 function ReaderButton({ title, onPress, disabled }: { title: string; onPress: () => void; disabled?: boolean }) {
   const c = useColors();
-  return <Pressable accessibilityRole="button" disabled={disabled} onPress={onPress} style={{ paddingHorizontal: 9, paddingVertical: 9, borderRadius: 7, backgroundColor: c.dark ? '#263329' : '#F3F5EF', opacity: disabled ? 0.45 : 1 }}><Text style={{ color: c.accent, fontFamily: 'QuranBody', fontWeight: '600', fontSize: 10 }}>{title}</Text></Pressable>;
+  return <Pressable accessibilityRole="button" disabled={disabled} accessibilityState={{ disabled }} onPress={onPress} style={{ minWidth: 48, minHeight: 48, paddingHorizontal: 8, justifyContent: 'center' }}><Text style={{ color: disabled ? c.muted : c.accent, fontFamily: 'QuranBody', fontWeight: '600', fontSize: 12 }}>{title}</Text></Pressable>;
 }
 
-function ActionChip({ label, onPress, c }: { label: string; onPress: () => void; c: ReturnType<typeof useColors> }) {
-  return <Pressable accessibilityRole="button" onPress={onPress} style={[styles.actionChip, { backgroundColor: c.dark ? '#202B23' : c.panel, borderColor: c.dark ? '#354338' : '#E8EBE3' }]}><Text style={{ color: c.dark ? '#E4EBE4' : '#748074', fontFamily: 'QuranBody', fontSize: 11, fontWeight: '500' }}>{label}</Text></Pressable>;
+function AyahAction({ label, onPress, c }: { label: string; onPress: () => void; c: ReturnType<typeof useColors> }) {
+  return <Pressable accessibilityRole="button" onPress={onPress} style={styles.actionChip}><Text style={{ color: c.accent, fontFamily: 'QuranBody', fontSize: 11, fontWeight: '500' }}>{label}</Text></Pressable>;
 }
 
 const styles = {
   status: { alignItems: 'center' as const, padding: 18 },
-  mushafPage: { minHeight: 490, paddingTop: 22, paddingHorizontal: 20, paddingBottom: 22, marginTop: 1, borderWidth: 1, borderRadius: 5 },
-  paperInner: { position: 'absolute' as const, top: 1, right: 1, bottom: 1, left: 1, borderWidth: 5, borderRadius: 3 },
+  mushafPage: { minHeight: 490, paddingTop: 22, paddingHorizontal: 20, paddingBottom: 22, marginTop: 1 },
   pageControls: { flexDirection: 'row' as const, justifyContent: 'space-between' as const, alignItems: 'center' as const, paddingTop: 13, gap: 6 },
-  ayahNumber: { minHeight: 24, minWidth: 30, paddingHorizontal: 8, borderRadius: 6, alignItems: 'center' as const, justifyContent: 'center' as const },
-  actionChip: { minHeight: 48, borderWidth: 1, borderRadius: 6, paddingHorizontal: 6, justifyContent: 'center' as const },
-  legendPanel: { borderWidth: 1, borderRadius: 8, padding: 13, marginTop: -5, marginBottom: 15, flexDirection: 'row' as const, flexWrap: 'wrap' as const, gap: 9 },
+  ayahNumber: { minHeight: 24, minWidth: 30, paddingHorizontal: 8, alignItems: 'center' as const, justifyContent: 'center' as const },
+  actionChip: { minHeight: 48, minWidth: 48, paddingHorizontal: 6, justifyContent: 'center' as const },
+  legendPanel: { borderTopWidth: sanctuaryStroke, paddingVertical: 12, marginTop: -5, marginBottom: 15, flexDirection: 'row' as const, flexWrap: 'wrap' as const, gap: 9 },
   legendHeading: { width: '100%' as const, flexDirection: 'row' as const, alignItems: 'baseline' as const, justifyContent: 'space-between' as const },
   legendItem: { flexDirection: 'row' as const, alignItems: 'center' as const, gap: 5 },
-  surahHeader: { flexDirection: 'row' as const, alignItems: 'center' as const, gap: 10, marginTop: 0, marginBottom: 15, padding: 14, borderWidth: 1, borderRadius: 8 },
-  surahOrnament: { width: 38, height: 38, borderRadius: 19, alignItems: 'center' as const, justifyContent: 'center' as const },
-  wordContext: { padding: 9, borderRadius: 6, marginTop: 10 },
+  surahHeader: { flexDirection: 'row' as const, alignItems: 'center' as const, gap: 10, marginTop: 0, marginBottom: 15, paddingVertical: 14, borderTopWidth: sanctuaryStroke },
+  surahOrnament: { width: 38, height: 38, alignItems: 'center' as const, justifyContent: 'center' as const },
+  wordContext: { paddingVertical: 9, borderTopWidth: sanctuaryStroke, marginTop: 10 },
 };
 

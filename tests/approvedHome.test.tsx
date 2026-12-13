@@ -57,6 +57,8 @@ it('keeps reconstructed artwork decorative and continuation actions accessible',
 });
 
 it('uses a text source link and removes the reflection arrow',async()=>{
+ mockState.appearance='light';
+ await act(async()=>root.render(<HomeScreen/>));
  const hadith=hadithForDay('2026-10-24'),open=jest.spyOn(Linking,'openURL').mockResolvedValue(undefined);
  const source=button(`Go to source: ${hadith.source}`);expect(source.props.accessibilityRole).toBe('link');expect(StyleSheet.flatten(source.props.style).color).toBe('#796641');expect(source.props.children).toBe('Go to source ↗');
  await act(async()=>source.props.onPress());expect(open).toHaveBeenCalledWith(hadith.url);open.mockRestore();

@@ -1,0 +1,34 @@
+// Immutable reference from 22a2a4c; relocated imports only.
+import React, { useEffect, useState } from 'react';
+import { Pressable, View } from 'react-native';
+import { useApp } from '@/state/AppProvider';
+import { localDate } from '@/utils/dates';
+import { Copy, Empty, Evidence, Eyebrow, Footnote, Panel, Search, Arabic, useLearnColors } from '@/features/learn/LearnUI';
+import { LearnAudio, useLearnAudio } from '@/features/learn/LearnAudio';
+import { routine, type Adhkar, type DhikrMode } from '@/features/learn/library';
+import { CounterRing } from '@/features/learn/CounterRing';
+import { PropheticSection } from '@/features/learn/PropheticSection';
+import { DhikrDayHistory } from '@/features/learn/DhikrDayHistory';
+export function DhikrSection({onNavigate,initialMode,entry}:{onNavigate:()=>void;initialMode?:'morning'|'evening';entry?:string}) {
+  const c=useLearnColors();const audio=useLearnAudio();const {state}=useApp();const [mode,setMode]=useState<DhikrMode>(initialMode??'morning');const [search,setSearch]=useState('');
+  useEffect(()=>{if(initialMode){audio.stop();setMode(initialMode);setSearch('');}},[initialMode,entry]);
+  const fullRoutine=routine(mode);const entries=routine(mode,search);const date=localDate();const done=fullRoutine.filter(item=>Number(item.count)>0&&Number(state.adhkarCounts[date]?.[`${mode}-${item.order}`]||0)>=Number(item.count)).length;
+  return <><Search value={search} onChangeText={setSearch} placeholder="Search Arabic, meaning, prophet, or reference…" />
+    <View accessibilityRole="tablist" style={{flexDirection:'row',padding:4,gap:2,borderRadius:9,borderWidth:1,borderColor:c.line,backgroundColor:c.soft,marginBottom:17}}>{(['morning','evening','prophetic'] as const).map(key=><Pressable key={key} accessibilityRole="tab" accessibilityState={{selected:mode===key}} onPress={()=>{audio.stop();setMode(key);setSearch('');onNavigate();}} style={{flex:1,minHeight:42,justifyContent:'center',alignItems:'center',backgroundColor:mode===key?c.selected:'transparent',borderRadius:6,paddingHorizontal:3}}><Copy style={{color:mode===key?c.link:c.muted,fontSize:10,lineHeight:14,textAlign:'center',fontWeight:'600'}}>{key==='prophetic'?'Prophetic adhkars':`${key==='morning'?'Morning':'Evening'} adhkar`}</Copy></Pressable>)}</View>
+    <DhikrDayHistory/>
+    {mode==='prophetic'?<PropheticSection search={search}/>:<>
+      <Panel style={{backgroundColor:c.soft,flexDirection:'row',gap:8,padding:13,marginTop:0,marginBottom:15}}><View style={{flex:1}}><Eyebrow>{mode.toUpperCase()} · SOURCE CLASSIFICATION</Eyebrow><Copy heading style={{fontSize:15,fontWeight:'700'}}>{mode==='morning'?'Morning':'Evening'} adhkar</Copy><Copy style={{fontSize:9,lineHeight:15,color:c.muted,marginTop:6}}>Showing {entries.length} of {fullRoutine.length} remembrances from this morning/evening collection. Each item shows its source-provided repetition count and timing context; open its evidence for the hadith/source details.</Copy></View><View style={{minWidth:70,padding:8,borderWidth:1,borderColor:c.line,borderRadius:10,backgroundColor:c.panel,alignSelf:'flex-start',alignItems:'center'}}><Copy heading style={{fontSize:17,fontWeight:'700',color:c.link}}>{done}/{fullRoutine.length}</Copy><Copy style={{fontSize:8,color:c.muted,marginTop:3}}>completed today</Copy></View></Panel>
+      {entries.length?entries.map(item=><AdhkarCard key={`${mode}-${item.order}`} item={item} mode={mode}/>):<Empty title="No adhkar match" body="Try a shorter search term."/>}
+    </>}
+    <Footnote>Morning/evening adhkar: Seen-Arabic Adhkar database (MIT). Prophetic references follow Quran.com’s Prophets collection; Quranic text and Saheeh International meanings: Al Quran Cloud. Hadith citations link to Sunnah.com.</Footnote>
+  </>;
+}
+export function AdhkarCard({item,mode}:{item:Adhkar;mode:'morning'|'evening'}) {
+  const c=useLearnColors();const {state,updateState}=useApp();const [open,setOpen]=useState(false);const date=localDate();const key=`${mode}-${item.order}`;const count=Number(state.adhkarCounts[date]?.[key]||0);const target=Number(item.count)||0;const percent=target?Math.min(100,count/target*100):0;
+  return <Panel testID={`adhkar-${key}`} style={{paddingHorizontal:12,paddingTop:14,paddingBottom:17,overflow:'hidden'}}><View style={{flexDirection:'row',gap:8,alignItems:'center'}}><View style={{flex:1,minWidth:0}}><View style={{flexDirection:'row',alignItems:'flex-start',justifyContent:'space-between',gap:9}}><Copy style={{fontSize:8,lineHeight:13,letterSpacing:.7,color:c.link,fontWeight:'700'}}>{item.type===0?'MORNING & EVENING':mode.toUpperCase()} · #{item.order}</Copy><Copy style={{fontSize:9,lineHeight:14,color:c.link}}>{target?`${target}× · ${item.count_description||'recommended repetition'}`:'Count not specified'}</Copy></View><Arabic>{item.content}</Arabic>{!!item.transliteration&&<Copy style={{fontSize:9,lineHeight:15,color:c.dark?'#B3C2A9':'#819078',marginTop:4}}>{item.transliteration}</Copy>}<Copy style={{fontSize:9,lineHeight:15.3,color:c.meaning,marginTop:5}}>{item.translation}</Copy>
+    <Evidence label="Timing, virtue & source evidence" open={open} onPress={()=>setOpen(v=>!v)}>{!!item.fadl&&<Copy style={{fontSize:9,lineHeight:15,color:c.meaning}}>Context / virtue: {item.fadl}</Copy>}<Copy style={{fontSize:9,lineHeight:15,color:c.meaning}}>Hadith reference & source: {item.source||'Reference not supplied by the dataset'}</Copy>{!!item.hadith_english_text&&<Copy style={{fontSize:9,lineHeight:15,color:c.meaning}}>Hadith (English): {item.hadith_english_text}</Copy>}<Copy style={{fontSize:9,lineHeight:15,color:c.muted}}>The routine label and timing details are kept as the source states them. Where a precise time is not specified in this record, none is inferred.</Copy></Evidence>
+    {!!item.audio&&<LearnAudio url={item.audio}/>}</View><Pressable accessibilityRole="button" accessibilityLabel={`Count recitation of item ${item.order}: ${count}${target?` of ${target}`:''}`} onPress={()=>updateState(draft=>{draft.adhkarCounts[date]??={};draft.adhkarCounts[date][key]=(Number(draft.adhkarCounts[date][key])||0)+1;})} style={({pressed})=>({width:70,alignItems:'center',padding:5,transform:[{scale:pressed?.96:1}]})}><View style={{width:60,height:60,borderRadius:30,backgroundColor:c.soft,borderWidth:1,borderColor:c.line,alignItems:'center',justifyContent:'center'}}><CounterRing percent={percent} color={c.olive} track={c.dark?'#465642':'#D8E0D0'}/><Copy heading style={{fontSize:16,fontWeight:'700',color:c.link}}>{count}</Copy></View><Copy style={{fontSize:8,color:c.muted,marginTop:4}}>{target?`of ${target}`:'Tap to count'}</Copy></Pressable></View>{target>0&&<View style={{height:4,backgroundColor:c.soft,borderRadius:8,overflow:'hidden',marginTop:12}}><View style={{height:4,width:`${percent}%`,backgroundColor:c.olive,borderRadius:8}}/></View>}</Panel>;
+}
+
+
+

@@ -6,6 +6,10 @@ on:
         description: Build separate staging-only QA APK after tests
         type: boolean
         default: false
+      journey:
+        description: Enable Journey eligibility in staging only (user preferences still apply)
+        type: boolean
+        default: false
 permissions:
   contents: read
 concurrency:
@@ -50,6 +54,7 @@ jobs:
     timeout-minutes: 60
     env:
       CI: 'true'
+      BARAKAH_STAGING_JOURNEY: ${{ inputs.journey }}
       EXPO_PUBLIC_SUPABASE_URL: ${{ vars.STAGING_SUPABASE_URL }}
       EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY: ${{ vars.STAGING_SUPABASE_PUBLISHABLE_KEY }}
     steps:

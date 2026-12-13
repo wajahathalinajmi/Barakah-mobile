@@ -1,11 +1,14 @@
 import React, { useState } from 'react';
-import { Alert, View } from 'react-native';
+import { Alert, Pressable, Text } from 'react-native';
 import { Link } from 'expo-router';
-import { Button, Card, Field, Label, Screen, Title, useColors } from '@/components/ui';
+import { Button, Label, Title } from '@/components/ui';
+import { ArchivalScreen } from '@/features/sanctuary/ArchivalScreen';
+import { SanctuaryField, SanctuarySection } from '@/features/sanctuary/FormLayout';
+import { useSanctuaryTheme } from '@/features/sanctuary/material';
 import { useApp } from '@/state/AppProvider';
 
 export default function ForgotPasswordScreen() {
-  const c = useColors();
+  const theme = useSanctuaryTheme();
   const { requestPasswordReset } = useApp();
   const [email, setEmail] = useState('');
   const [busy, setBusy] = useState(false);
@@ -17,5 +20,5 @@ export default function ForgotPasswordScreen() {
     catch (error) { Alert.alert('Could not send the link', error instanceof Error ? error.message : 'Please try again.'); }
     finally { setBusy(false); }
   }
-  return <Screen><Title eyebrow="Account help" title="Reset your password." subtitle="We’ll email you a secure link to choose a new password." /><Card><Label>Email address</Label><Field accessibilityLabel="Email address" editable={!busy} autoComplete="email" returnKeyType="send" onSubmitEditing={submit} value={email} onChangeText={setEmail} autoCapitalize="none" keyboardType="email-address" placeholder="you@example.com" /><Button title={busy ? 'Sending…' : 'Send reset link'} disabled={busy} onPress={submit} /></Card><Link href="/(auth)/sign-in" style={{ color: c.accent }}>Back to sign in</Link></Screen>;
+  return <ArchivalScreen><Title eyebrow="Account help" title="Reset your password." subtitle="We’ll email you a secure link to choose a new password." /><SanctuarySection><Label>Email address</Label><SanctuaryField accessibilityLabel="Email address" editable={!busy} autoComplete="email" returnKeyType="send" onSubmitEditing={submit} value={email} onChangeText={setEmail} autoCapitalize="none" keyboardType="email-address" placeholder="you@example.com" /><Button title={busy ? 'Sending…' : 'Send reset link'} disabled={busy} onPress={submit} /></SanctuarySection><Link href="/(auth)/sign-in" asChild><Pressable accessibilityRole="link" style={{ minWidth: 48, minHeight: 48, justifyContent: 'center' }}><Text style={{ color: theme.action }}>Back to sign in</Text></Pressable></Link></ArchivalScreen>;
 }

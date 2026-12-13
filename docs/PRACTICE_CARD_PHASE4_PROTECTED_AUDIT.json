@@ -1,0 +1,1006 @@
+{
+  "baseCommit": "22a2a4c",
+  "method": "read-only git object-store bytes versus working files; CRLF-to-LF for text per core.autocrlf=true, binary unchanged",
+  "fileCount": 166,
+  "mismatches": [],
+  "files": [
+    {
+      "path": "app.json",
+      "baseSha256": "454e9d303d68ffaa3938465955e035e7ae07f3872fc1f1e251f631a43a1aa71e",
+      "currentSha256": "454e9d303d68ffaa3938465955e035e7ae07f3872fc1f1e251f631a43a1aa71e",
+      "matches": true
+    },
+    {
+      "path": "app/(auth)/_layout.tsx",
+      "baseSha256": "8487f64f8b0ffc09e8ee0d6e0aef1041d34659a601fce1a28da41e61a31e2227",
+      "currentSha256": "8487f64f8b0ffc09e8ee0d6e0aef1041d34659a601fce1a28da41e61a31e2227",
+      "matches": true
+    },
+    {
+      "path": "app/(auth)/forgot-password.tsx",
+      "baseSha256": "8c2127d660b127d055d9bbd6308f011f74d0d9a4e35dd32d7e732e095712806f",
+      "currentSha256": "8c2127d660b127d055d9bbd6308f011f74d0d9a4e35dd32d7e732e095712806f",
+      "matches": true
+    },
+    {
+      "path": "app/(auth)/sign-in.tsx",
+      "baseSha256": "fa79c45023592ea9d29ac91555fb39c2f7926846f6c19413d0e047c8b08d6d5a",
+      "currentSha256": "fa79c45023592ea9d29ac91555fb39c2f7926846f6c19413d0e047c8b08d6d5a",
+      "matches": true
+    },
+    {
+      "path": "app/(tabs)/_layout.tsx",
+      "baseSha256": "55087555a38ff792d7a3acbe7bab6753d24e97c1d0507002ee4a5daa4dd8a22f",
+      "currentSha256": "55087555a38ff792d7a3acbe7bab6753d24e97c1d0507002ee4a5daa4dd8a22f",
+      "matches": true
+    },
+    {
+      "path": "app/(tabs)/index.tsx",
+      "baseSha256": "892d0ffca659304e073d31aafeebf9d41836c2466efa8166d2651f0473424451",
+      "currentSha256": "892d0ffca659304e073d31aafeebf9d41836c2466efa8166d2651f0473424451",
+      "matches": true
+    },
+    {
+      "path": "app/(tabs)/learn.tsx",
+      "baseSha256": "11e6e3a042187934837f096127952fa5d3403ce00b08af3a59448bbd647d4870",
+      "currentSha256": "11e6e3a042187934837f096127952fa5d3403ce00b08af3a59448bbd647d4870",
+      "matches": true
+    },
+    {
+      "path": "app/(tabs)/profile.tsx",
+      "baseSha256": "39bb65be05f95c109d82c0d57ef5f966dd796c63c6fef809d362ef77ff65c18a",
+      "currentSha256": "39bb65be05f95c109d82c0d57ef5f966dd796c63c6fef809d362ef77ff65c18a",
+      "matches": true
+    },
+    {
+      "path": "app/(tabs)/quran.tsx",
+      "baseSha256": "5054e12551ff4144ed61ef153dea1f19a75e5d95f77295baf1b6a6410fb3d739",
+      "currentSha256": "5054e12551ff4144ed61ef153dea1f19a75e5d95f77295baf1b6a6410fb3d739",
+      "matches": true
+    },
+    {
+      "path": "app/(tabs)/rewards.tsx",
+      "baseSha256": "7b3b0c2c831a0445f02710a4adada41c79cdb00360fc1a0efb61d8fd3bef9102",
+      "currentSha256": "7b3b0c2c831a0445f02710a4adada41c79cdb00360fc1a0efb61d8fd3bef9102",
+      "matches": true
+    },
+    {
+      "path": "app/_layout.tsx",
+      "baseSha256": "aafcf8d16cabf7b7d2bbf10570fa381a3062d12523e7ff9da86a0e1d49714b8c",
+      "currentSha256": "aafcf8d16cabf7b7d2bbf10570fa381a3062d12523e7ff9da86a0e1d49714b8c",
+      "matches": true
+    },
+    {
+      "path": "app/habits.tsx",
+      "baseSha256": "7762dbbe0f6f9bc19549cb0181faea36671e574cf10d964afa4703db970498aa",
+      "currentSha256": "7762dbbe0f6f9bc19549cb0181faea36671e574cf10d964afa4703db970498aa",
+      "matches": true
+    },
+    {
+      "path": "app/index.tsx",
+      "baseSha256": "5f7e9e7263bf076ced89f9479d6abf0630c3f5abea8158a106da4b69450762ec",
+      "currentSha256": "5f7e9e7263bf076ced89f9479d6abf0630c3f5abea8158a106da4b69450762ec",
+      "matches": true
+    },
+    {
+      "path": "app/mushaf-evidence.tsx",
+      "baseSha256": "24dba10921db08225a240d9cf2fba7ac86981b5b346debbd418cad1ce46a4e68",
+      "currentSha256": "24dba10921db08225a240d9cf2fba7ac86981b5b346debbd418cad1ce46a4e68",
+      "matches": true
+    },
+    {
+      "path": "app/mushaf-reader.tsx",
+      "baseSha256": "2e5ea0853b0b90e813f794d1260f64f1693bd8fb1fd3439886b09b450913de5c",
+      "currentSha256": "2e5ea0853b0b90e813f794d1260f64f1693bd8fb1fd3439886b09b450913de5c",
+      "matches": true
+    },
+    {
+      "path": "app/reset-password.tsx",
+      "baseSha256": "18cfd698d5a0cf094e8a04d70f0bdc1dc2a9eecf7ba75ff00b72c91427e9951e",
+      "currentSha256": "18cfd698d5a0cf094e8a04d70f0bdc1dc2a9eecf7ba75ff00b72c91427e9951e",
+      "matches": true
+    },
+    {
+      "path": "assets/data/morning-evening-adhkar-en.json",
+      "baseSha256": "eec053c4138bed6f3ec7dc3c0e06e926a935dca24663788e5b97a0bfb5f71896",
+      "currentSha256": "eec053c4138bed6f3ec7dc3c0e06e926a935dca24663788e5b97a0bfb5f71896",
+      "matches": true
+    },
+    {
+      "path": "assets/data/open-dua-0.0.4.json",
+      "baseSha256": "231dfca7b1d0b5bea8ead8125c8d556121a115c40c9e348e08f4b3ede5194958",
+      "currentSha256": "231dfca7b1d0b5bea8ead8125c8d556121a115c40c9e348e08f4b3ede5194958",
+      "matches": true
+    },
+    {
+      "path": "assets/data/prophetic-adhkar.json",
+      "baseSha256": "f034f24d2b8e7143c2caa458a2b03f62d9a8ea66c97c0d530818ae87fcc5d11f",
+      "currentSha256": "f034f24d2b8e7143c2caa458a2b03f62d9a8ea66c97c0d530818ae87fcc5d11f",
+      "matches": true
+    },
+    {
+      "path": "babel.config.js",
+      "baseSha256": "4b96981e76f4da97464e553a3af2c16fbb8e2da6d8a1983246087ed5a0e6afa8",
+      "currentSha256": "4b96981e76f4da97464e553a3af2c16fbb8e2da6d8a1983246087ed5a0e6afa8",
+      "matches": true
+    },
+    {
+      "path": "metro.config.js",
+      "baseSha256": "f95583770b1608fdeb754c1e0d24fe2479cef63a1f6737107acca1dbf4e74d8f",
+      "currentSha256": "f95583770b1608fdeb754c1e0d24fe2479cef63a1f6737107acca1dbf4e74d8f",
+      "matches": true
+    },
+    {
+      "path": "modules/barakah-quran-text/android/build.gradle",
+      "baseSha256": "54e27b231fb4d414d0594053032469020092d781a514c1b22c9b0c2ca603ea0c",
+      "currentSha256": "54e27b231fb4d414d0594053032469020092d781a514c1b22c9b0c2ca603ea0c",
+      "matches": true
+    },
+    {
+      "path": "modules/barakah-quran-text/android/src/main/AndroidManifest.xml",
+      "baseSha256": "350a8990ece62ce02051a665a466f72d8638e0e83bc4ce465d13294006c62576",
+      "currentSha256": "350a8990ece62ce02051a665a466f72d8638e0e83bc4ce465d13294006c62576",
+      "matches": true
+    },
+    {
+      "path": "modules/barakah-quran-text/android/src/main/assets/barakah-quran/NotoNaskhArabic.ttf",
+      "baseSha256": "67b5a525a661b607971fbd3f96a81b89d3a768e74534fca84f18ac97e6fab72f",
+      "currentSha256": "67b5a525a661b607971fbd3f96a81b89d3a768e74534fca84f18ac97e6fab72f",
+      "matches": true
+    },
+    {
+      "path": "modules/barakah-quran-text/android/src/main/assets/barakah-quran/OFL.txt",
+      "baseSha256": "a7a5a25eb188bf1cd96982030d53e23c33485c69b1044a562254226857ee13af",
+      "currentSha256": "a7a5a25eb188bf1cd96982030d53e23c33485c69b1044a562254226857ee13af",
+      "matches": true
+    },
+    {
+      "path": "modules/barakah-quran-text/android/src/main/java/expo/modules/barakahquran/BarakahCurlPrototypeModule.kt",
+      "baseSha256": "1a094dca72551bc1542843af28d012cc19a916368064a1e5ba515711185a8bcd",
+      "currentSha256": "1a094dca72551bc1542843af28d012cc19a916368064a1e5ba515711185a8bcd",
+      "matches": true
+    },
+    {
+      "path": "modules/barakah-quran-text/android/src/main/java/expo/modules/barakahquran/BarakahQuranTextModule.kt",
+      "baseSha256": "93624e62465677a4851f8efdcb4f71dd48a555100a43d69f6b2acd72de5847d2",
+      "currentSha256": "93624e62465677a4851f8efdcb4f71dd48a555100a43d69f6b2acd72de5847d2",
+      "matches": true
+    },
+    {
+      "path": "modules/barakah-quran-text/android/src/main/java/expo/modules/barakahquran/CornerFold.kt",
+      "baseSha256": "ee788a55232d11233c957addd1c2362fb439410bf1bb04a14227afcb51dfa04b",
+      "currentSha256": "ee788a55232d11233c957addd1c2362fb439410bf1bb04a14227afcb51dfa04b",
+      "matches": true
+    },
+    {
+      "path": "modules/barakah-quran-text/android/src/main/java/expo/modules/barakahquran/CylinderBaseline.kt",
+      "baseSha256": "0b263789441755d79e47339fd18608f574d51cfe86e268fab4e52badc0e97235",
+      "currentSha256": "0b263789441755d79e47339fd18608f574d51cfe86e268fab4e52badc0e97235",
+      "matches": true
+    },
+    {
+      "path": "modules/barakah-quran-text/android/src/main/java/expo/modules/barakahquran/MilestonePosterRenderer.kt",
+      "baseSha256": "1a1adc9b06e4b64640f78420984e55fb96ed1c2e429102799d49314c6687a5a2",
+      "currentSha256": "1a1adc9b06e4b64640f78420984e55fb96ed1c2e429102799d49314c6687a5a2",
+      "matches": true
+    },
+    {
+      "path": "modules/barakah-quran-text/expo-module.config.json",
+      "baseSha256": "5d1e0e0cb4120a1b3d035858f148d1bd52b2dd1fb99ff66db962b10cdbcaec96",
+      "currentSha256": "5d1e0e0cb4120a1b3d035858f148d1bd52b2dd1fb99ff66db962b10cdbcaec96",
+      "matches": true
+    },
+    {
+      "path": "package.json",
+      "baseSha256": "908940f3e81a8eba05029cdff9f7911e8a447bb34a8af9e278d49c887894cafa",
+      "currentSha256": "908940f3e81a8eba05029cdff9f7911e8a447bb34a8af9e278d49c887894cafa",
+      "matches": true
+    },
+    {
+      "path": "plugins/windows-native-build-fixes.gradle",
+      "baseSha256": "0ef433935d114a8e4f8cd1b90e6e8c83f9864d85b65b7f96c8cfdc917087f80c",
+      "currentSha256": "0ef433935d114a8e4f8cd1b90e6e8c83f9864d85b65b7f96c8cfdc917087f80c",
+      "matches": true
+    },
+    {
+      "path": "plugins/withWindowsNativeBuildFixes.js",
+      "baseSha256": "b3afb644ce03f21713939c51e547ceb9cf9141280f827cc2858dc52617403d68",
+      "currentSha256": "b3afb644ce03f21713939c51e547ceb9cf9141280f827cc2858dc52617403d68",
+      "matches": true
+    },
+    {
+      "path": "pnpm-lock.yaml",
+      "baseSha256": "6588cd6c097c30d412241ea6da1db7d41483adcb9573aa731892d6501d6a0e42",
+      "currentSha256": "6588cd6c097c30d412241ea6da1db7d41483adcb9573aa731892d6501d6a0e42",
+      "matches": true
+    },
+    {
+      "path": "src/config/featureFlags.ts",
+      "baseSha256": "a778cdd6e2af1981dfd96d8037afd43edfa86eb92e0253bc5c3729e972e4dc78",
+      "currentSha256": "a778cdd6e2af1981dfd96d8037afd43edfa86eb92e0253bc5c3729e972e4dc78",
+      "matches": true
+    },
+    {
+      "path": "src/features/home/ApprovedHomeUI.tsx",
+      "baseSha256": "b73cd934ab68ef3792d952c43412f401e0431f393017b62c1b96a8d95af83716",
+      "currentSha256": "b73cd934ab68ef3792d952c43412f401e0431f393017b62c1b96a8d95af83716",
+      "matches": true
+    },
+    {
+      "path": "src/features/home/DailyTasbeeh.tsx",
+      "baseSha256": "edcdb1dc66ac047c9e3338ef3731384f8a5f284e0747db15b7637ffe41db0eff",
+      "currentSha256": "edcdb1dc66ac047c9e3338ef3731384f8a5f284e0747db15b7637ffe41db0eff",
+      "matches": true
+    },
+    {
+      "path": "src/features/home/HomeComponents.tsx",
+      "baseSha256": "15f0e67b16b7cb56ee83ac0b36a611d0711a857ce482d46cb26515bcf4139698",
+      "currentSha256": "15f0e67b16b7cb56ee83ac0b36a611d0711a857ce482d46cb26515bcf4139698",
+      "matches": true
+    },
+    {
+      "path": "src/features/home/HomePrayerSection.tsx",
+      "baseSha256": "c1a7e8f66e6069187487f6ee83f415c8215e7484498e72ac717c006a1cb37c1f",
+      "currentSha256": "c1a7e8f66e6069187487f6ee83f415c8215e7484498e72ac717c006a1cb37c1f",
+      "matches": true
+    },
+    {
+      "path": "src/features/home/homeAssets.ts",
+      "baseSha256": "24917b14e505fb24a70fdcc8cb0f1dfd7f4325d0b66ff7894f87a318a1619b0b",
+      "currentSha256": "24917b14e505fb24a70fdcc8cb0f1dfd7f4325d0b66ff7894f87a318a1619b0b",
+      "matches": true
+    },
+    {
+      "path": "src/features/home/homeData.ts",
+      "baseSha256": "3c2e547d528aed9bac2d6c596fb274fc6e84d337c17cd8d220f6ca33f13d4155",
+      "currentSha256": "3c2e547d528aed9bac2d6c596fb274fc6e84d337c17cd8d220f6ca33f13d4155",
+      "matches": true
+    },
+    {
+      "path": "src/features/home/homePresentation.ts",
+      "baseSha256": "5a923327d4a235b15bdb94c0d824cf90439d90b21105c46b4ad9a331416e9b03",
+      "currentSha256": "5a923327d4a235b15bdb94c0d824cf90439d90b21105c46b4ad9a331416e9b03",
+      "matches": true
+    },
+    {
+      "path": "src/features/home/homeTheme.ts",
+      "baseSha256": "e417c757d361aeb32e1f422ea06cf334985b7982d008756120265f7c5ecaa5fe",
+      "currentSha256": "e417c757d361aeb32e1f422ea06cf334985b7982d008756120265f7c5ecaa5fe",
+      "matches": true
+    },
+    {
+      "path": "src/features/home/tasbeehData.ts",
+      "baseSha256": "72aa307529cf89e71d5a03b7ee4a345db35c24ff85b1df785ef96ae2815e33bc",
+      "currentSha256": "72aa307529cf89e71d5a03b7ee4a345db35c24ff85b1df785ef96ae2815e33bc",
+      "matches": true
+    },
+    {
+      "path": "src/features/home/useHomeDay.ts",
+      "baseSha256": "12df976982ab7f21e077c27ed5c09047d8d6a6a75bd5721988a506c5a973ca8d",
+      "currentSha256": "12df976982ab7f21e077c27ed5c09047d8d6a6a75bd5721988a506c5a973ca8d",
+      "matches": true
+    },
+    {
+      "path": "src/features/journey/destinations.ts",
+      "baseSha256": "8cb28f5750dcfd9e042c50d870579e41fc015e0256cd81981e1ab31c1216fbe6",
+      "currentSha256": "8cb28f5750dcfd9e042c50d870579e41fc015e0256cd81981e1ab31c1216fbe6",
+      "matches": true
+    },
+    {
+      "path": "src/features/journey/engine.ts",
+      "baseSha256": "13f4f3d0f59c70658a1def7384c9450ec2273731d93b0d57b2e99b80e4fb41bd",
+      "currentSha256": "13f4f3d0f59c70658a1def7384c9450ec2273731d93b0d57b2e99b80e4fb41bd",
+      "matches": true
+    },
+    {
+      "path": "src/features/journey/homeIntegration.ts",
+      "baseSha256": "14cef569672507b1fd5e943e226a46ffe6d1376c523ab49e8bb8e5da4c741728",
+      "currentSha256": "14cef569672507b1fd5e943e226a46ffe6d1376c523ab49e8bb8e5da4c741728",
+      "matches": true
+    },
+    {
+      "path": "src/features/journey/preferences.ts",
+      "baseSha256": "388f8c6ce33ed09b757a8f30ee9f8c331ecbdc4ba7978faa0439a33a472b0f16",
+      "currentSha256": "388f8c6ce33ed09b757a8f30ee9f8c331ecbdc4ba7978faa0439a33a472b0f16",
+      "matches": true
+    },
+    {
+      "path": "src/features/journey/rules.ts",
+      "baseSha256": "d95489b6fa5b5e9f64ce0a86b237d78b6a80b51c8b1f1c91e588590173ce1656",
+      "currentSha256": "d95489b6fa5b5e9f64ce0a86b237d78b6a80b51c8b1f1c91e588590173ce1656",
+      "matches": true
+    },
+    {
+      "path": "src/features/journey/selectors.ts",
+      "baseSha256": "dff9d759ea74437b4d249995d5174eaa1bfd1f20c809a2eff9ff8da628d720f9",
+      "currentSha256": "dff9d759ea74437b4d249995d5174eaa1bfd1f20c809a2eff9ff8da628d720f9",
+      "matches": true
+    },
+    {
+      "path": "src/features/journey/timeContext.ts",
+      "baseSha256": "a176053acfb713fbb126b7cf9edd6d6ca91f8faa0055c904f59eb99a38c44ed6",
+      "currentSha256": "a176053acfb713fbb126b7cf9edd6d6ca91f8faa0055c904f59eb99a38c44ed6",
+      "matches": true
+    },
+    {
+      "path": "src/features/journey/types.ts",
+      "baseSha256": "8b98a7f9d196b061354ffdf875cdc30a2f0039c099a8a44af874873fe2000c70",
+      "currentSha256": "8b98a7f9d196b061354ffdf875cdc30a2f0039c099a8a44af874873fe2000c70",
+      "matches": true
+    },
+    {
+      "path": "src/features/journey/useSpiritualJourney.ts",
+      "baseSha256": "446fbd5443d8c0d09e25e9f6d09ed213fbf1438d9828b004e93b93e67ac6263e",
+      "currentSha256": "446fbd5443d8c0d09e25e9f6d09ed213fbf1438d9828b004e93b93e67ac6263e",
+      "matches": true
+    },
+    {
+      "path": "src/features/learn/CounterRing.tsx",
+      "baseSha256": "f2e25e01bbc521df7f60b7b7da9ee0fceabc83b87bf4ee37f64702c21892ca0d",
+      "currentSha256": "f2e25e01bbc521df7f60b7b7da9ee0fceabc83b87bf4ee37f64702c21892ca0d",
+      "matches": true
+    },
+    {
+      "path": "src/features/learn/DhikrDayHistory.tsx",
+      "baseSha256": "4e8ad37c3c8a8eab50aefe66f821bfe4095e1a042966c394a6ce8ac49a8d6e03",
+      "currentSha256": "4e8ad37c3c8a8eab50aefe66f821bfe4095e1a042966c394a6ce8ac49a8d6e03",
+      "matches": true
+    },
+    {
+      "path": "src/features/learn/DuaSection.tsx",
+      "baseSha256": "1e5c49c41e5643775761c8c21efd6e17b9975dc63407683a941a985a2c20182c",
+      "currentSha256": "1e5c49c41e5643775761c8c21efd6e17b9975dc63407683a941a985a2c20182c",
+      "matches": true
+    },
+    {
+      "path": "src/features/learn/LearnAudio.tsx",
+      "baseSha256": "8fac4c8485b126bb7f661610f1de432a67e21b7ad40a91a9761cede524d9ee15",
+      "currentSha256": "8fac4c8485b126bb7f661610f1de432a67e21b7ad40a91a9761cede524d9ee15",
+      "matches": true
+    },
+    {
+      "path": "src/features/learn/LearnHub.tsx",
+      "baseSha256": "89b0006b75a5d799a58bb5cfc2323eca7521bdca3d05c98331efe0cc4e5825f5",
+      "currentSha256": "89b0006b75a5d799a58bb5cfc2323eca7521bdca3d05c98331efe0cc4e5825f5",
+      "matches": true
+    },
+    {
+      "path": "src/features/learn/LearnUI.tsx",
+      "baseSha256": "6a8c1117a32d87cf07f933b1dbfd673e5b7889eb7a4e29b9ddedf398ab846173",
+      "currentSha256": "6a8c1117a32d87cf07f933b1dbfd673e5b7889eb7a4e29b9ddedf398ab846173",
+      "matches": true
+    },
+    {
+      "path": "src/features/learn/NotesSection.tsx",
+      "baseSha256": "c695fbd556835182fc2bc80d2af1de3cd58fcf56d8bc03b0435c39a0bdd95729",
+      "currentSha256": "c695fbd556835182fc2bc80d2af1de3cd58fcf56d8bc03b0435c39a0bdd95729",
+      "matches": true
+    },
+    {
+      "path": "src/features/learn/PropheticSection.tsx",
+      "baseSha256": "22e5bd5aa90a2ff421e066bd5f73feef6629251cf395a24cb21626440d5af6c7",
+      "currentSha256": "22e5bd5aa90a2ff421e066bd5f73feef6629251cf395a24cb21626440d5af6c7",
+      "matches": true
+    },
+    {
+      "path": "src/features/learn/adhkarLibrary.ts",
+      "baseSha256": "04f25ab1c14521221f001d7b951a945d173dd9d3baeca25dc0ac5e11c15ef89b",
+      "currentSha256": "04f25ab1c14521221f001d7b951a945d173dd9d3baeca25dc0ac5e11c15ef89b",
+      "matches": true
+    },
+    {
+      "path": "src/features/learn/library.ts",
+      "baseSha256": "2c2590760b2209d27186ee8ca7330391c0b47611378702fa6e5f4891c1445dfc",
+      "currentSha256": "2c2590760b2209d27186ee8ca7330391c0b47611378702fa6e5f4891c1445dfc",
+      "matches": true
+    },
+    {
+      "path": "src/features/profile/AnalyticsScreen.tsx",
+      "baseSha256": "8717cbc0a77da3a3fdd95e4c980ce040b50757d4186e27117cbb95c80944dc57",
+      "currentSha256": "8717cbc0a77da3a3fdd95e4c980ce040b50757d4186e27117cbb95c80944dc57",
+      "matches": true
+    },
+    {
+      "path": "src/features/profile/ProfileControls.tsx",
+      "baseSha256": "f8bdd9502a650019335e2db65f3656666e5446dd613583252ff2ad798b138b6a",
+      "currentSha256": "f8bdd9502a650019335e2db65f3656666e5446dd613583252ff2ad798b138b6a",
+      "matches": true
+    },
+    {
+      "path": "src/features/profile/ProfileScreen.tsx",
+      "baseSha256": "4f9ce05b1d1aa7b1ffafac5b4781b49681fdba24b27b4f43aa71b369f55c780c",
+      "currentSha256": "4f9ce05b1d1aa7b1ffafac5b4781b49681fdba24b27b4f43aa71b369f55c780c",
+      "matches": true
+    },
+    {
+      "path": "src/features/profile/profileData.ts",
+      "baseSha256": "98f939ba53fc614a8c6a8efc869ba4e4ae2f0a6a537a7159e1518d0f13d75e6e",
+      "currentSha256": "98f939ba53fc614a8c6a8efc869ba4e4ae2f0a6a537a7159e1518d0f13d75e6e",
+      "matches": true
+    },
+    {
+      "path": "src/features/quran/QuranAudioControls.tsx",
+      "baseSha256": "6ebba23f097b5dcc386fedd192dde6e7bf29eaefb58ecddfb59f92f79640f3d9",
+      "currentSha256": "6ebba23f097b5dcc386fedd192dde6e7bf29eaefb58ecddfb59f92f79640f3d9",
+      "matches": true
+    },
+    {
+      "path": "src/features/quran/QuranSelect.tsx",
+      "baseSha256": "f4167fc0c9c87cb12945e7bfdde19e5cc01e206741f88a7f8dfc5eb4dcedfd3d",
+      "currentSha256": "f4167fc0c9c87cb12945e7bfdde19e5cc01e206741f88a7f8dfc5eb4dcedfd3d",
+      "matches": true
+    },
+    {
+      "path": "src/features/quran/QuranTafsir.tsx",
+      "baseSha256": "1049493e1f95d93d21e8db97719d496d30bec6e52318f6fe3b61187075f4f946",
+      "currentSha256": "1049493e1f95d93d21e8db97719d496d30bec6e52318f6fe3b61187075f4f946",
+      "matches": true
+    },
+    {
+      "path": "src/features/quran/QuranText.tsx",
+      "baseSha256": "f044029923f23d5b67b7a411936faabc34458cd725863e70c7e6d8bc90f6d93e",
+      "currentSha256": "f044029923f23d5b67b7a411936faabc34458cd725863e70c7e6d8bc90f6d93e",
+      "matches": true
+    },
+    {
+      "path": "src/features/quran/QuranToolbar.tsx",
+      "baseSha256": "f301504878589b89fdf6313f0e7e90e55a338d8e13429d5170ea90053617020c",
+      "currentSha256": "f301504878589b89fdf6313f0e7e90e55a338d8e13429d5170ea90053617020c",
+      "matches": true
+    },
+    {
+      "path": "src/features/quran/immersive/CurlDebugOverlay.tsx",
+      "baseSha256": "ad0b1b253ad8fb50992a8f606f13cb4037e177f96428f2d71b6b0204d544c537",
+      "currentSha256": "ad0b1b253ad8fb50992a8f606f13cb4037e177f96428f2d71b6b0204d544c537",
+      "matches": true
+    },
+    {
+      "path": "src/features/quran/immersive/CurlPrototype.tsx",
+      "baseSha256": "151a29ba8712bb6dd15462b116b10ab0d6bb8fb80e52aa6a6732a84d71e963cb",
+      "currentSha256": "151a29ba8712bb6dd15462b116b10ab0d6bb8fb80e52aa6a6732a84d71e963cb",
+      "matches": true
+    },
+    {
+      "path": "src/features/quran/immersive/CurlPrototypeHarness.tsx",
+      "baseSha256": "331f3d853fdce79c039d428b58f0fd31472a0a3b8001bb2fd825ce7dc3a460f6",
+      "currentSha256": "331f3d853fdce79c039d428b58f0fd31472a0a3b8001bb2fd825ce7dc3a460f6",
+      "matches": true
+    },
+    {
+      "path": "src/features/quran/immersive/MushafCurlSurface.tsx",
+      "baseSha256": "ebdbe8803c4d5fa312330be23388aa5efb3c8f2ea73cc196dce62a2e6c2a6815",
+      "currentSha256": "ebdbe8803c4d5fa312330be23388aa5efb3c8f2ea73cc196dce62a2e6c2a6815",
+      "matches": true
+    },
+    {
+      "path": "src/features/quran/immersive/ReaderControls.tsx",
+      "baseSha256": "27237c15e9970bf19cb119915a660068d0e5b6fc5158e216ce540fc5949407a2",
+      "currentSha256": "27237c15e9970bf19cb119915a660068d0e5b6fc5158e216ce540fc5949407a2",
+      "matches": true
+    },
+    {
+      "path": "src/features/quran/immersive/ShaderCurlSurface.tsx",
+      "baseSha256": "82436c72ff98c26101f206a123f272375e0a2df2470da3f1f730ff29ddd7bec1",
+      "currentSha256": "82436c72ff98c26101f206a123f272375e0a2df2470da3f1f730ff29ddd7bec1",
+      "matches": true
+    },
+    {
+      "path": "src/features/quran/immersive/ShaderEvidenceHarness.tsx",
+      "baseSha256": "45c1d36c8135e7344c4a98c090ce2944a7986d2e5ef572e26f15d682f42597ab",
+      "currentSha256": "45c1d36c8135e7344c4a98c090ce2944a7986d2e5ef572e26f15d682f42597ab",
+      "matches": true
+    },
+    {
+      "path": "src/features/quran/immersive/StagingMushafReader.tsx",
+      "baseSha256": "7455cc68be7b58b220b6fe176952e6fa54d90ca8ff1a8afbebf0ba9d94a61fbb",
+      "currentSha256": "7455cc68be7b58b220b6fe176952e6fa54d90ca8ff1a8afbebf0ba9d94a61fbb",
+      "matches": true
+    },
+    {
+      "path": "src/features/quran/immersive/approvedCurl.ts",
+      "baseSha256": "e99582cd8e684850a5bacd0156e2b42a401fe5ce672b31d9ee88ec8fe56cf1d4",
+      "currentSha256": "e99582cd8e684850a5bacd0156e2b42a401fe5ce672b31d9ee88ec8fe56cf1d4",
+      "matches": true
+    },
+    {
+      "path": "src/features/quran/immersive/capturePair.ts",
+      "baseSha256": "d82d2856ca3ad53e470245a094908206484c87899cdca567b828427f307f3abe",
+      "currentSha256": "d82d2856ca3ad53e470245a094908206484c87899cdca567b828427f307f3abe",
+      "matches": true
+    },
+    {
+      "path": "src/features/quran/immersive/curlConfig.ts",
+      "baseSha256": "7b8193dc756670b881484bf9f2dcfb87912a1d4819e108bc12dad0d6168cd761",
+      "currentSha256": "7b8193dc756670b881484bf9f2dcfb87912a1d4819e108bc12dad0d6168cd761",
+      "matches": true
+    },
+    {
+      "path": "src/features/quran/immersive/curlPolicy.ts",
+      "baseSha256": "7d38f13bb73ce2c66bd381f4040ae687f171a1175e27cdf952436005f926d0af",
+      "currentSha256": "7d38f13bb73ce2c66bd381f4040ae687f171a1175e27cdf952436005f926d0af",
+      "matches": true
+    },
+    {
+      "path": "src/features/quran/immersive/curlShader.ts",
+      "baseSha256": "9425d38146f2ed208efd822ca88d285a489999692357cc825412f0b7724580a7",
+      "currentSha256": "9425d38146f2ed208efd822ca88d285a489999692357cc825412f0b7724580a7",
+      "matches": true
+    },
+    {
+      "path": "src/features/quran/immersive/fixtures/front.png",
+      "baseSha256": "d71c1a8356e7fddd1faae011a6a401d98b6c2ef0999cafe4b1e0f23ee1e697d0",
+      "currentSha256": "d71c1a8356e7fddd1faae011a6a401d98b6c2ef0999cafe4b1e0f23ee1e697d0",
+      "matches": true
+    },
+    {
+      "path": "src/features/quran/immersive/fixtures/next.png",
+      "baseSha256": "d1662a964d67c1f5cf041cc0d2ac64ea42be2e0016458a561f0e261090001e44",
+      "currentSha256": "d1662a964d67c1f5cf041cc0d2ac64ea42be2e0016458a561f0e261090001e44",
+      "matches": true
+    },
+    {
+      "path": "src/features/quran/immersive/previewState.ts",
+      "baseSha256": "1a8597798051c0c69e613762f58139e4a496d133db90e8866d44895a639f128c",
+      "currentSha256": "1a8597798051c0c69e613762f58139e4a496d133db90e8866d44895a639f128c",
+      "matches": true
+    },
+    {
+      "path": "src/features/quran/immersive/readerInteraction.ts",
+      "baseSha256": "f48faa401ac71fd487183ba361636f2eef9316df8121721d498fcc32479dcc18",
+      "currentSha256": "f48faa401ac71fd487183ba361636f2eef9316df8121721d498fcc32479dcc18",
+      "matches": true
+    },
+    {
+      "path": "src/features/quran/immersive/stagingCurl.ts",
+      "baseSha256": "27caf4a5d9ad7647febf25b30033e96a26e8e522de811a7f9a74537e03df2f07",
+      "currentSha256": "27caf4a5d9ad7647febf25b30033e96a26e8e522de811a7f9a74537e03df2f07",
+      "matches": true
+    },
+    {
+      "path": "src/features/quran/immersive/useImmersiveReader.ts",
+      "baseSha256": "9d2bf294593d0bcdde85e68dcfde92b9b6449cd8ab3e07a2c65620634053e785",
+      "currentSha256": "9d2bf294593d0bcdde85e68dcfde92b9b6449cd8ab3e07a2c65620634053e785",
+      "matches": true
+    },
+    {
+      "path": "src/features/quran/readerWindow.ts",
+      "baseSha256": "d97b0ae78c542c9f6e672c682baf8c7db55e24c7549f594db93f503225dba3eb",
+      "currentSha256": "d97b0ae78c542c9f6e672c682baf8c7db55e24c7549f594db93f503225dba3eb",
+      "matches": true
+    },
+    {
+      "path": "src/features/quran/readingDocument.ts",
+      "baseSha256": "210fd4a9e77df4457673e0e92d8ee295e0513896c1edc6a3d0ca1fa292e9a035",
+      "currentSha256": "210fd4a9e77df4457673e0e92d8ee295e0513896c1edc6a3d0ca1fa292e9a035",
+      "matches": true
+    },
+    {
+      "path": "src/features/quran/readingWords.ts",
+      "baseSha256": "f6d58adbfcb771f4b82961ddec6eb71e54b894c02ecc1abc4091257de7f8d21c",
+      "currentSha256": "f6d58adbfcb771f4b82961ddec6eb71e54b894c02ecc1abc4091257de7f8d21c",
+      "matches": true
+    },
+    {
+      "path": "src/features/quran/surahSearch.ts",
+      "baseSha256": "9739dc3848d3cc77fb1c5de19bd62347cd350a9a8ed9e4782c2ce930cf4bd0ac",
+      "currentSha256": "9739dc3848d3cc77fb1c5de19bd62347cd350a9a8ed9e4782c2ce930cf4bd0ac",
+      "matches": true
+    },
+    {
+      "path": "src/features/quran/useQuranColors.ts",
+      "baseSha256": "fd7c56498454e9778ddb197bb12a2cfcf3f77428ddf8cf2a2769f47231aacb4e",
+      "currentSha256": "fd7c56498454e9778ddb197bb12a2cfcf3f77428ddf8cf2a2769f47231aacb4e",
+      "matches": true
+    },
+    {
+      "path": "src/features/rewards/RewardsScreen.tsx",
+      "baseSha256": "d865c49c35d79b3cfd11676a57b4a9ea55457161a9cdf24b12802d3dba1909ff",
+      "currentSha256": "d865c49c35d79b3cfd11676a57b4a9ea55457161a9cdf24b12802d3dba1909ff",
+      "matches": true
+    },
+    {
+      "path": "src/features/rewards/rewardsData.ts",
+      "baseSha256": "0de664099d42afc47afca4241fcab40a2190d84c34b2375c78f205bff7e0cbfd",
+      "currentSha256": "0de664099d42afc47afca4241fcab40a2190d84c34b2375c78f205bff7e0cbfd",
+      "matches": true
+    },
+    {
+      "path": "src/services/externalLinks.ts",
+      "baseSha256": "4817fa7a3130fb317cb1ff77387508a4a2bef23d37b6b81c70ba378b7ff3da0e",
+      "currentSha256": "4817fa7a3130fb317cb1ff77387508a4a2bef23d37b6b81c70ba378b7ff3da0e",
+      "matches": true
+    },
+    {
+      "path": "src/services/localDatabase.ts",
+      "baseSha256": "4c780df1c887c50a8d7efcc4d3e3b2c4153034501d44450ad5b353f1fbf71f35",
+      "currentSha256": "4c780df1c887c50a8d7efcc4d3e3b2c4153034501d44450ad5b353f1fbf71f35",
+      "matches": true
+    },
+    {
+      "path": "src/services/noteDrafts.ts",
+      "baseSha256": "9a9e7ecb8409f0282ecd4c0a50a7d55722273fab7ddbe91aa152874f2c6b4fec",
+      "currentSha256": "9a9e7ecb8409f0282ecd4c0a50a7d55722273fab7ddbe91aa152874f2c6b4fec",
+      "matches": true
+    },
+    {
+      "path": "src/services/prayerTimes.ts",
+      "baseSha256": "aa496600c36cad1699ed2a2acf11be00a2e2bef15188768370385027e1f8b77f",
+      "currentSha256": "aa496600c36cad1699ed2a2acf11be00a2e2bef15188768370385027e1f8b77f",
+      "matches": true
+    },
+    {
+      "path": "src/services/quranChapters.ts",
+      "baseSha256": "dd18babab245fcfc1deab8f799a7c1980533b0cf8025b37ec3018eab9c8c3591",
+      "currentSha256": "dd18babab245fcfc1deab8f799a7c1980533b0cf8025b37ec3018eab9c8c3591",
+      "matches": true
+    },
+    {
+      "path": "src/services/quranResources.ts",
+      "baseSha256": "42fa17a6744db1be64cfdfede304ce2522e568591d76ee8270c081315487716b",
+      "currentSha256": "42fa17a6744db1be64cfdfede304ce2522e568591d76ee8270c081315487716b",
+      "matches": true
+    },
+    {
+      "path": "src/services/recoveryLinks.ts",
+      "baseSha256": "87bfbd77949d4fbbcdb41c20ecf6452d4e1f322255ee778a42b11dd28dd0a35c",
+      "currentSha256": "87bfbd77949d4fbbcdb41c20ecf6452d4e1f322255ee778a42b11dd28dd0a35c",
+      "matches": true
+    },
+    {
+      "path": "src/services/supabase.ts",
+      "baseSha256": "a92a86af6ae83616052def43894cf5e5ae91e5735de3f7827e923af53db6c445",
+      "currentSha256": "a92a86af6ae83616052def43894cf5e5ae91e5735de3f7827e923af53db6c445",
+      "matches": true
+    },
+    {
+      "path": "src/services/trackerCloud.ts",
+      "baseSha256": "10e4706d7506e03631a70e3c1523ed5291c5b99291b2b24c77829422aecfe13f",
+      "currentSha256": "10e4706d7506e03631a70e3c1523ed5291c5b99291b2b24c77829422aecfe13f",
+      "matches": true
+    },
+    {
+      "path": "src/services/trackerPreservation.ts",
+      "baseSha256": "825ee1930fe31b1795bd5f91330b696521b827530aa61f0ad75df15257882a47",
+      "currentSha256": "825ee1930fe31b1795bd5f91330b696521b827530aa61f0ad75df15257882a47",
+      "matches": true
+    },
+    {
+      "path": "src/services/trackerProtocol.ts",
+      "baseSha256": "0fd7d4000ecad94d418606ca4b0baff3c8452266379199f6620b72d2f554dec9",
+      "currentSha256": "0fd7d4000ecad94d418606ca4b0baff3c8452266379199f6620b72d2f554dec9",
+      "matches": true
+    },
+    {
+      "path": "src/services/trackerRepository.ts",
+      "baseSha256": "cc90be17acf85704e9ccf12e74bc462f25a19f7d803cd7e1d618adad7135bf24",
+      "currentSha256": "cc90be17acf85704e9ccf12e74bc462f25a19f7d803cd7e1d618adad7135bf24",
+      "matches": true
+    },
+    {
+      "path": "src/services/trackerSession.ts",
+      "baseSha256": "79e05cfda06ae1e45804b93b515cfe1a4153c8a08441393aeec347d4eb8ed272",
+      "currentSha256": "79e05cfda06ae1e45804b93b515cfe1a4153c8a08441393aeec347d4eb8ed272",
+      "matches": true
+    },
+    {
+      "path": "src/state/AppProvider.tsx",
+      "baseSha256": "3ad7a6c230c67bebff5de9fd8d899deed1ab498104d3a097b5a5558e05a58c8b",
+      "currentSha256": "3ad7a6c230c67bebff5de9fd8d899deed1ab498104d3a097b5a5558e05a58c8b",
+      "matches": true
+    },
+    {
+      "path": "tests/appProviderSync.test.tsx",
+      "baseSha256": "15c694baea185861ecb355e01f0b5c37a4fa9b09a6ac9c6b7b3d6e8d4b733310",
+      "currentSha256": "15c694baea185861ecb355e01f0b5c37a4fa9b09a6ac9c6b7b3d6e8d4b733310",
+      "matches": true
+    },
+    {
+      "path": "tests/approvedHome.test.tsx",
+      "baseSha256": "57000bde4bcb21d33a4893c917397b40af8875d1b767760f512df18b338e4e5c",
+      "currentSha256": "57000bde4bcb21d33a4893c917397b40af8875d1b767760f512df18b338e4e5c",
+      "matches": true
+    },
+    {
+      "path": "tests/authRoutes.test.tsx",
+      "baseSha256": "20c55063ede5e0f8d08308b2b579d44b8eb5897ce8f66c8f1a6373bc644810b6",
+      "currentSha256": "20c55063ede5e0f8d08308b2b579d44b8eb5897ce8f66c8f1a6373bc644810b6",
+      "matches": true
+    },
+    {
+      "path": "tests/authSignIn.test.tsx",
+      "baseSha256": "ee7ad916668758cd5580f51c5195dcc55204a7329076431834a23bc0912a35cd",
+      "currentSha256": "ee7ad916668758cd5580f51c5195dcc55204a7329076431834a23bc0912a35cd",
+      "matches": true
+    },
+    {
+      "path": "tests/cornerCapture.test.ts",
+      "baseSha256": "ed9032172fa0da9cfb6de4235ae77f8dbed4320960215b8aabf6de3b73be0920",
+      "currentSha256": "ed9032172fa0da9cfb6de4235ae77f8dbed4320960215b8aabf6de3b73be0920",
+      "matches": true
+    },
+    {
+      "path": "tests/curlPolicy.test.ts",
+      "baseSha256": "fd84bd4b9892a957496bfbc5e8fe56ea9f31f30ba3cd337e4410dbad2c46f139",
+      "currentSha256": "fd84bd4b9892a957496bfbc5e8fe56ea9f31f30ba3cd337e4410dbad2c46f139",
+      "matches": true
+    },
+    {
+      "path": "tests/homeData.test.ts",
+      "baseSha256": "a73cdfd5f0237f695c7729b42c1256332581b746d03d826359bf7ce4fd654ba7",
+      "currentSha256": "a73cdfd5f0237f695c7729b42c1256332581b746d03d826359bf7ce4fd654ba7",
+      "matches": true
+    },
+    {
+      "path": "tests/homePrayerClock.test.tsx",
+      "baseSha256": "4c7e8e442ae8870e8a7e02e15786c3f5fa360e493cf5cb8a10241a898a5bd74c",
+      "currentSha256": "4c7e8e442ae8870e8a7e02e15786c3f5fa360e493cf5cb8a10241a898a5bd74c",
+      "matches": true
+    },
+    {
+      "path": "tests/homePresentation.test.ts",
+      "baseSha256": "924b65b17f80cd996f00b7928c436187212fa0c4f0c9ae097aa137bf4880986e",
+      "currentSha256": "924b65b17f80cd996f00b7928c436187212fa0c4f0c9ae097aa137bf4880986e",
+      "matches": true
+    },
+    {
+      "path": "tests/homeTheme.test.ts",
+      "baseSha256": "781abab565d2c18ca2966ccbb56ac5af15c67aea633eebf9077fc04cc67d78a9",
+      "currentSha256": "781abab565d2c18ca2966ccbb56ac5af15c67aea633eebf9077fc04cc67d78a9",
+      "matches": true
+    },
+    {
+      "path": "tests/immersiveReaderFocus.test.tsx",
+      "baseSha256": "d84db9397a314774ce2c77b6533d83dc29babb70a202e020354cdc6c38232ed0",
+      "currentSha256": "d84db9397a314774ce2c77b6533d83dc29babb70a202e020354cdc6c38232ed0",
+      "matches": true
+    },
+    {
+      "path": "tests/journeyEngine.test.ts",
+      "baseSha256": "e03303c4155b725692c7047b982ff943046fdd208bb76939b8418d34f3474458",
+      "currentSha256": "e03303c4155b725692c7047b982ff943046fdd208bb76939b8418d34f3474458",
+      "matches": true
+    },
+    {
+      "path": "tests/journeyFixtures.ts",
+      "baseSha256": "f41e0e7f1686f561a74e088d8aa4aa65d676b2c14f3f46d356177e2a42ac3755",
+      "currentSha256": "f41e0e7f1686f561a74e088d8aa4aa65d676b2c14f3f46d356177e2a42ac3755",
+      "matches": true
+    },
+    {
+      "path": "tests/journeyFlags.test.ts",
+      "baseSha256": "c5731ac65f0f0acfe09d830dd848eb55f35776c2802e6eb6c64970efb3d56508",
+      "currentSha256": "c5731ac65f0f0acfe09d830dd848eb55f35776c2802e6eb6c64970efb3d56508",
+      "matches": true
+    },
+    {
+      "path": "tests/journeyHome.test.ts",
+      "baseSha256": "ff40fbfb14ca05941a6006db33f4b4173a975a397bde5e266720e972139540af",
+      "currentSha256": "ff40fbfb14ca05941a6006db33f4b4173a975a397bde5e266720e972139540af",
+      "matches": true
+    },
+    {
+      "path": "tests/journeyHomeUI.test.tsx",
+      "baseSha256": "3658fe4097fbd57d103136ae72a577d954c16bec66c725fc0e6ad52c71d765e3",
+      "currentSha256": "3658fe4097fbd57d103136ae72a577d954c16bec66c725fc0e6ad52c71d765e3",
+      "matches": true
+    },
+    {
+      "path": "tests/journeyHook.test.tsx",
+      "baseSha256": "30124681adf3a79c1371f70f8b240b40358cf50bb3d07610582aafba075be521",
+      "currentSha256": "30124681adf3a79c1371f70f8b240b40358cf50bb3d07610582aafba075be521",
+      "matches": true
+    },
+    {
+      "path": "tests/journeyLearnNavigation.test.tsx",
+      "baseSha256": "7d9e9bc97c2f138e37aa40bfa68a03803906c2892bc29b3a1feac11877669c08",
+      "currentSha256": "7d9e9bc97c2f138e37aa40bfa68a03803906c2892bc29b3a1feac11877669c08",
+      "matches": true
+    },
+    {
+      "path": "tests/journeyPersistence.test.ts",
+      "baseSha256": "a766c367085f7f55c8e74c29b78c10eac437ea0b1a9f1b2ff92f1b00653a9d48",
+      "currentSha256": "a766c367085f7f55c8e74c29b78c10eac437ea0b1a9f1b2ff92f1b00653a9d48",
+      "matches": true
+    },
+    {
+      "path": "tests/journeyPreferences.test.ts",
+      "baseSha256": "0ba6181dc3abf4e0de94fe7f91b75bf0fe7310d1295a287874f86fe9a624f8f9",
+      "currentSha256": "0ba6181dc3abf4e0de94fe7f91b75bf0fe7310d1295a287874f86fe9a624f8f9",
+      "matches": true
+    },
+    {
+      "path": "tests/journeySelectors.test.ts",
+      "baseSha256": "9e2c809082665dac00ebbac6cb871fa8c3ae379107ecde8359e5f2dbe1fda1d7",
+      "currentSha256": "9e2c809082665dac00ebbac6cb871fa8c3ae379107ecde8359e5f2dbe1fda1d7",
+      "matches": true
+    },
+    {
+      "path": "tests/journeySettingsUI.test.tsx",
+      "baseSha256": "a588d2b3b5c506eed0dc3e589a2b10353edcc45310569bc67a0d0e95d5ff8dfe",
+      "currentSha256": "a588d2b3b5c506eed0dc3e589a2b10353edcc45310569bc67a0d0e95d5ff8dfe",
+      "matches": true
+    },
+    {
+      "path": "tests/journeyTimeContext.test.ts",
+      "baseSha256": "f6af5f527477ed53a9a3e247e7d59a5d117352a56a9a6ca5dceb9f05c2e33e96",
+      "currentSha256": "f6af5f527477ed53a9a3e247e7d59a5d117352a56a9a6ca5dceb9f05c2e33e96",
+      "matches": true
+    },
+    {
+      "path": "tests/learnLayout.test.tsx",
+      "baseSha256": "1d572c935c04e10ea8fc96681c50f906132a9b7dc2ea9b171c2407ebbbe14b01",
+      "currentSha256": "1d572c935c04e10ea8fc96681c50f906132a9b7dc2ea9b171c2407ebbbe14b01",
+      "matches": true
+    },
+    {
+      "path": "tests/learnLibrary.test.ts",
+      "baseSha256": "8ec7e56064dec7828970e57b2595087a763f36bbd295677242f49d5135800d09",
+      "currentSha256": "8ec7e56064dec7828970e57b2595087a763f36bbd295677242f49d5135800d09",
+      "matches": true
+    },
+    {
+      "path": "tests/localDatabase.test.ts",
+      "baseSha256": "b5e487bebda15002e50642edc4af5c4f96d3f62a8e52eee4632ea7cb355b1108",
+      "currentSha256": "b5e487bebda15002e50642edc4af5c4f96d3f62a8e52eee4632ea7cb355b1108",
+      "matches": true
+    },
+    {
+      "path": "tests/mounted.tsx",
+      "baseSha256": "1b81059df005b95b5eca95245026ac2cecdc21c90339f09d84572f5a30f6a47e",
+      "currentSha256": "1b81059df005b95b5eca95245026ac2cecdc21c90339f09d84572f5a30f6a47e",
+      "matches": true
+    },
+    {
+      "path": "tests/noteDrafts.test.ts",
+      "baseSha256": "b57de535db4c6f7134300fe0834abf757297067c1ccf51aa41851409fcf83d0b",
+      "currentSha256": "b57de535db4c6f7134300fe0834abf757297067c1ccf51aa41851409fcf83d0b",
+      "matches": true
+    },
+    {
+      "path": "tests/prayerTimes.test.ts",
+      "baseSha256": "b368887f632122cab4a1e6d162059615433b5d668e1f5eab0c3b8b5761857f68",
+      "currentSha256": "b368887f632122cab4a1e6d162059615433b5d668e1f5eab0c3b8b5761857f68",
+      "matches": true
+    },
+    {
+      "path": "tests/previewState.test.ts",
+      "baseSha256": "847adfd8fb636ad5c18441c9fe632f34b5c6e65053c7fc0bd687c6b656f9a84e",
+      "currentSha256": "847adfd8fb636ad5c18441c9fe632f34b5c6e65053c7fc0bd687c6b656f9a84e",
+      "matches": true
+    },
+    {
+      "path": "tests/profileInteractions.test.tsx",
+      "baseSha256": "3430dd28c8a469779595bdea656cde001f3ce280358cd3a0d74e16d9ed675f07",
+      "currentSha256": "3430dd28c8a469779595bdea656cde001f3ce280358cd3a0d74e16d9ed675f07",
+      "matches": true
+    },
+    {
+      "path": "tests/quranChapters.test.ts",
+      "baseSha256": "6062d2d5ddddf603f3b44cbc64cdc81af52eb955378ebc56b9eb7de7061dca35",
+      "currentSha256": "6062d2d5ddddf603f3b44cbc64cdc81af52eb955378ebc56b9eb7de7061dca35",
+      "matches": true
+    },
+    {
+      "path": "tests/quranResources.test.ts",
+      "baseSha256": "05d23bebba6cb9c2ff9a86d6521850dfc8370a629570a81b02017a57d9e9998a",
+      "currentSha256": "05d23bebba6cb9c2ff9a86d6521850dfc8370a629570a81b02017a57d9e9998a",
+      "matches": true
+    },
+    {
+      "path": "tests/quranTafsirLayout.test.tsx",
+      "baseSha256": "0ebc4dd36eff87ce24e3ae82b413585257747734b2cf927c96aa0099470e08ca",
+      "currentSha256": "0ebc4dd36eff87ce24e3ae82b413585257747734b2cf927c96aa0099470e08ca",
+      "matches": true
+    },
+    {
+      "path": "tests/readerInteraction.test.ts",
+      "baseSha256": "329416914564b047a12df11100412cd0fe51a22425f73131a0216ce5dd0fd356",
+      "currentSha256": "329416914564b047a12df11100412cd0fe51a22425f73131a0216ce5dd0fd356",
+      "matches": true
+    },
+    {
+      "path": "tests/readerWindow.test.ts",
+      "baseSha256": "4a34253bab17acb847dfb569add20e68dfa49fe2e4430888cb601e32d114748d",
+      "currentSha256": "4a34253bab17acb847dfb569add20e68dfa49fe2e4430888cb601e32d114748d",
+      "matches": true
+    },
+    {
+      "path": "tests/readingDocument.test.ts",
+      "baseSha256": "467f7e48f1718d7f6b824dbe65131bc0c8dfb5a14d8f02b1835d4ad3b093d5a5",
+      "currentSha256": "467f7e48f1718d7f6b824dbe65131bc0c8dfb5a14d8f02b1835d4ad3b093d5a5",
+      "matches": true
+    },
+    {
+      "path": "tests/readingWords.test.ts",
+      "baseSha256": "6265e6103efdcfe102a41364185bb84ceabcd06698b72b29c1b8c064395fc28e",
+      "currentSha256": "6265e6103efdcfe102a41364185bb84ceabcd06698b72b29c1b8c064395fc28e",
+      "matches": true
+    },
+    {
+      "path": "tests/recoveryLinks.test.ts",
+      "baseSha256": "b489f9bd33e3d19162b1c17a2563e2b702a31a47f763a642e16846878bae2f8d",
+      "currentSha256": "b489f9bd33e3d19162b1c17a2563e2b702a31a47f763a642e16846878bae2f8d",
+      "matches": true
+    },
+    {
+      "path": "tests/rewardsProfileData.test.ts",
+      "baseSha256": "260bb99795338f38db408e096a2cb55200bb3c634ea1612d94510dcfc0051fcf",
+      "currentSha256": "260bb99795338f38db408e096a2cb55200bb3c634ea1612d94510dcfc0051fcf",
+      "matches": true
+    },
+    {
+      "path": "tests/shaderCurl.test.ts",
+      "baseSha256": "ea9cdd0efabb3a1b31c84792e0f3e38b3a2dc723a30a6d40f861e1bab15266a6",
+      "currentSha256": "ea9cdd0efabb3a1b31c84792e0f3e38b3a2dc723a30a6d40f861e1bab15266a6",
+      "matches": true
+    },
+    {
+      "path": "tests/sharedTracker.test.ts",
+      "baseSha256": "f726af5568d97bb9fc3b573c55e21899b45532420372834e3929b627ee61fb20",
+      "currentSha256": "f726af5568d97bb9fc3b573c55e21899b45532420372834e3929b627ee61fb20",
+      "matches": true
+    },
+    {
+      "path": "tests/stagingCurl.test.ts",
+      "baseSha256": "4ba5326ae1d43e23fe43761a05551c737503df0873e50899d3c3f99f8d8238b2",
+      "currentSha256": "4ba5326ae1d43e23fe43761a05551c737503df0873e50899d3c3f99f8d8238b2",
+      "matches": true
+    },
+    {
+      "path": "tests/stagingJourneyBuild.test.js",
+      "baseSha256": "59d90a660e9d9036b88d42cb36d35dffe73b62beeb94c5e8b3655761b00e9a49",
+      "currentSha256": "59d90a660e9d9036b88d42cb36d35dffe73b62beeb94c5e8b3655761b00e9a49",
+      "matches": true
+    },
+    {
+      "path": "tests/surahSearch.test.ts",
+      "baseSha256": "ffbe1bed257fda1e371f853bb1651a7e408bebaad1e38c61b1e532b4122b232f",
+      "currentSha256": "ffbe1bed257fda1e371f853bb1651a7e408bebaad1e38c61b1e532b4122b232f",
+      "matches": true
+    },
+    {
+      "path": "tests/tabPanel.test.tsx",
+      "baseSha256": "6f63d0cd72e8639ceeaee4eece1edfea9fef2c6103d30bf1d6d6a3346606c8f7",
+      "currentSha256": "6f63d0cd72e8639ceeaee4eece1edfea9fef2c6103d30bf1d6d6a3346606c8f7",
+      "matches": true
+    },
+    {
+      "path": "tests/tajweed.test.ts",
+      "baseSha256": "04c49d2f193e87e29644d7586f8f99a8e35f5ab7ceaf339748b69bd9ce109810",
+      "currentSha256": "04c49d2f193e87e29644d7586f8f99a8e35f5ab7ceaf339748b69bd9ce109810",
+      "matches": true
+    },
+    {
+      "path": "tests/tasbeehBaseline.test.ts",
+      "baseSha256": "c85916a5221ca15b0eb83bf07ef4833187f270c6aab092242d1a923df553044c",
+      "currentSha256": "c85916a5221ca15b0eb83bf07ef4833187f270c6aab092242d1a923df553044c",
+      "matches": true
+    },
+    {
+      "path": "tests/trackerCloud.test.ts",
+      "baseSha256": "467c1558934512e3be404139099bb4d9a21ddcfae2069408a97584f2d66d1855",
+      "currentSha256": "467c1558934512e3be404139099bb4d9a21ddcfae2069408a97584f2d66d1855",
+      "matches": true
+    },
+    {
+      "path": "tests/trackerPreservation.test.ts",
+      "baseSha256": "c2fe454e935bc7e0f3cc85d74d3f6f0711801d519b1183e481d7ab8ab800f756",
+      "currentSha256": "c2fe454e935bc7e0f3cc85d74d3f6f0711801d519b1183e481d7ab8ab800f756",
+      "matches": true
+    },
+    {
+      "path": "tests/trackerSync.test.ts",
+      "baseSha256": "414dbefd9d23da6004e1792de7fd545ec3fc9ff40688dd22dbb009cb5fafa96b",
+      "currentSha256": "414dbefd9d23da6004e1792de7fd545ec3fc9ff40688dd22dbb009cb5fafa96b",
+      "matches": true
+    },
+    {
+      "path": "tsconfig.json",
+      "baseSha256": "f39381b61fcb504f349ed870fe745e0104544f707983ec4ef0533e8bf435848a",
+      "currentSha256": "f39381b61fcb504f349ed870fe745e0104544f707983ec4ef0533e8bf435848a",
+      "matches": true
+    }
+  ],
+  "finalAudit": true,
+  "iteration": "Phase 4 closure: two consecutive full-suite passes"
+}

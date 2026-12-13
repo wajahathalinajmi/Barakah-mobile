@@ -1,3 +1,4 @@
+import { PracticeSettings } from '../practice/PracticeSettings';
 import React, { useRef } from 'react';
 import { View, Switch } from 'react-native';
 import { useApp } from '@/state/AppProvider';
@@ -19,12 +20,12 @@ export default function JourneyPreferences() {
     updateState(draft => { draft.journey = updateJourneyPreferences(draft.journey, patch, Date.now()); });
   };
   const toggle = (label: string, value: boolean, onChange: (v: boolean) => void) => <View key={label} style={{ minHeight: 48, flexDirection: 'row', alignItems: 'center', gap: 12 }}><WebText style={{ flex: 1 }}>{label}</WebText><Switch accessibilityLabel={label} value={value} onValueChange={onChange} /></View>;
-  return <WebPanel style={{ marginBottom: 13 }}><ProfileHeading title="Spiritual journey" subtitle="Optional gentle suggestions. These app preferences do not define prescribed religious timings." />
+  return <><WebPanel style={{ marginBottom: 13 }}><ProfileHeading title="Spiritual journey" subtitle="Optional gentle suggestions. These app preferences do not define prescribed religious timings." />
     {toggle('Contextual suggestions', p.enabled, enabled => write({ enabled }))}
     {activities.map(a => toggle(journeyLabels[a], p.categories[a] === true, enabled => write({ categories: { [a]: enabled } })))}
     {toggle('Include morning routine', p.routines?.morning === true, morning => write({ routines: { morning } }))}
     {toggle('Include evening routine', p.routines?.evening === true, evening => write({ routines: { evening } }))}
     {(['quran','dhikr','reflection'] as Practice[]).map(a => <View key={a}><ProfileLabel>{`${journeyLabels[a]} preferred window`}</ProfileLabel><ProfileSelect label={`${journeyLabels[a]} preferred window`} value={p.windows?.[a]?.[0]?.id ?? ''} options={[{ value: '', label: 'No preferred time' }, { value: 'morning', label: 'Morning (06:00–11:00)' }, { value: 'afternoon', label: 'Afternoon (12:00–17:00)' }, { value: 'evening', label: 'Evening (18:00–22:00)' }]} onChange={id => { const times: Record<string, string[]> = { morning: ['06:00','11:00'], afternoon: ['12:00','17:00'], evening: ['18:00','22:00'] }; write({ windows: { [a]: id && times[id] ? [{ id, start: times[id][0], end: times[id][1] }] : [] } }); }} /></View>)}
     {state.tasbeeh.map(counter => toggle(`Include ${counter.name}`, p.routines?.counterIds?.includes(counter.id) === true, enabled => write({ routines: { counterIds: enabled ? [...(p.routines?.counterIds ?? []), counter.id] : (p.routines?.counterIds ?? []).filter(id => id !== counter.id) } })))}
-  </WebPanel>;
+  </WebPanel>{access.spiritualJourneyEnabled&&<PracticeSettings key={owner} access={access}/>}</>;
 }
