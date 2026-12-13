@@ -1,5 +1,6 @@
 """Run the Android index fixture at the approved reference viewport."""
 from pathlib import Path
+import os
 import re
 import subprocess
 import time
@@ -38,10 +39,16 @@ def capture(name):
     if png[:8] != b"\x89PNG\r\n\x1a\n" or png[16:24] != bytes.fromhex("0000045c000009ae"):
         raise RuntimeError("Expected a 1116 × 2478 PNG")
     (OUTPUT / f"{name}.png").write_bytes(png)
+    (OUTPUT / f"{name}.xml").write_bytes((OUTPUT / "window.xml").read_bytes())
 
 
 def main():
     OUTPUT.mkdir(exist_ok=True)
+    (OUTPUT / "device.txt").write_text(
+        f"Revision: {os.environ.get('GITHUB_SHA', 'local')}\n"
+        f"API level: {adb('shell', 'getprop', 'ro.build.version.sdk').decode().strip()}\n"
+        "Viewport: 1116 × 2478 px at 480 dpi\n"
+    )
     apk = Path("android/app/build/outputs/apk/release/app-release.apk")
     try:
         adb("install", "-r", str(apk))

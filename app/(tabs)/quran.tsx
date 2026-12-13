@@ -58,7 +58,7 @@ const readJson=quranJson;
 type ReaderPosition = { surahId: number; page: number; ayah: number; mode: 'verse' | 'mushaf' };
 
 export default function QuranScreen() {
-  const { state, updateState } = useApp();
+  const { state, loading: restoring, updateState } = useApp();
   const { resume } = useLocalSearchParams<{ resume?: string }>();
   const quran = state.quran;
   const [chapters, setChapters] = useState<Surah[]>(() => cachedQuranChapters() ?? []);
@@ -106,11 +106,11 @@ export default function QuranScreen() {
   }, [quran]);
 
   useEffect(() => {
-    if (resume && handledResume.current !== resume) {
+    if (!restoring && resume && handledResume.current !== resume) {
       handledResume.current = resume;
       resumeReading();
     }
-  }, [resume, resumeReading]);
+  }, [restoring, resume, resumeReading]);
 
   useFocusEffect(useCallback(() => {
     if (!position) return;
