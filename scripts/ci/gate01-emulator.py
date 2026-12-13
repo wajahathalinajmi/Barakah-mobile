@@ -49,6 +49,7 @@ class EmulatorReview:
             .splitlines()[0].strip(),
             "locale": self.adb("shell", "getprop", "persist.sys.locale").decode().strip(),
             "font_scale": "1.0",
+            "acceleration": os.environ.get("GATE01_ACCELERATION", "unknown"),
         }
 
     def node(self, label):
