@@ -28,7 +28,9 @@ function cradlePath(width: number, x: number, kind: 'full' | 'rail' | 'accent' =
   return `${start} ${dip} ${end}`;
 }
 
-function Tab({ tab, active, reduced, quiet }: { tab: CradleTab; active: boolean; reduced: boolean; quiet: boolean }) {
+function Tab({ tab, active, reduced, quiet, mutedIcon }: {
+  tab: CradleTab; active: boolean; reduced: boolean; quiet: boolean; mutedIcon?: string;
+}) {
   const theme = useSanctuaryTheme();
   const lift = useSharedValue(0);
   useEffect(() => {
@@ -40,7 +42,7 @@ function Tab({ tab, active, reduced, quiet }: { tab: CradleTab; active: boolean;
     accessibilityState={{ selected: active }} onPress={tab.press} onLongPress={tab.longPress}
     style={{ flex: 1, minWidth: 48, minHeight: 48, alignItems: 'center', justifyContent: 'center', gap: 4,
       paddingHorizontal: 2 }}>
-    <Animated.View style={motion}><VectorIcon name={tab.icon} color={color} /></Animated.View>
+    <Animated.View style={motion}><VectorIcon name={tab.icon} color={active ? color : mutedIcon ?? color} /></Animated.View>
     <Text style={[
       typography.ui, { color, fontSize: quiet ? 10 : 13, lineHeight: quiet ? 13 : 18, letterSpacing: quiet ? 0.2 : 0,
         textAlign: 'center', fontWeight: active ? '500' : '400' },
@@ -107,7 +109,7 @@ export function HairlineCradle({ tabs, selected, insets, quietIndex = false }: {
     </View>}
     <View accessibilityRole="tablist" style={{ flexDirection: 'row', alignItems: 'stretch',
       paddingTop: 16, paddingBottom: bottomPadding, paddingLeft: left, paddingRight: right }}>
-      {tabs.map(tab => <Tab key={tab.id} tab={tab} active={tab.id === selected} reduced={reduced} quiet={quietIndex} />)}
+      {tabs.map(tab => <Tab key={tab.id} tab={tab} active={tab.id === selected} reduced={reduced} quiet={quietIndex} mutedIcon={paper?.inkMuted} />)}
     </View>
   </View>;
 }

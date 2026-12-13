@@ -131,7 +131,7 @@ export function QuietSurahIndex({
             <Pressable key={tab} accessibilityRole="tab" accessibilityState={{ selected: tab === view }}
               onPress={() => { setView(tab); changeQuery(''); }}
               style={{ minWidth: index === 0 ? 64 : 48, minHeight: 48, paddingTop: 5 }}>
-              <Text style={[typography.ui, { color: tab === view ? theme.action : theme.secondary,
+              <Text style={[typography.ui, { color: tab === view ? theme.action : paper.inkMuted,
                 fontSize: 13, lineHeight: 17, fontWeight: '500', letterSpacing: 0.52, includeFontPadding: false }]}>{tab}</Text>
             </Pressable>)}
         </View>

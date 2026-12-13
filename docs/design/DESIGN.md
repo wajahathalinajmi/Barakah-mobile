@@ -13,7 +13,7 @@ The HTML files below are the visual baseline. Preserve their composition, hierar
 | Dhikr and Adhkar | [Dhikr and Adhkar](references/barakah_dhikr_adhkar_visual_anchor_comparison.html) | Time-aware index, inline search, quiet text tabs, and an airy guided reader. Mihrab progress belongs to guided Adhkar and supplications. The beaded thread belongs to Free Tasbih. |
 | Hadith | [Three-Book Hadith Sanctuary](references/barakah_hadith_experience_3_book_sanctuary.html) | Bilingual collection index and reading folio. Keep verifiable references, attribution and grading, full-page chain and context, and a Language / Jump / Share dock. Exported artwork must preserve the quotation, source and official Barakah mark. |
 
-**Quiet Surah Index approval · 2026-12-13.** The owner approved and locked the Obsidian and Parchment HTML reference captures, including the clear status bar, the gold Quran tab cradle, and the saved-row ribbon ticks. Native implementation and device verification are pending.
+**Quiet Surah Index approval · 2026-12-13.** The owner approved and locked the Obsidian and Parchment HTML reference captures, including the clear status bar, the gold Quran tab cradle, and the saved-row ribbon ticks. Subsequent native visual refinements use near-flat Parchment `#F6F2E9` and Obsidian `#0B1210` with a wide, low-alpha halo. Inactive index tabs and navigation icons use contrast-safe muted ink.
 
 ## Shared design
 

@@ -21,9 +21,9 @@ function Grain({ background, source, width, height, paper }: {
   return <Canvas style={StyleSheet.absoluteFill}>
     <Rect x={0} y={0} width={width} height={height} color={background} />
     {paper && <Rect x={0} y={0} width={width} height={height}>
-      <RadialGradient c={vec(0, 0)} r={1} colors={paper.ambient} positions={[0, 0.45, 0.75]}
-        transform={[{ translateX: width / 2 }, { translateY: height * 0.18 },
-          { scaleX: width / Math.SQRT2 }, { scaleY: height * 0.82 * Math.SQRT2 }]} />
+      {/* Ref: .ambient-light. An unscaled, wide halo keeps the paper flat across the full canvas. */}
+      <RadialGradient c={vec(width / 2, height * 0.18)} r={Math.hypot(width / 2, height * 0.82)}
+        colors={paper.ambient} />
     </Rect>}
     <Group layer={<Paint blendMode={paper ? 'multiply' : theme.grainBlend} opacity={paper?.grainOpacity ?? theme.grainOpacity} />}>
       <Rect x={0} y={0} width={width} height={height}>
@@ -46,7 +46,7 @@ export function ArchivalSurface({ children, elevated, grain = 84, paper }: Surfa
       {Platform.OS === 'web'
         ? <View style={paper ? {
             flex: 1,
-            backgroundImage: `radial-gradient(ellipse at 50% 18%, ${paper.ambient[0]} 0%, ${paper.ambient[1]} 45%, transparent 75%)`,
+            backgroundImage: `radial-gradient(circle farthest-corner at 50% 18%, ${paper.ambient[0]}, ${paper.ambient[1]})`,
           } : undefined}><Image source={grainTiles[grain]} resizeMode="repeat" style={{ width, height, opacity: paper?.grainOpacity ?? theme.grainOpacity }} /></View>
         : <Grain background={background} source={grainTiles[grain]} width={width} height={height} paper={paper} />}
     </View>}
