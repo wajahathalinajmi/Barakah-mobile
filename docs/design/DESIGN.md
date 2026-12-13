@@ -7,11 +7,13 @@ The HTML files below are the visual baseline. Preserve their composition, hierar
 | Surface | Visual reference | Design intent |
 |---|---|---|
 | Home | [Living Sanctuary](references/barakah_the_living_sanctuary.html) | An open folio with a light-changing prayer arch, six chronological timing anchors, Quran and Adhkar resume, and sourced daily Hadith. Keep date, prayer and personal practice functions. The new Home remains a target. See the [accepted existing Home references](https://github.com/wajahathalinajmi/Barakah-mobile/tree/dedb02275ff3915a1e316a2450e2907a010068e6/docs/design-reference). |
-| Quran index | [Quiet Surah Index](references/barakah_quiet_surah_index_elevated_tactile_edition.html) | Inline search, a visible Continue anchor, bilingual editorial rows with subtle hairlines, and a small ribbon on saved items. |
+| Quran index | [Quiet Surah Index](references/barakah_quiet_surah_index_elevated_tactile_edition.html) | Inline search, a visible Continue anchor, bilingual editorial rows with subtle hairlines, and an 8 × 12px Sanctuary Gold ribbon tick on bookmarked surahs. The active Quran tab has a 0.75px gold cradle. The full-size ribbon belongs to the Quran reader canvas. |
 | Study and commentary | [Illuminated Reader and Editorial Expand](references/barakah_quran_reader_illuminated_light_editorial_expand.html) | Verse-focused Arabic and translation. Full-page commentary with attribution and precise return to the invoking passage. |
 | Quran modes | [Pure Mushaf and Illuminated Study](references/barakah_unified_quran_reader_pure_mushaf_illuminated_study.html) | Full-bleed reading with a silk ribbon and Mode / Jump / Audio & Settings. Preserve Quran text, shaping, Tajweed, source, page and verse identity, bookmarks, and resume. A 15-line edition requires a verified page map and authorized font and source. |
 | Dhikr and Adhkar | [Dhikr and Adhkar](references/barakah_dhikr_adhkar_visual_anchor_comparison.html) | Time-aware index, inline search, quiet text tabs, and an airy guided reader. Mihrab progress belongs to guided Adhkar and supplications. The beaded thread belongs to Free Tasbih. |
 | Hadith | [Three-Book Hadith Sanctuary](references/barakah_hadith_experience_3_book_sanctuary.html) | Bilingual collection index and reading folio. Keep verifiable references, attribution and grading, full-page chain and context, and a Language / Jump / Share dock. Exported artwork must preserve the quotation, source and official Barakah mark. |
+
+**Quiet Surah Index approval · 2026-12-13.** The owner approved and locked the Obsidian and Parchment HTML reference captures, including the clear status bar, the gold Quran tab cradle, and the saved-row ribbon ticks. Native implementation and device verification are pending.
 
 ## Shared design
 

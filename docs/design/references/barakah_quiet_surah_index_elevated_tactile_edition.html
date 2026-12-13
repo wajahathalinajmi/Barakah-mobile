@@ -177,7 +177,7 @@
     }
 
     /* =========================================================================
-       STATUS BAR & PHYSICAL HANGING SILK BOOKMARK RIBBON (PULL-TO-RESUME)
+       STATUS BAR
        ========================================================================= */
     .status-bar {
       position: relative;
@@ -206,89 +206,6 @@
       display: flex;
       align-items: center;
       gap: 6px;
-    }
-
-    /* Physical Swallowtail Silk Bookmark Ribbon (Anchored Top-Right) */
-    .silk-ribbon-hit {
-      position: absolute;
-      top: 0;
-      right: 22px;
-      z-index: 36;
-      width: 36px;
-      height: 92px;
-      padding: 0;
-      border: none;
-      background: transparent;
-      cursor: grab;
-      display: flex;
-      justify-content: center;
-      align-items: flex-start;
-      touch-action: none;
-      outline: none;
-    }
-
-    .silk-ribbon-hit:active { cursor: grabbing; }
-
-    .silk-ribbon-body {
-      position: relative;
-      width: 20px;
-      height: 44px;
-      transform-origin: top center;
-      clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 82%, 0 100%);
-      background: linear-gradient(
-        180deg,
-        var(--gold-deep) 0%,
-        var(--gold) 56%,
-        var(--gold-deep) 100%
-      );
-      filter: drop-shadow(0 5px 12px var(--gold-glow));
-      animation: ribbonBreath 4.2s ease-in-out infinite;
-      transition: height 0.44s cubic-bezier(0.22, 1.25, 0.36, 1);
-    }
-
-    .silk-ribbon-body::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(
-        105deg,
-        transparent 16%,
-        rgba(255, 255, 255, 0.28) 48%,
-        transparent 76%
-      );
-    }
-
-    .silk-ribbon-hit.dragging .silk-ribbon-body {
-      animation: none;
-      transition: none;
-    }
-
-    @keyframes ribbonBreath {
-      0%, 100% { transform: rotate(0deg) translateY(0px); }
-      50% { transform: rotate(1.1deg) translateY(1.6px); }
-    }
-
-    /* Whisper-Quiet Pull-to-Resume Caption */
-    .pull-caption {
-      position: absolute;
-      top: 50px;
-      right: 52px;
-      z-index: 35;
-      font-family: var(--font-sans);
-      font-size: 11.5px;
-      font-weight: 500;
-      letter-spacing: 0.02em;
-      color: var(--gold);
-      opacity: 0;
-      transform: translateY(-4px);
-      pointer-events: none;
-      white-space: nowrap;
-      transition: opacity 0.2s ease, transform 0.2s ease;
-    }
-
-    .pull-caption.visible {
-      opacity: 1;
-      transform: translateY(0);
     }
 
     /* =========================================================================
@@ -612,10 +529,10 @@
       margin-left: 4px;
     }
 
-    /* Tiny 7x11px Sanctuary Gold Swallowtail Ribbon Tick */
+    /* Tiny 8×12px Sanctuary Gold Swallowtail Ribbon Tick */
     .ribbon-tick {
-      width: 7px;
-      height: 11px;
+      width: 8px;
+      height: 12px;
       color: var(--gold);
       flex-shrink: 0;
     }
@@ -1168,12 +1085,6 @@
           <rect width="100%" height="100%" filter="url(#tocGrain)" />
         </svg>
 
-        <!-- Physical Hanging Silk Bookmark Ribbon (Pull-to-Resume) -->
-        <button class="silk-ribbon-hit" id="silkRibbonHit" aria-label="Pull Silk Ribbon to Resume Al-Mulk Ayah 14" title="Pull down to resume Al-Mulk · 14">
-          <span class="silk-ribbon-body" id="silkRibbonBody" aria-hidden="true"></span>
-        </button>
-        <div class="pull-caption tabular-nums" id="pullCaption">Pull to open Al-Mulk · 14</div>
-
         <!-- Simulated Mobile Status Bar -->
         <div class="status-bar">
           <span class="tabular-nums">9:41</span>
@@ -1254,6 +1165,7 @@
           <div class="bottom-nav-wrap" id="bottomNavWrap">
             <svg class="nav-cradle-svg" preserveAspectRatio="none" aria-hidden="true">
               <path id="navCradlePath" d="M 0 10 L 372 10" fill="none" stroke="var(--hairline)" stroke-width="1" />
+              <path id="navQuranCradlePath" fill="none" stroke="var(--gold)" stroke-width="0.75" />
             </svg>
             <div class="nav-cradle-glow" id="navCradleGlow"></div>
             <div class="nav-gliding-dot" id="navGlidingDot"></div>
@@ -1397,7 +1309,7 @@
         <div class="dock-label"><span>Interactive Demos</span></div>
         <div class="dock-btn-grid">
           <button class="dock-action-btn gold" id="demoPeekBtn">Demo Whisper Peek</button>
-          <button class="dock-action-btn" id="demoPullBtn">Demo Pull-to-Resume</button>
+          <button class="dock-action-btn" id="demoContinueBtn">Demo Continue</button>
         </div>
         <button class="dock-action-btn" id="demoFocusSearchBtn">Focus Editorial Search</button>
       </div>
@@ -1405,7 +1317,7 @@
       <!-- Tactile Interaction Legend -->
       <div class="dock-legend">
         <strong style="color: #D4AF6A; font-weight: 500;">4 Tactile Interactions:</strong><br/>
-        • <strong>Pull Silk Ribbon:</strong> Drag top-right gold ribbon down to resume Al-Mulk · 14.<br/>
+        • <strong>Continue:</strong> Open Al-Mulk · 14 from the editorial resume row.<br/>
         • <strong>Whisper Peek:</strong> Hold (~300ms) or right-click any Surah row for in-place preview.<br/>
         • <strong>Ghost Scrubber:</strong> Drag along the right edge to zip 1→114 with calligraphic watermark.<br/>
         • <strong>Book Open:</strong> Tap any Surah to watch its Arabic title glide into the Reader.
@@ -1592,22 +1504,25 @@
         return sp.value;
       }
 
-      function buildCradlePath(width, baseY, cx, dip, halfW) {
+      function buildCradlePaths(width, baseY, cx, dip, halfW, quranActive) {
         const lx = clamp(cx - halfW, 0, width);
         const rx = clamp(cx + halfW, 0, width);
         const cp = halfW * 0.48;
         const dy = baseY + dip;
-        return `M 0 ${baseY} L ${lx.toFixed(2)} ${baseY} C ${(lx + cp).toFixed(2)} ${baseY}, ${(cx - cp * 0.72).toFixed(2)} ${dy.toFixed(2)}, ${cx.toFixed(2)} ${dy.toFixed(2)} C ${(cx + cp * 0.72).toFixed(2)} ${dy.toFixed(2)}, ${(rx - cp).toFixed(2)} ${baseY}, ${rx.toFixed(2)} ${baseY} L ${width.toFixed(2)} ${baseY}`;
+        const dipPath = `C ${(lx + cp).toFixed(2)} ${baseY}, ${(cx - cp * 0.72).toFixed(2)} ${dy.toFixed(2)}, ${cx.toFixed(2)} ${dy.toFixed(2)} C ${(cx + cp * 0.72).toFixed(2)} ${dy.toFixed(2)}, ${(rx - cp).toFixed(2)} ${baseY}, ${rx.toFixed(2)} ${baseY}`;
+        const leading = `M 0 ${baseY} L ${lx.toFixed(2)} ${baseY}`;
+        const trailing = `L ${width.toFixed(2)} ${baseY}`;
+        const dipStart = `M ${lx.toFixed(2)} ${baseY}`;
+        const dipEnd = `M ${rx.toFixed(2)} ${baseY}`;
+        return quranActive
+          ? { rail: `${leading} ${dipEnd} ${trailing}`, accent: `${dipStart} ${dipPath}` }
+          : { rail: `${leading} ${dipPath} ${trailing}`, accent: '' };
       }
 
       function init() {
         const byId = (id) => document.getElementById(id);
 
         const deviceScreen = byId('deviceScreen');
-        const silkRibbonHit = byId('silkRibbonHit');
-        const silkRibbonBody = byId('silkRibbonBody');
-        const pullCaption = byId('pullCaption');
-
         const searchInput = byId('searchInput');
         const searchClearBtn = byId('searchClearBtn');
         const listScroll = byId('listScroll');
@@ -1620,6 +1535,7 @@
         const bottomNavWrap = byId('bottomNavWrap');
         const navItems = Array.from(document.querySelectorAll('#bottomNav .nav-item'));
         const navCradlePath = byId('navCradlePath');
+        const navQuranCradlePath = byId('navQuranCradlePath');
         const navCradleGlow = byId('navCradleGlow');
         const navGlidingDot = byId('navGlidingDot');
 
@@ -1632,7 +1548,7 @@
         const readerTransPreview = byId('readerTransPreview');
         const readerPageLabel = byId('readerPageLabel');
 
-        const ribbonTickSvg = `<svg class="ribbon-tick" viewBox="0 0 7 11" fill="currentColor" aria-label="Bookmarked"><path d="M0 0h7v11L3.5 8.6 0 11V0z"/></svg>`;
+        const ribbonTickSvg = `<svg class="ribbon-tick" viewBox="0 0 8 12" fill="currentColor" role="img" aria-label="Bookmarked"><path d="M0 0h8v12L4 9.2 0 12V0z"/></svg>`;
 
         let currentFilteredSurahs = SURAHS.slice();
 
@@ -1811,82 +1727,6 @@
           }
         });
 
-        /* 3. Pull-to-Resume Physical Silk Bookmark Ribbon */
-        const alMulk = SURAHS.find((s) => s.num === 67);
-        let ribbonDragging = false;
-        let ribbonStartY = 0;
-        let ribbonPullPx = 0;
-        const PULL_THRESHOLD = 36;
-
-        function updateRibbonPull(px) {
-          ribbonPullPx = clamp(px, 0, 48);
-          silkRibbonBody.style.height = `${44 + ribbonPullPx}px`;
-          if (ribbonPullPx > 6) {
-            pullCaption.classList.add('visible');
-            pullCaption.textContent = ribbonPullPx >= PULL_THRESHOLD
-              ? 'Release to open'
-              : 'Pull to open Al-Mulk · 14';
-          } else {
-            pullCaption.classList.remove('visible');
-          }
-        }
-
-        function releaseRibbonPull() {
-          const triggered = ribbonPullPx >= PULL_THRESHOLD;
-          silkRibbonHit.classList.remove('dragging');
-          silkRibbonBody.style.height = '44px';
-          pullCaption.classList.remove('visible');
-          ribbonPullPx = 0;
-
-          if (triggered) {
-            playHarmonicChime();
-            performBookOpen(alMulk, null, state.rememberedMode);
-          }
-        }
-
-        silkRibbonHit.addEventListener('pointerdown', (e) => {
-          e.preventDefault();
-          ribbonDragging = true;
-          ribbonStartY = e.clientY;
-          silkRibbonHit.classList.add('dragging');
-        });
-
-        window.addEventListener('pointermove', (e) => {
-          if (!ribbonDragging) return;
-          const dy = Math.max(0, e.clientY - ribbonStartY);
-          // Elastic resistance
-          updateRibbonPull(dy * 0.65);
-        });
-
-        window.addEventListener('pointerup', () => {
-          if (!ribbonDragging) return;
-          ribbonDragging = false;
-          releaseRibbonPull();
-        });
-
-        /* Also allow pulling down at the top of the Surah list */
-        let listPulling = false;
-        let listPullStartY = 0;
-        listScroll.addEventListener('pointerdown', (e) => {
-          if (listScroll.scrollTop <= 0 && !e.target.closest('.peek-action-btn')) {
-            listPulling = true;
-            listPullStartY = e.clientY;
-          }
-        });
-        window.addEventListener('pointermove', (e) => {
-          if (!listPulling || listScroll.scrollTop > 0) return;
-          const dy = e.clientY - listPullStartY;
-          if (dy > 14) {
-            silkRibbonHit.classList.add('dragging');
-            updateRibbonPull((dy - 14) * 0.55);
-          }
-        });
-        window.addEventListener('pointerup', () => {
-          if (!listPulling) return;
-          listPulling = false;
-          if (ribbonPullPx > 0) releaseRibbonPull();
-        });
-
         /* 4. Ghost Scrubber with Massive Calligraphic Watermark */
         let isScrubbing = false;
 
@@ -2023,10 +1863,13 @@
         });
 
         // One-Line Editorial Resume Click
-        byId('resumeLine').addEventListener('click', () => {
+        const alMulk = SURAHS.find((s) => s.num === 67);
+        function openResume() {
           playHarmonicChime();
           requestBookOpen(alMulk, null);
-        });
+        }
+
+        byId('resumeLine').addEventListener('click', openResume);
 
         /* 6. Seamlessly Integrated Editorial Search Bar */
         searchInput.addEventListener('input', (e) => {
@@ -2132,11 +1975,7 @@
           if (mulkRow) openWhisperPeek(mulkRow);
         });
 
-        byId('demoPullBtn').addEventListener('click', () => {
-          silkRibbonHit.classList.add('dragging');
-          updateRibbonPull(42);
-          setTimeout(() => releaseRibbonPull(), 650);
-        });
+        byId('demoContinueBtn').addEventListener('click', openResume);
 
         byId('demoFocusSearchBtn').addEventListener('click', () => {
           searchInput.focus();
@@ -2150,7 +1989,9 @@
 
           const nx = stepSpring(navSpring, dt);
           const navW = bottomNavWrap.clientWidth || 372;
-          navCradlePath.setAttribute('d', buildCradlePath(navW, 10, nx, 7, 32));
+          const cradle = buildCradlePaths(navW, 10, nx, 7, 32, state.activeNav === 1);
+          navCradlePath.setAttribute('d', cradle.rail);
+          navQuranCradlePath.setAttribute('d', cradle.accent);
           navCradleGlow.style.transform = `translate3d(${nx.toFixed(2)}px, 0, 0)`;
           navGlidingDot.style.transform = `translate3d(${nx.toFixed(2)}px, 0, 0)`;
 
