@@ -1,0 +1,78 @@
+// Render the locked HTML with the same bundled fonts used for owner review.
+const { chromium } = require('playwright');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+
+const reference = 'docs/design/references/barakah_quiet_surah_index_elevated_tactile_edition.html';
+const output = 'quiet-index-evidence/reference';
+const fonts = [
+  ['DM Sans', 'DMSans', 'normal', '100 1000'],
+  ['Newsreader', 'Newsreader', 'normal', '200 800'],
+  ['Newsreader', 'Newsreader-Italic', 'italic', '200 800'],
+  ['Amiri', 'Amiri-Regular', 'normal', '400'],
+  ['Amiri', 'Amiri-Bold', 'normal', '700'],
+  ['Amiri', 'Amiri-Italic', 'italic', '400'],
+];
+const fontCSS = fonts.map(([name, file, style, weight]) => {
+  const source = fs.readFileSync(path.join('assets/fonts', file + '.ttf')).toString('base64');
+  return `@font-face {font-family:"${name}";font-style:${style};font-weight:${weight};src:url(data:font/ttf;base64,${source}) format("truetype");font-display:block}`;
+}).join('\n');
+
+async function run() {
+  fs.mkdirSync(output, { recursive: true });
+  const browser = await chromium.launch({
+    executablePath: process.env.REFERENCE_CHROMIUM,
+    args: ['--no-sandbox'],
+  });
+  try {
+    const page = await browser.newPage({ viewport: { width: 1400, height: 1000 }, deviceScaleFactor: 3 });
+    await page.route('https://**/*', route => route.abort());
+    const source = fs.readFileSync(reference, 'utf8')
+      .replace(/<link\b[^>]*https:\/\/fonts\.(?:googleapis|gstatic)\.com[^>]*>/g, '')
+      .replace('</head>', `<style>${fontCSS}</style></head>`);
+    await page.setContent(source, { waitUntil: 'load' });
+    const screen = page.locator('.device-screen');
+    const { width, height } = await screen.boundingBox();
+    assert.deepEqual([width, height], [372, 826]);
+    const client = await page.context().newCDPSession(page);
+    await client.send('DOM.enable');
+    await client.send('CSS.enable');
+    for (const [theme, selector] of [['dark', 'night'], ['light', 'day']]) {
+      await page.locator(`#dockThemeBtns [data-theme=${selector}]`).click();
+      await page.locator('[data-view=surah]').click();
+      await page.evaluate(async () => { await document.fonts.ready; });
+      const { root } = await client.send('DOM.getDocument');
+      for (const [selector, family] of [
+        ['.page-title', 'Newsreader'], ['.resume-target', 'DM Sans'], ['.toc-arabic', 'Amiri'],
+      ]) {
+        const { nodeId } = await client.send('DOM.querySelector', { nodeId: root.nodeId, selector });
+        const { fonts } = await client.send('CSS.getPlatformFontsForNode', { nodeId });
+        assert(fonts.some(font => font.isCustomFont && font.familyName.startsWith(family)), JSON.stringify(fonts));
+      }
+      await page.mouse.move(8, 8);
+      await page.waitForTimeout(600);
+      await screen.screenshot({ path: `${output}/${theme}.png`, scale: 'device' });
+      const boxes = await screen.evaluate(root => {
+        const o = root.getBoundingClientRect();
+        return Object.fromEntries(Object.entries({
+          'Quran': '.page-title', 'Search Surahs': '.search-input',
+          'Continue Al-Mulk, ayah 14': '.resume-line', 'Surah': '.mode-tab.active',
+          'Al-Fatihah': '#listScroll .toc-row[data-num="1"]',
+        }).map(([label, selector]) => {
+          const b = root.querySelector(selector).getBoundingClientRect();
+          return [label, [b.left - o.left, b.top - o.top, b.right - o.left, b.bottom - o.top]];
+        }));
+      });
+      fs.writeFileSync(`${output}/${theme}.json`, JSON.stringify({ browser: browser.version(), boxes }, null, 2));
+      await page.locator('[data-view=saved]').click();
+      await page.mouse.move(8, 8);
+      await page.waitForTimeout(600);
+      await screen.screenshot({ path: `${output}/${theme}-saved.png`, scale: 'device' });
+    }
+  } finally {
+    await browser.close();
+  }
+}
+
+run().catch(error => { console.error(error); process.exitCode = 1; });

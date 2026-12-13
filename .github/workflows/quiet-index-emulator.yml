@@ -6,7 +6,8 @@ on:
       - 'app/**'
       - 'src/features/quran/**'
       - 'src/features/sanctuary/**'
-      - 'scripts/ci/capture-quiet-index.py'
+      - 'scripts/ci/*quiet-index*'
+      - 'docs/design/references/barakah_quiet_surah_index_elevated_tactile_edition.html'
   workflow_dispatch:
 permissions:
   contents: read
@@ -14,9 +15,9 @@ concurrency:
   group: quiet-index-emulator-${{ github.ref }}
   cancel-in-progress: true
 jobs:
-  android:
+  build:
     runs-on: ubuntu-24.04
-    timeout-minutes: 85
+    timeout-minutes: 60
     env:
       CI: 'true'
       BARAKAH_INDEX_EMULATOR: '1'
@@ -46,6 +47,43 @@ jobs:
           set -o pipefail
           chmod +x gradlew
           ./gradlew :app:assembleRelease -PreactNativeArchitectures=x86_64 --max-workers=1 --no-daemon --console=plain --stacktrace 2>&1 | tee index-build.log
+      - name: Store the internal emulator APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: quiet-index-internal-apk
+          path: android/app/build/outputs/apk/release/app-release.apk
+          retention-days: 3
+          if-no-files-found: error
+      - name: Preserve native build log
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: quiet-index-android-build-log
+          path: android/index-build.log
+          retention-days: 7
+  capture:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: quiet-index-internal-apk
+          path: android/app/build/outputs/apk/release
+      - name: Render approved HTML in Chromium
+        run: |
+          npm install --prefix "$RUNNER_TEMP/index-browser" playwright@1.62.1
+          export NODE_PATH="$RUNNER_TEMP/index-browser/node_modules"
+          "$RUNNER_TEMP/index-browser/node_modules/.bin/playwright" install --with-deps chromium
+          node scripts/ci/render-quiet-index-reference.cjs
+      - run: python -m pip install Pillow==11.3.0
       - name: Enable KVM access
         id: kvm
         run: |
@@ -65,11 +103,11 @@ jobs:
           emulator-boot-timeout: 1200
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
           script: python3 scripts/ci/capture-quiet-index.py
+      - name: Produce pixel comparisons and geometry report
+        run: python scripts/ci/compare-quiet-index.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: quiet-index-emulator-evidence
-          path: |
-            quiet-index-evidence/
-            android/index-build.log
+          path: quiet-index-evidence/
           retention-days: 14
