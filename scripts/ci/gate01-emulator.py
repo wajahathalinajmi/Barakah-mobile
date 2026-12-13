@@ -71,10 +71,8 @@ class EmulatorReview:
         last_error = None
         while time.monotonic() < deadline:
             try:
-                dump = self.adb("shell", "uiautomator", "dump", UI_DUMP)
-                if b"dumped to" not in dump:
-                    time.sleep(0.35)
-                    continue
+                self.adb("shell", "rm", "-f", UI_DUMP)
+                self.adb("shell", "uiautomator", "dump", UI_DUMP)
                 xml = self.adb("shell", "cat", UI_DUMP)
                 self.output.joinpath("latest-window.xml").write_bytes(xml)
                 for node in ET.fromstring(xml).iter("node"):
@@ -83,7 +81,17 @@ class EmulatorReview:
             except (ET.ParseError, subprocess.SubprocessError) as error:
                 last_error = error
             time.sleep(0.35)
-        raise RuntimeError(f"Visible control or text missing: {label!r}. Last dump error: {last_error}")
+        try:
+            self.adb("shell", "uiautomator", "dump", UI_DUMP)
+            xml = self.adb("shell", "cat", UI_DUMP)
+            self.output.joinpath("latest-window.xml").write_bytes(xml)
+            nodes = list(ET.fromstring(xml).iter("node"))
+            labels = [node.get("text") or node.get("content-desc") for node in nodes]
+            packages = sorted({node.get("package", "") for node in nodes})
+            summary = f"Packages {packages}. Visible labels {[value for value in labels if value][:18]}."
+        except (ET.ParseError, subprocess.SubprocessError) as error:
+            summary = f"Unable to read current window: {error}."
+        raise RuntimeError(f"Visible control or text missing: {label!r}. {summary} Last dump error: {last_error}")
 
     def tap(self, label):
         node = self.node(label)
@@ -166,8 +174,9 @@ class EmulatorReview:
 
     def run(self, apk):
         metadata = self.settings()
-        self.adb("install", apk)
-        self.adb("shell", "monkey", "-p", PACKAGE, "-c", "android.intent.category.LAUNCHER", "1")
+        print(f"Emulator profile: {metadata}", flush=True)
+        print(self.adb("install", apk).decode().strip(), flush=True)
+        print(self.adb("shell", "monkey", "-p", PACKAGE, "-c", "android.intent.category.LAUNCHER", "1").decode().strip(), flush=True)
         self.theme("light")
         self.tap("Use dark theme")
         self.theme("dark")
