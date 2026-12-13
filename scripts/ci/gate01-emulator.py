@@ -16,6 +16,21 @@ BASELINE = ROOT / "docs/design/gate-01/emulator-baseline"
 UI_DUMP = "/sdcard/gate01-window.xml"
 
 
+def installed_emulator_version():
+    sdk = os.environ.get("ANDROID_HOME") or os.environ.get("ANDROID_SDK_ROOT")
+    if sdk:
+        try:
+            properties = (Path(sdk) / "emulator/source.properties").read_text(encoding="utf-8")
+            for line in properties.splitlines():
+                key, _, value = line.partition("=")
+                if key.strip() == "Pkg.Revision" and value.strip():
+                    return value.strip()
+        except OSError:
+            pass
+    print("::warning::The installed emulator revision could not be read from SDK metadata.")
+    return "unknown"
+
+
 class EmulatorReview:
     def __init__(self, output):
         self.output = output
@@ -45,8 +60,7 @@ class EmulatorReview:
         return {
             "profile": "api35-google_apis-x86_64-1080x1920-d480",
             "fingerprint": self.adb("shell", "getprop", "ro.build.fingerprint").decode().strip(),
-            "emulator_version": subprocess.check_output([Path(os.environ["ANDROID_HOME"]) / "emulator/emulator", "-version"], text=True, stderr=subprocess.STDOUT)
-            .splitlines()[0].strip(),
+            "emulator_version": installed_emulator_version(),
             "locale": self.adb("shell", "getprop", "persist.sys.locale").decode().strip(),
             "font_scale": "1.0",
             "acceleration": os.environ.get("GATE01_ACCELERATION", "unknown"),
@@ -126,6 +140,8 @@ class EmulatorReview:
         manifest_path = BASELINE / "manifest.json"
         if not manifest_path.is_file():
             return "Candidate PNGs collected. Owner approval of the first emulator baseline is pending."
+        if metadata["emulator_version"] == "unknown":
+            raise RuntimeError("The emulator revision must be known to compare against an approved baseline.")
         approved = json.loads(manifest_path.read_text())
         if approved.get("profile") != metadata:
             raise RuntimeError("Emulator metadata differs from the approved baseline. Review the runner configuration.")
@@ -157,7 +173,8 @@ class EmulatorReview:
         self.theme("dark")
         self.output.joinpath("candidate-manifest.json").write_text(json.dumps({
             "profile": metadata, "cases": self.cases,
-            "source": os.environ.get("GITHUB_SHA"),
+            "source": os.environ.get("GATE01_APK_SOURCE_SHA") or os.environ.get("GITHUB_SHA"),
+            "capture_source": os.environ.get("GITHUB_SHA"),
             "png_sha256": {case: hashlib.sha256((self.originals / f"{case}.png").read_bytes()).hexdigest()
                            for case in self.cases},
         }, indent=2) + "\n")
