@@ -3,7 +3,7 @@ const {generateTimingReview}=require('../scripts/practice/export-timing-review.c
 const definitions=require('../src/features/practice/core-window-definitions.json');
 test('timing review export is deterministic and current',()=>{
  const output=generateTimingReview(definitions);
- expect(output).toBe(generateTimingReview(definitions));expect(fs.readFileSync('docs/practice-review/timing-review.md','utf8')).toBe(output);
+ expect(output).toBe(generateTimingReview(definitions));expect(fs.readFileSync('scripts/practice/review/timing-review.md','utf8')).toBe(output);
 });
 test('review includes both anchors, proxy, no fallback, disabled extensions and all required questions with blank decisions',()=>{
  const output=generateTimingReview(definitions);
