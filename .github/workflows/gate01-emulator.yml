@@ -49,6 +49,19 @@ jobs:
           set -o pipefail
           chmod +x gradlew
           ./gradlew :app:assembleRelease -PreactNativeArchitectures=x86_64 --max-workers=1 --no-daemon --console=plain --stacktrace 2>&1 | tee gate01-emulator-build.log
+      - name: Report build failure in job annotations
+        if: failure()
+        run: |
+          python3 - <<'PYTHON'
+          from pathlib import Path
+          path = Path("android/gate01-emulator-build.log")
+          if path.is_file():
+              text = path.read_text(errors="replace")
+              cause = text.rpartition("* What went wrong:")[2] or text[-2000:]
+              cause = cause.split("* Try:", 1)[0].strip()[:3600]
+              escaped = cause.replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
+              print(f"::error title=Android fixture build::{escaped}")
+          PYTHON
       - name: Upload internal emulator build
         uses: actions/upload-artifact@v4
         with:
