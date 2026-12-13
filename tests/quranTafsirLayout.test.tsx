@@ -4,6 +4,7 @@ import type { Root } from 'test-renderer';
 import { QuranTafsir } from '../src/features/quran/QuranTafsir';
 jest.mock('react-native/Libraries/Components/Pressable/Pressable',()=>({__esModule:true,default:'Pressable'}));
 jest.mock('../src/features/quran/useQuranColors', () => ({ useQuranColors: () => ({ dark: true, background: '#101A14', text: '#E4EBE4', muted: '#A2AFA3', accent: '#B8C79D', line: '#2B372E', panel: '#1D211B' }) }));
+jest.mock('../src/features/sanctuary/ArchivalSurface', () => ({ ArchivalSurface: 'ArchivalSurface' }));
 jest.mock('../src/features/quran/QuranText', () => ({ QuranText: 'QuranText' }));
 jest.mock('react-native-safe-area-context', () => ({ SafeAreaProvider: 'SafeAreaProvider', SafeAreaView: 'SafeAreaView' }));
 jest.mock('../src/components/ScrollTools', () => ({ useReducedMotion:()=>false, usePageScroll: () => ({ onScroll: jest.fn(), top: jest.fn(), showTop: false }), BackToTop: () => null }));

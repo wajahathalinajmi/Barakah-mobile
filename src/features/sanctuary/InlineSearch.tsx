@@ -6,8 +6,9 @@ import { sanctuaryStroke, typography, useSanctuaryTheme } from './material';
 import { editorialEase } from './motion';
 import { VectorIcon } from './VectorIcon';
 
-export function InlineSearch({ value, onChangeText, placeholder, label = 'Search' }: {
+export function InlineSearch({ value, onChangeText, placeholder, label = 'Search', onFocusChange, onSubmit }: {
   value: string; onChangeText: (text: string) => void; placeholder: string; label?: string;
+  onFocusChange?: (focused: boolean) => void; onSubmit?: () => void;
 }) {
   const theme = useSanctuaryTheme();
   const reduceMotion = useReducedMotion();
@@ -32,7 +33,9 @@ export function InlineSearch({ value, onChangeText, placeholder, label = 'Search
     </View>
     <TextInput
       ref={input} accessibilityLabel={label} placeholder={placeholder} placeholderTextColor={theme.secondary}
-      value={value} onChangeText={onChangeText} onFocus={() => setFocused(true)} onBlur={() => setFocused(false)}
+      value={value} onChangeText={onChangeText} onFocus={() => { setFocused(true); onFocusChange?.(true); }}
+      onBlur={() => { setFocused(false); onFocusChange?.(false); }}
+      onSubmitEditing={onSubmit}
       autoCapitalize="none" autoCorrect={false} returnKeyType="search" selectionColor={theme.action}
       underlineColorAndroid="transparent"
       style={[typography.ui, { color: theme.ink, flex: 1, minWidth: 0, paddingVertical: 8, minHeight: 48, fontSize: 16, lineHeight: 24 }]}

@@ -1,7 +1,15 @@
-import { useColors } from '@/components/ui';
+import { sanctuaryThemes, useSanctuaryTheme } from '@/features/sanctuary/material';
 
-// Quran-specific colors mirror the website reader without changing other screens.
 export function useQuranColors() {
-  const colors = useColors();
-  return { ...colors, text: colors.dark ? '#E4EBE4' : colors.text, muted: colors.dark ? '#A2AFA3' : colors.muted, line: colors.dark ? '#2B372E' : colors.line };
+  const theme = useSanctuaryTheme();
+  return {
+    dark: theme === sanctuaryThemes.dark,
+    background: theme.background,
+    panel: theme.elevated,
+    text: theme.ink,
+    muted: theme.secondary,
+    line: theme.hairline,
+    accent: theme.action,
+    error: theme.error,
+  };
 }

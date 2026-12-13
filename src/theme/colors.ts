@@ -1,6 +1,5 @@
 export const palette = {
   sage: '#274A3B',
-  sageDeep: '#20382C',
   olive: '#83946D',
   ivory: '#FAFAF7',
   paper: '#FFFFFF',
@@ -8,7 +7,6 @@ export const palette = {
   muted: '#8B9389',
   line: '#EAECE5',
   wash: '#F4F5EF',
-  gold: '#D9C98B',
   dark: {
     background: '#111813',
     panel: '#19221C',
@@ -21,4 +19,3 @@ export const palette = {
 } as const;
 
 export const spacing = { xs: 4, sm: 8, md: 12, lg: 16, xl: 22, xxl: 30 } as const;
-export const radius = { sm: 8, md: 12, lg: 18, pill: 999 } as const;
