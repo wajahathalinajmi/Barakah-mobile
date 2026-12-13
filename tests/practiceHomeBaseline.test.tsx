@@ -2,7 +2,7 @@ import React from 'react';
 import { mount,act } from './mounted';
 import { defaultTrackerState } from '../src/types/tracker';
 import Home from '../src/features/home/HomeScreen';
-import Baseline from './fixtures/phase4HomeBaseline';
+import Baseline from './fixtures/homeBaseline';
 const mockState=defaultTrackerState();let mockFlag=false,mockShow=false,mockRecommendation=true;
 const mockPractice=jest.fn(),mockPush=jest.fn();
 jest.mock('../src/features/practice/PracticeHomeBridge',()=>({PracticeHomeBridge:(p:any)=>{mockPractice(p);require('react').useEffect(()=>{p.onVisibility(mockShow);return()=>p.onVisibility(false);},[p.onVisibility,mockShow]);return require('react').createElement('PracticeSlot');}}));

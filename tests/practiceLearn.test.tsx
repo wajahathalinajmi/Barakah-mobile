@@ -2,7 +2,7 @@ import React from 'react';
 import { mount,act } from './mounted';
 import {defaultTrackerState} from '../src/types/tracker';
 import {DhikrSection,AdhkarCard} from '../src/features/learn/DhikrSection';
-import {DhikrSection as Baseline} from './fixtures/phase4DhikrBaseline';
+import {DhikrSection as Baseline} from './fixtures/dhikrBaseline';
 import {PracticeLearnEntry} from '../src/features/practice/PracticeLearnEntry';
 import {practiceCopy} from '../src/features/practice/practiceCopy';
 let mockModel:any=null;
