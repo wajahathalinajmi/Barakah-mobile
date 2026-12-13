@@ -1,7 +1,0 @@
-{
-  "focusLoss": true,
-  "opaqueBack": true,
-  "projectedWinding": true,
-  "consistentMaskWinding": true,
-  "geometryChecks": "PASS: 8 checks against actual compiled Kotlin geometry (identity, X/Y, corners, finite mesh, curvature, cancellation, invalid viewport). Not a device-rendering benchmark."
-}
