@@ -3,8 +3,9 @@ import { Platform, Pressable, StyleSheet, Text, View, type Insets } from 'react-
 import { Canvas, Circle, Group, Path, RadialGradient, Rect, vec } from '@shopify/react-native-skia';
 import Animated, { useAnimatedStyle, useDerivedValue, useSharedValue, withSpring, withTiming } from 'react-native-reanimated';
 import { useReducedMotion } from '@/components/ScrollTools';
-import { sanctuaryStroke, typography, useSanctuaryTheme } from './material';
+import { sanctuaryStroke, sanctuaryThemes, typography, useSanctuaryTheme } from './material';
 import { cradleSpring, editorialEase } from './motion';
+import { quietIndexTokens } from '@/features/quran/quietIndexTokens';
 import { VectorIcon, type SanctuaryIcon } from './VectorIcon';
 
 export type CradleTab = {
@@ -14,15 +15,20 @@ export type CradleTab = {
 const glowRadius = 33 * Math.SQRT2;
 const glowScaleY = (40 * 0.58) / 33;
 
-function cradlePath(width: number, x: number) {
+function cradlePath(width: number, x: number, kind: 'full' | 'rail' | 'accent' = 'full') {
   'worklet';
   const left = Math.max(0, x - 32);
   const right = Math.min(width, x + 32);
   const cp = 32 * 0.48;
-  return `M 0 10 L ${left.toFixed(2)} 10 C ${(left + cp).toFixed(2)} 10, ${(x - cp * 0.72).toFixed(2)} 17.00, ${x.toFixed(2)} 17.00 C ${(x + cp * 0.72).toFixed(2)} 17.00, ${(right - cp).toFixed(2)} 10, ${right.toFixed(2)} 10 L ${width.toFixed(2)} 10`;
+  const start = `M 0 10 L ${left.toFixed(2)} 10`;
+  const end = `L ${width.toFixed(2)} 10`;
+  const dip = `C ${(left + cp).toFixed(2)} 10, ${(x - cp * 0.72).toFixed(2)} 17.00, ${x.toFixed(2)} 17.00 C ${(x + cp * 0.72).toFixed(2)} 17.00, ${(right - cp).toFixed(2)} 10, ${right.toFixed(2)} 10`;
+  if (kind === 'accent') return `M ${left.toFixed(2)} 10 ${dip}`;
+  if (kind === 'rail') return `${start} M ${right.toFixed(2)} 10 ${end}`;
+  return `${start} ${dip} ${end}`;
 }
 
-function Tab({ tab, active, reduced }: { tab: CradleTab; active: boolean; reduced: boolean }) {
+function Tab({ tab, active, reduced, quiet }: { tab: CradleTab; active: boolean; reduced: boolean; quiet: boolean }) {
   const theme = useSanctuaryTheme();
   const lift = useSharedValue(0);
   useEffect(() => {
@@ -36,16 +42,16 @@ function Tab({ tab, active, reduced }: { tab: CradleTab; active: boolean; reduce
       paddingHorizontal: 2 }}>
     <Animated.View style={motion}><VectorIcon name={tab.icon} color={color} /></Animated.View>
     <Text style={[
-      typography.ui, { color, fontSize: 13, lineHeight: 18,
+      typography.ui, { color, fontSize: quiet ? 10 : 13, lineHeight: quiet ? 13 : 18, letterSpacing: quiet ? 0.2 : 0,
         textAlign: 'center', fontWeight: active ? '500' : '400' },
     ]}>{tab.label}</Text>
   </Pressable>;
 }
 
-export function HairlineCradle({ tabs, selected, insets }: {
+export function HairlineCradle({ tabs, selected, insets, quietIndex = false }: {
   tabs: readonly CradleTab[]; selected: string; insets: Required<Insets>;
   /** Compatibility marker for callers that opted into the now-default layout. */
-  refined?: boolean;
+  refined?: boolean; quietIndex?: boolean;
 }) {
   const theme = useSanctuaryTheme();
   const reduced = useReducedMotion();
@@ -57,26 +63,34 @@ export function HairlineCradle({ tabs, selected, insets }: {
   const target = left + (width - left - right) * ((activeIndex + 0.5) / tabs.length);
   const bottomPadding = Math.max(4, insets.bottom);
   const barHeight = 64 + bottomPadding;
-  const dotY = 16.5;
+  const paper = quietIndex ? quietIndexTokens[theme === sanctuaryThemes.light ? 'light' : 'dark'] : null;
+  const railColor = paper?.hairline ?? theme.hairline;
+  const gold = paper?.gold ?? theme.gold;
+  const activeCradle = quietIndex && selected === 'quran';
+  const dotY = quietIndex ? 69 : 16.5;
 
   useEffect(() => {
     if (width <= 0) return;
     x.value = hasLayout && !reduced ? withSpring(target, cradleSpring) : target;
     if (!hasLayout) setHasLayout(true);
   }, [hasLayout, reduced, target, width, x]);
-  const path = useDerivedValue(() => cradlePath(width, x.value));
+  const path = useDerivedValue(() => cradlePath(width, x.value, activeCradle ? 'rail' : 'full'));
+  const accent = useDerivedValue(() => cradlePath(width, x.value, 'accent'));
   const glowPosition = useDerivedValue(() => [{ translateX: x.value - 33 }]);
 
   return <View onLayout={event => setWidth(event.nativeEvent.layout.width)}
-    style={{ minHeight: barHeight, backgroundColor: theme.background }}>
+    style={{ minHeight: quietIndex ? Math.max(82, barHeight) : barHeight, backgroundColor: paper?.background ?? theme.background }}>
     {hasLayout && <View pointerEvents="none" style={StyleSheet.absoluteFill}>
       {Platform.OS === 'web' ? React.createElement('svg', {
         width, height: '100%', 'aria-hidden': true,
       },
       React.createElement('path', {
-        d: cradlePath(width, target), fill: 'none', stroke: theme.hairline, strokeWidth: sanctuaryStroke,
+        d: cradlePath(width, target, activeCradle ? 'rail' : 'full'), fill: 'none', stroke: railColor, strokeWidth: sanctuaryStroke,
       }),
-      React.createElement('circle', { cx: target, cy: dotY, r: 1.75, fill: theme.gold }))
+      activeCradle && React.createElement('path', {
+        d: cradlePath(width, target, 'accent'), fill: 'none', stroke: gold, strokeWidth: 0.75,
+      }),
+      React.createElement('circle', { cx: target, cy: dotY, r: 1.75, fill: gold }))
       : <Canvas style={StyleSheet.absoluteFill}>
         <Group transform={glowPosition}>
           <Group transform={[{ translateY: 4 }, { scaleY: glowScaleY }]}>
@@ -86,13 +100,14 @@ export function HairlineCradle({ tabs, selected, insets }: {
             </Rect>
           </Group>
         </Group>
-        <Path path={path} color={theme.hairline} strokeWidth={sanctuaryStroke} style="stroke" />
-        <Circle cx={x} cy={dotY} r={1.75} color={theme.gold} />
+        <Path path={path} color={railColor} strokeWidth={sanctuaryStroke} style="stroke" />
+        {activeCradle && <Path path={accent} color={gold} strokeWidth={0.75} style="stroke" />}
+        <Circle cx={x} cy={dotY} r={1.75} color={gold} />
       </Canvas>}
     </View>}
     <View accessibilityRole="tablist" style={{ flexDirection: 'row', alignItems: 'stretch',
       paddingTop: 16, paddingBottom: bottomPadding, paddingLeft: left, paddingRight: right }}>
-      {tabs.map(tab => <Tab key={tab.id} tab={tab} active={tab.id === selected} reduced={reduced} />)}
+      {tabs.map(tab => <Tab key={tab.id} tab={tab} active={tab.id === selected} reduced={reduced} quiet={quietIndex} />)}
     </View>
   </View>;
 }

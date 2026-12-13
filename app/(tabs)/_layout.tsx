@@ -1,8 +1,9 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Tabs, useRouter } from 'expo-router';
 import type { BottomTabBarProps } from 'expo-router/js-tabs';
 import { Keyboard } from 'react-native';
 import { HairlineCradle } from '@/features/sanctuary/HairlineCradle';
+import { IndexNavigation } from '@/features/quran/IndexNavigation';
 import { sanctuaryHaptic } from '@/features/sanctuary/haptics';
 
 const destinations = [
@@ -13,7 +14,7 @@ const destinations = [
   { id: 'more', icon: 'more', label: 'More' },
 ] as const;
 
-export function BottomPanel({ state, emitter, navigateToTab, insets }: BottomTabBarProps) {
+export function BottomPanel({ state, emitter, navigateToTab, insets, readerOpen = false }: BottomTabBarProps & { readerOpen?: boolean }) {
   const router = useRouter();
   const route = state.routes[state.index];
   const section = (route?.params as { section?: string } | undefined)?.section;
@@ -21,7 +22,7 @@ export function BottomPanel({ state, emitter, navigateToTab, insets }: BottomTab
     ? 'more' : destinations.some(tab => tab.id === route?.name) ? route.name : 'more';
   if (route?.name === 'listen') return null;
 
-  return <HairlineCradle refined selected={selected} insets={insets} tabs={destinations.map(tab => {
+  return <HairlineCradle refined quietIndex={selected === 'quran' && !readerOpen} selected={selected} insets={insets} tabs={destinations.map(tab => {
     const key = state.routes.find(candidate => candidate.name === tab.id)?.key;
     return {
       ...tab,
@@ -43,8 +44,9 @@ export function BottomPanel({ state, emitter, navigateToTab, insets }: BottomTab
 }
 
 export default function TabLayout() {
-  return <Tabs
-    tabBar={(props: BottomTabBarProps) => <BottomPanel {...props} />}
+  const [readerOpen, setReaderOpen] = useState(false);
+  return <IndexNavigation.Provider value={setReaderOpen}><Tabs
+    tabBar={(props: BottomTabBarProps) => <BottomPanel {...props} readerOpen={readerOpen} />}
     backBehavior="history" screenOptions={{ headerShown: false }}
   >
     <Tabs.Screen name="index" options={{ title: 'Home' }} />
@@ -54,5 +56,5 @@ export default function TabLayout() {
     <Tabs.Screen name="more" options={{ title: 'More' }} />
     <Tabs.Screen name="rewards" options={{ href: null }} />
     <Tabs.Screen name="profile" options={{ href: null }} />
-  </Tabs>;
+  </Tabs></IndexNavigation.Provider>;
 }

@@ -1,10 +1,10 @@
 import {stagingCurlEnabled} from '@/features/quran/immersive/stagingCurl';
 import { loadReading, loadRecitation, loadJuzStart, quranJson } from '@/services/quranResources';
 import { useFocusEffect } from 'expo-router';
-import { AppState } from 'react-native';
+import { AppState, BackHandler } from 'react-native';
 import { useCallback } from 'react';
-import { fetchQuranChapters } from '@/services/quranChapters';
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { cachedQuranChapters, fetchQuranChapters } from '@/services/quranChapters';
+import React, { useContext, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { ActivityIndicator, Alert, FlatList, PanResponder, Pressable, Text, View } from 'react-native';
 import { useAudioPlayer, useAudioPlayerStatus } from 'expo-audio';
 import { Label } from '@/components/ui';
@@ -24,6 +24,8 @@ import type { TrackerState } from '@/types/tracker';
 import { useQuranColors as useColors } from '@/features/quran/useQuranColors';
 import { QuranTafsir } from '@/features/quran/QuranTafsir';
 import { BackToTop, usePageScroll } from '@/components/ScrollTools';
+import { IndexNavigation } from '@/features/quran/IndexNavigation';
+import { QuietSurahIndex } from '@/features/quran/QuietSurahIndex';
 
 type Surah = { number: number; name: string; englishName: string; englishNameTranslation: string; numberOfAyahs: number; revelationType: string };
 type Ayah = { number: number; numberInSurah: number; text: string; juz: number; page: number; audio?: string; translation?: string; surah?: Surah; surahId?: number };
@@ -53,14 +55,132 @@ const TAJWEED_KEY: [string, string][] = [
 
 const readJson=quranJson;
 
+type ReaderPosition = { surahId: number; page: number; ayah: number; mode: 'verse' | 'mushaf' };
+
 export default function QuranScreen() {
-  return <QuranReading />;
+  const { state, updateState } = useApp();
+  const { resume } = useLocalSearchParams<{ resume?: string }>();
+  const quran = state.quran;
+  const [chapters, setChapters] = useState<Surah[]>(() => cachedQuranChapters() ?? []);
+  const [position, setPosition] = useState<ReaderPosition | null>(null);
+  const [resumeVersion, setResumeVersion] = useState(0);
+  const [retry, setRetry] = useState(0);
+  const [catalogError, setCatalogError] = useState('');
+  const [openError, setOpenError] = useState('');
+  const [opening, setOpening] = useState(false);
+  const pending = useRef<AbortController | null>(null);
+  const handledResume = useRef<string | undefined>(undefined);
+  const setReaderOpen = useContext(IndexNavigation);
+  const readerOpen = !!position;
+  useLayoutEffect(() => {
+    setReaderOpen(readerOpen);
+    return () => setReaderOpen(false);
+  }, [readerOpen, setReaderOpen]);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    fetchQuranChapters(controller.signal).then(items => {
+      if (!controller.signal.aborted) setChapters([...items].sort((a, b) => a.number - b.number));
+    }).catch(() => {
+      if (!controller.signal.aborted) setCatalogError('The Surah list could not load.');
+    });
+    return () => controller.abort();
+  }, [retry]);
+
+  useFocusEffect(useCallback(() => {
+    return () => {
+      pending.current?.abort();
+      pending.current = null;
+      setOpening(false);
+    };
+  }, []));
+
+  const resumeReading = useCallback(() => {
+    pending.current?.abort();
+    pending.current = null;
+    setOpening(false);
+    setOpenError('');
+    setResumeVersion(version => version + 1);
+    setPosition({ mode: quran.mode, page: quran.page, surahId: quran.progress?.surahId ?? quran.lastSurah,
+      ayah: quran.progress?.ayah ?? 0 });
+  }, [quran]);
+
+  useEffect(() => {
+    if (resume && handledResume.current !== resume) {
+      handledResume.current = resume;
+      resumeReading();
+    }
+  }, [resume, resumeReading]);
+
+  useFocusEffect(useCallback(() => {
+    if (!position) return;
+    const listener = BackHandler.addEventListener('hardwareBackPress', () => {
+      setPosition(null);
+      return true;
+    });
+    return () => listener.remove();
+  }, [position]));
+
+  async function resolvePosition(resolve: (signal: AbortSignal) => Promise<ReaderPosition>) {
+    if (pending.current) return;
+    const controller = new AbortController();
+    pending.current = controller;
+    setOpening(true);
+    setOpenError('');
+    try {
+      const next = await resolve(controller.signal);
+      if (!controller.signal.aborted) setPosition(next);
+    } catch {
+      if (!controller.signal.aborted) setOpenError('The reader could not open that passage. Select it to try again.');
+    } finally {
+      if (pending.current === controller) {
+        pending.current = null;
+        setOpening(false);
+      }
+    }
+  }
+
+  return <View style={{ flex: 1 }}>
+    <View style={{ flex: 1, display: position ? 'none' : 'flex' }}>
+      <QuietSurahIndex chapters={chapters} bookmarks={quran.bookmarks} progress={quran.progress}
+        loading={!chapters.length && !catalogError} error={openError || catalogError} opening={opening}
+        onRetry={catalogError && !openError ? () => { setCatalogError(''); setRetry(value => value + 1); } : undefined}
+        onContinue={resumeReading}
+        onSurah={chapter => {
+          setOpenError('');
+          if (quran.mode === 'verse') {
+            setPosition({ mode: 'verse', page: quran.page, surahId: chapter.number, ayah: 0 });
+            return;
+          }
+          void resolvePosition(async signal => {
+            const start = await readJson<Surah & { ayahs: Ayah[] }>(`${API}/surah/${chapter.number}/quran-uthmani`, signal);
+            const page = start.ayahs[0]?.page;
+            if (!Number.isInteger(page) || page < 1 || page > 604) throw new Error('Invalid Mushaf page');
+            return { mode: 'mushaf', page, surahId: chapter.number, ayah: 0 };
+          });
+        }}
+        onJuz={juz => {
+          void resolvePosition(async signal => {
+            const first = await loadJuzStart(juz, signal);
+            return { mode: quran.mode, page: first.page, surahId: first.surah!.number, ayah: first.numberInSurah };
+          });
+        }}
+        onBookmark={bookmark => {
+          setOpenError('');
+          updateState(draft => { draft.quran.mode = 'verse'; draft.quran.lastSurah = bookmark.surahId; });
+          setPosition({ mode: 'verse', page: quran.page, surahId: bookmark.surahId, ayah: bookmark.ayah });
+        }} />
+    </View>
+    {position && <QuranReading key={`${resumeVersion}:${position.mode}:${position.page}:${position.surahId}:${position.ayah}`}
+      position={position} onIndex={() => setPosition(null)} />}
+  </View>;
 }
 
-export function QuranReading({ listen = false }: { listen?: boolean }) {
+export function QuranReading({ listen = false, position, onIndex }: {
+  listen?: boolean; position?: ReaderPosition; onIndex?: () => void;
+}) {
   const c = useColors();
   const router = useRouter();
-  const { resume } = useLocalSearchParams<{resume?:string}>();
   const [fontsLoaded, fontError] = useFonts({
     QuranArabic: require('../../assets/fonts/NotoNaskhArabic.ttf'),
     QuranBody: require('../../assets/fonts/DMSans.ttf'),
@@ -68,20 +188,20 @@ export function QuranReading({ listen = false }: { listen?: boolean }) {
   });
   const { state, updateState } = useApp();
   const [chapters, setChapters] = useState<Surah[]>([]);
-  const [surahId, setSurahId] = useState(state.quran.lastSurah || 1);
+  const [surahId, setSurahId] = useState(position?.surahId ?? (state.quran.lastSurah || 1));
   const [surah, setSurah] = useState<Surah | null>(null);
   const [verses, setVerses] = useState<Ayah[]>([]);
   const [pageAyahs, setPageAyahs] = useState<Ayah[]>([]);
-  const [page, setPage] = useState(state.quran.page || 1);
+  const [page, setPage] = useState(position?.page ?? (state.quran.page || 1));
   const [textScale,setTextScale]=useState(typeof state.quran.readerScale==='number'&&Number.isFinite(state.quran.readerScale)?Math.max(.8,Math.min(1.4,state.quran.readerScale)):1);
   const juzAbort=useRef<AbortController|null>(null);
   useEffect(()=>()=>juzAbort.current?.abort(),[]);
   const [query, setQuery] = useState('');
   const [showBookmarks, setShowBookmarks] = useState(false);
-  const [selectedAyah, setSelectedAyah] = useState(() => state.quran.progress?.surahId === state.quran.lastSurah ? state.quran.progress.ayah : 0);
+  const [selectedAyah, setSelectedAyah] = useState(() => position?.ayah ?? (state.quran.progress?.surahId === state.quran.lastSurah ? state.quran.progress.ayah : 0));
   const [verseStart,setVerseStart]=useState(0);
   const [retryKey, setRetryKey] = useState(0);
-  const [mode, setMode] = useState<'verse' | 'mushaf'>(listen ? 'verse' : state.quran.mode || 'verse');
+  const [mode, setMode] = useState<'verse' | 'mushaf'>(listen ? 'verse' : position?.mode ?? state.quran.mode ?? 'verse');
   const [tajweed, setTajweed] = useState(Boolean(state.quran.tajweedEnabled));
   const [wordContext, setWordContext] = useState<{ key: string; word: string; index: number } | null>(null);
   const [script, setScript] = useState<'uthmani' | 'tajweed'>(state.quran.mushafScript || 'uthmani');
@@ -106,7 +226,6 @@ export function QuranReading({ listen = false }: { listen?: boolean }) {
   const resumeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const resumeAttempts = useRef(0);
   const surahSelectionRef = useRef(0);
-  useEffect(() => { if (!resume) return; const q = state.quran; setMode(q.mode); setPage(q.page); setSurahId(q.progress?.surahId ?? q.lastSurah); setSelectedAyah(q.progress?.ayah ?? 0); setRetryKey(v => v + 1); }, [resume]);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -242,7 +361,8 @@ export function QuranReading({ listen = false }: { listen?: boolean }) {
     updateState((draft) => {
       draft.quran.bookmarks = existing
         ? draft.quran.bookmarks.filter((item) => !(item.surahId === surah.number && item.ayah === ayah.numberInSurah))
-        : [...draft.quran.bookmarks, { surahId: surah.number, surahName: surah.englishName, ayah: ayah.numberInSurah, text: ayah.text }];
+        : [...draft.quran.bookmarks, { surahId: surah.number, surahName: surah.englishName, ayah: ayah.numberInSurah, text: ayah.text,
+          ...(Number.isInteger(ayah.page) && ayah.page >= 1 && ayah.page <= 604 ? { page: ayah.page } : {}) }];
     });
   }
 
@@ -259,6 +379,7 @@ export function QuranReading({ listen = false }: { listen?: boolean }) {
   if (!fontsLoaded && !fontError) return <ArchivalScreen scroll={false}><View style={styles.status}><ActivityIndicator color={c.accent} /></View></ArchivalScreen>;
 
   const header = <View style={{ paddingHorizontal: 18, zIndex: 20 }}>
+    {onIndex && <ReaderButton title="← Index" onPress={onIndex} />}
     <View style={{ height: 54, borderBottomWidth: sanctuaryStroke, borderBottomColor: c.line, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 27 }}><Text style={{ color: c.muted, fontFamily: 'QuranBody', fontSize: 9, fontWeight: '700', letterSpacing: 1.2 }}>YOUR SPACE  /  QUR’AN</Text><View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}><Text style={{ color: c.muted, fontFamily: 'QuranBody', fontSize: 10 }}>{new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}</Text><Pressable accessibilityRole="button" accessibilityLabel="Go to Home" onPress={() => router.navigate('/(tabs)')} style={{ width: 48, height: 48, alignItems: 'center', justifyContent: 'center' }}><Text style={{ color: c.accent }}>⌂</Text></Pressable></View></View>
     <View style={{ marginBottom: 20, gap: 7 }}>
       <Text style={{ color: c.muted, fontFamily: 'QuranBody', fontSize: 9, fontWeight: '700', letterSpacing: 1.45 }}>READ, LISTEN, RETURN</Text>

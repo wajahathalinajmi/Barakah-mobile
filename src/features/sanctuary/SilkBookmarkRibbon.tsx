@@ -52,10 +52,10 @@ export function SilkBookmarkRibbon({ saved, onToggle }: { saved: boolean; onTogg
   </Pressable>;
 }
 
-export function SilkBookmarkTick() {
+export function SilkBookmarkTick({ color }: { color?: string } = {}) {
   const theme = useSanctuaryTheme();
   if (Platform.OS === 'web') return React.createElement('svg', {
     width: 8, height: 12, viewBox: '0 0 8 12', 'aria-hidden': true,
-  }, React.createElement('path', { d: indexTick, fill: theme.gold }));
-  return <Canvas style={{ width: 8, height: 12 }}><Path path={indexTick} color={theme.gold} /></Canvas>;
+  }, React.createElement('path', { d: indexTick, fill: color ?? theme.gold }));
+  return <Canvas style={{ width: 8, height: 12 }}><Path path={indexTick} color={color ?? theme.gold} /></Canvas>;
 }

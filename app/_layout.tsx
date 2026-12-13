@@ -1,5 +1,6 @@
 import 'react-native-gesture-handler';
 import React from 'react';
+import Constants from 'expo-constants';
 import { useFonts } from 'expo-font';
 import { ActivityIndicator, Alert, Pressable, Text, View } from 'react-native';
 import { useReducedMotion } from '@/components/ScrollTools';
@@ -30,6 +31,11 @@ function FontGate() {
   const [fontsReady,fontError]=useFonts({AppBody:require('../assets/fonts/DMSans.ttf'),AppHeading:require('../assets/fonts/Manrope.ttf'),...sanctuaryFonts});
   const theme = useSanctuaryTheme();
   if(!fontsReady&&!fontError)return <View style={{flex:1,backgroundColor:theme.background,justifyContent:'center'}}><ActivityIndicator accessibilityLabel="Preparing Barakah" color={theme.gold}/></View>;
+  if (process.env.EXPO_PUBLIC_INDEX_EMULATOR === '1'
+    && Constants.expoConfig?.android?.package === 'com.barakah.spiritualtracker.indexqa') {
+    const { QuietIndexFixture } = require('@/features/quran/QuietIndexFixture') as typeof import('@/features/quran/QuietIndexFixture');
+    return <QuietIndexFixture />;
+  }
   return <AppShell />;
 }
 

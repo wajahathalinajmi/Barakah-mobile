@@ -1,0 +1,75 @@
+name: Quiet Surah Index emulator QA
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/quiet-index-emulator.yml'
+      - 'app/**'
+      - 'src/features/quran/**'
+      - 'src/features/sanctuary/**'
+      - 'scripts/ci/capture-quiet-index.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: quiet-index-emulator-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  android:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 85
+    env:
+      CI: 'true'
+      BARAKAH_INDEX_EMULATOR: '1'
+      EXPO_PUBLIC_INDEX_EMULATOR: '1'
+      EXPO_PUBLIC_SUPABASE_URL: https://offline-test.invalid
+      EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY: synthetic-test-key
+      TZ: Asia/Kolkata
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - run: npm install --global pnpm@11.25.0
+      - uses: gradle/actions/setup-gradle@v4
+      - run: node scripts/ci/prepare.cjs
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - run: pnpm typecheck && pnpm test
+      - run: pnpm exec expo prebuild --platform android --no-install
+      - run: node scripts/ci/native-resources.cjs
+      - name: Build x86-64 emulator fixture
+        working-directory: android
+        run: |
+          set -o pipefail
+          chmod +x gradlew
+          ./gradlew :app:assembleRelease -PreactNativeArchitectures=x86_64 --max-workers=1 --no-daemon --console=plain --stacktrace 2>&1 | tee index-build.log
+      - name: Enable KVM access
+        id: kvm
+        run: |
+          if [[ -c /dev/kvm ]]; then sudo chmod a+rw /dev/kvm; fi
+          if [[ -r /dev/kvm && -w /dev/kvm ]]; then
+            echo "disabled=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "disabled=true" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: ReactiveCircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          profile: pixel_2
+          disable-linux-hw-accel: ${{ steps.kvm.outputs.disabled }}
+          emulator-boot-timeout: 1200
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
+          script: python3 scripts/ci/capture-quiet-index.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: quiet-index-emulator-evidence
+          path: |
+            quiet-index-evidence/
+            android/index-build.log
+          retention-days: 14

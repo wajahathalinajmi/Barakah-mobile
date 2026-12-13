@@ -1,6 +1,6 @@
 import React, { useState, type PropsWithChildren } from 'react';
 import { Image, Platform, StyleSheet, View } from 'react-native';
-import { Canvas, Group, ImageShader, Paint, Rect, useImage } from '@shopify/react-native-skia';
+import { Canvas, Group, ImageShader, Paint, RadialGradient, Rect, useImage, vec } from '@shopify/react-native-skia';
 import { useSanctuaryTheme } from './material';
 
 // Rasterized from the references' stitched, desaturated, three-octave feTurbulence.
@@ -9,17 +9,23 @@ const grainTiles = {
   84: require('../../../assets/sanctuary/grain-84.png'),
   85: require('../../../assets/sanctuary/grain-85.png'),
 };
-type SurfaceProps = PropsWithChildren<{ elevated?: boolean; grain?: keyof typeof grainTiles }>;
+type PaperTreatment = { background: string; ambient: string[]; grainOpacity: number };
+type SurfaceProps = PropsWithChildren<{ elevated?: boolean; grain?: keyof typeof grainTiles; paper?: PaperTreatment }>;
 
-function Grain({ background, source, width, height }: {
-  background: string; source: number; width: number; height: number;
+function Grain({ background, source, width, height, paper }: {
+  background: string; source: number; width: number; height: number; paper?: PaperTreatment;
 }) {
   const theme = useSanctuaryTheme();
   const tile = useImage(source);
   if (!tile) return null;
   return <Canvas style={StyleSheet.absoluteFill}>
     <Rect x={0} y={0} width={width} height={height} color={background} />
-    <Group layer={<Paint blendMode={theme.grainBlend} opacity={theme.grainOpacity} />}>
+    {paper && <Rect x={0} y={0} width={width} height={height}>
+      <RadialGradient c={vec(0, 0)} r={1} colors={paper.ambient} positions={[0, 0.45, 0.75]}
+        transform={[{ translateX: width / 2 }, { translateY: height * 0.18 },
+          { scaleX: width / Math.SQRT2 }, { scaleY: height * 0.82 * Math.SQRT2 }]} />
+    </Rect>}
+    <Group layer={<Paint blendMode={paper ? 'multiply' : theme.grainBlend} opacity={paper?.grainOpacity ?? theme.grainOpacity} />}>
       <Rect x={0} y={0} width={width} height={height}>
         <ImageShader image={tile} fit="none" tx="repeat" ty="repeat" x={0} y={0} width={128} height={128} />
       </Rect>
@@ -27,9 +33,9 @@ function Grain({ background, source, width, height }: {
   </Canvas>;
 }
 
-export function ArchivalSurface({ children, elevated, grain = 84 }: SurfaceProps) {
+export function ArchivalSurface({ children, elevated, grain = 84, paper }: SurfaceProps) {
   const theme = useSanctuaryTheme();
-  const background = elevated ? theme.elevated : theme.background;
+  const background = paper?.background ?? (elevated ? theme.elevated : theme.background);
   const [{ width, height }, setSize] = useState({ width: 0, height: 0 });
 
   return <View
@@ -38,8 +44,11 @@ export function ArchivalSurface({ children, elevated, grain = 84 }: SurfaceProps
   >
     {width > 0 && height > 0 && <View pointerEvents="none" style={StyleSheet.absoluteFill}>
       {Platform.OS === 'web'
-        ? <Image source={grainTiles[grain]} resizeMode="repeat" style={{ width, height, opacity: theme.grainOpacity }} />
-        : <Grain background={background} source={grainTiles[grain]} width={width} height={height} />}
+        ? <View style={paper ? {
+            flex: 1,
+            backgroundImage: `radial-gradient(ellipse at 50% 18%, ${paper.ambient[0]} 0%, ${paper.ambient[1]} 45%, transparent 75%)`,
+          } : undefined}><Image source={grainTiles[grain]} resizeMode="repeat" style={{ width, height, opacity: paper?.grainOpacity ?? theme.grainOpacity }} /></View>
+        : <Grain background={background} source={grainTiles[grain]} width={width} height={height} paper={paper} />}
     </View>}
     {children}
   </View>;
