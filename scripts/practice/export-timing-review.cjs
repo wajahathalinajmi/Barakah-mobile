@@ -26,7 +26,7 @@ function generateTimingReview(definitions){
 }
 function main(check=false){
  const definitions=JSON.parse(fs.readFileSync(path.join(root,'src/features/practice/core-window-definitions.json'),'utf8'));
- const result=generateTimingReview(definitions),destination=path.join(root,'docs/practice-review/timing-review.md');
+ const result=generateTimingReview(definitions),destination=path.join(root,'scripts/practice/review/timing-review.md');
  if(check){if(fs.readFileSync(destination,'utf8')!==result)throw Error('Timing review export differs');}
  else{fs.mkdirSync(path.dirname(destination),{recursive:true});fs.writeFileSync(destination,result,'utf8');}
  console.log((check?'Checked':'Generated')+' draft timing review: '+definitions.length+' core definitions.');

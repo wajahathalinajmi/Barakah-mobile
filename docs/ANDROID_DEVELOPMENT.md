@@ -4,7 +4,7 @@
 
 The GitHub Actions QA job builds a standalone release APK. It runs the tests, generates the Android host, builds ARM64 C++ and Kotlin modules, bundles JS and assets, runs R8 and Android release lint, then packages and uploads the APK. This is the right path for a review APK. An edit to a React Native screen can go straight to an installed debug host through Metro.
 
-Observed baselines for Gate 01 were 27m 52s for Cloud Gradle assembly and 16m 13s for the staging GitHub Actions Android job. A warm Metro session served an Android bundle containing a one-line TSX edit in 0.65s in Cloud. That measures save-to-bundle response and excludes phone rendering. These timings cover different environments and stages. Record an edit-to-device baseline on the same phone and workstation before comparing speedups.
+A warm Metro session served an Android bundle containing a one-line TSX edit in 0.65s in Cloud. That measures save-to-bundle response and excludes phone rendering. These timings cover different environments and stages. Record an edit-to-device baseline on the same phone and workstation before comparing speedups.
 
 ## Set up a local development host once
 

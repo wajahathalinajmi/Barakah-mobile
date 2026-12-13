@@ -14,8 +14,8 @@ test('34 review rows preserve exact source text, counts and classification; revi
  });
 });
 test('generated review documents are deterministic and current',()=>{
- expect(fs.readFileSync('docs/practice-review/morning-evening-review.md','utf8')).toBe(output.markdown);
- expect(fs.readFileSync('docs/practice-review/morning-evening-review.csv','utf8')).toBe(output.csv);
+ expect(fs.readFileSync('scripts/practice/review/morning-evening-review.md','utf8')).toBe(output.markdown);
+ expect(fs.readFileSync('scripts/practice/review/morning-evening-review.csv','utf8')).toBe(output.csv);
  expect(generateReview(manifest,raw)).toEqual(output);
 });
 test('CSV quotes fields, preserves Unicode/newlines, and escapes embedded quotes',()=>{

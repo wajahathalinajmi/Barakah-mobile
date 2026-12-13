@@ -30,7 +30,7 @@ function generateReview(manifest,raw){
 }
 function main(check=false){
  const {manifest,raw,lock,history}=inputs();verifyContent(manifest,raw,lock,history);
- const output=generateReview(manifest,raw),dir=path.join(root,'docs/practice-review');
+ const output=generateReview(manifest,raw),dir=path.join(root,'scripts/practice/review');
  const files=[['morning-evening-review.md',output.markdown],['morning-evening-review.csv',output.csv]];
  if(check){for(const [name,text]of files)if(fs.readFileSync(path.join(dir,name),'utf8')!==text)throw Error('Review export differs: '+name);}
  else{fs.mkdirSync(dir,{recursive:true});for(const [name,text]of files)fs.writeFileSync(path.join(dir,name),text,'utf8');}

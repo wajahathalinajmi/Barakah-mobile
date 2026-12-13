@@ -1,9 +1,0 @@
-# Gate 01 emulator review
-
-The [GitHub Actions workflow](../../../.github/workflows/gate01-emulator.yml) can be run manually from Actions on main. It builds and installs an app for API 35 x86-64, then opens it through its launcher activity. The dedicated emulator package is an offline fixture with two real bundled passages, a working search, theme controls and simulated bookmark failure. It reuses the components available via Dev → More → Component playground. The CI-only fixture has its own package and scheme and requires its native config and bundle flag together. Separate build and capture jobs let capture retries reuse the internal fixture APK. The capture job uses KVM where available and records the setting in the manifest. The ARM64 staging review build continues to use real staging sign-in.
-
-Download **gate01-emulator-evidence** from the relevant Actions run. It includes light and dark screenshots of the index, search focus/results/empty, short and long reading, simulated save failure, saved ribbon, context and source attribution. The manifest identifies the emulator profile and PNG cases. The artifact includes the source revision and fixture APK checksum.
-
-Visual approval is pending. When the owner approves a matched set, record the reviewer, date and source revision. Place the originals and the candidate manifest under `emulator-baseline/` in this directory, renaming the manifest to `manifest.json`. Subsequent runs compare all listed cases at exact decoded RGBA equality through [visual-qa.py](../../../scripts/visual-qa.py), saving side-by-side, overlay and diff PNGs. Emulator revision changes or missing captures require diagnosis and review. Keep raw originals and the run link when reviewing intended changes.
-
-Emulator captures complement the physical Wi-Fi milestone checks for haptics, touch feel, real-device rendering, TalkBack and timing. See the [canonical design specification](../DESIGN.md).
