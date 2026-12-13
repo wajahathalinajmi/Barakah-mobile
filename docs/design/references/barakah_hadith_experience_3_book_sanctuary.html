@@ -1,0 +1,3403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Barakah — The Living Sanctuary: Hadith Experience</title>
+
+  <!-- Google Fonts: Newsreader, Amiri & DM Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap"
+  />
+
+  <style>
+    /* =========================================================================
+       BARAKAH DESIGN SYSTEM — ARCHIVAL MINIMALISM & DUAL POLARITIES
+       ========================================================================= */
+    :root {
+      --font-serif: 'Newsreader', Georgia, 'Times New Roman', serif;
+      --font-arabic: 'Amiri', 'Traditional Arabic', 'Geeza Pro', serif;
+      --font-sans: 'DM Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+      /* Deep Obsidian-Forest (Default) */
+      --bg: #0D1210;
+      --surface: #121A16;
+      --ink: #F2ECE1;
+      --ink-soft: rgba(242, 236, 225, 0.84);
+      --muted: #9AA59E;
+      --inactive: rgba(154, 165, 158, 0.48);
+      --gold: #C9A96E;
+      --gold-deep: #96773E;
+      --gold-soft: rgba(201, 169, 110, 0.14);
+      --gold-glow: rgba(201, 169, 110, 0.36);
+      --gold-line: rgba(201, 169, 110, 0.38);
+      --hairline: rgba(242, 236, 225, 0.11);
+      --ribbon-idle: rgba(242, 236, 225, 0.15);
+      --ribbon-idle-edge: rgba(242, 236, 225, 0.28);
+      --grain-opacity: 0.032;
+      --ambient-light: radial-gradient(
+        ellipse 86% 44% at 50% 24%,
+        rgba(201, 169, 110, 0.09) 0%,
+        rgba(18, 42, 32, 0.42) 48%,
+        transparent 78%
+      );
+    }
+
+    /* Warm Parchment */
+    .device-screen[data-theme="parchment"] {
+      --bg: #F5F1E8;
+      --surface: #EDE6D8;
+      --ink: #1C1A17;
+      --ink-soft: rgba(28, 26, 23, 0.84);
+      --muted: #6E685F;
+      --inactive: rgba(110, 104, 95, 0.50);
+      --gold: #9E7B3B;
+      --gold-deep: #7B5E2C;
+      --gold-soft: rgba(158, 123, 59, 0.13);
+      --gold-glow: rgba(158, 123, 59, 0.30);
+      --gold-line: rgba(158, 123, 59, 0.40);
+      --hairline: rgba(28, 26, 23, 0.11);
+      --ribbon-idle: rgba(28, 26, 23, 0.12);
+      --ribbon-idle-edge: rgba(28, 26, 23, 0.24);
+      --grain-opacity: 0.028;
+      --ambient-light: radial-gradient(
+        ellipse 86% 44% at 50% 24%,
+        rgba(255, 252, 244, 0.90) 0%,
+        rgba(226, 206, 166, 0.34) 48%,
+        transparent 78%
+      );
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background: #0D110F;
+      color: #F2ECE1;
+      font-family: var(--font-sans);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .hidden { display: none !important; }
+
+    /* =========================================================================
+       STUDIO STAGE & FRAMELESS 390x844 MOBILE VIEWPORT
+       ========================================================================= */
+    .studio-shell {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 40px;
+      padding: 24px 16px;
+      flex-wrap: wrap;
+      background: radial-gradient(circle at 24% 18%, #161F1A 0%, #0A0E0C 74%);
+    }
+
+    .device-frame {
+      position: relative;
+      width: min(390px, 100%);
+      height: min(844px, 92vh);
+      border-radius: 50px;
+      padding: 9px;
+      background: linear-gradient(155deg, #272E2A 0%, #0E1210 55%, #1A221E 100%);
+      box-shadow:
+        0 38px 96px rgba(0, 0, 0, 0.84),
+        0 0 0 1px rgba(255, 255, 255, 0.08) inset;
+      flex-shrink: 0;
+    }
+
+    .device-screen {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 41px;
+      overflow: hidden;
+      background: var(--bg);
+      color: var(--ink);
+      display: flex;
+      flex-direction: column;
+      transition: background-color 0.34s ease, color 0.34s ease;
+      isolation: isolate;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    /* Decorative Overlays — STRICT pointer-events: none */
+    .ambient-light {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background: var(--ambient-light);
+      transition: background 0.4s ease;
+    }
+
+    .paper-grain {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 70;
+      opacity: var(--grain-opacity);
+      mix-blend-mode: overlay;
+      transition: opacity 0.28s ease;
+    }
+
+    .device-screen[data-theme="parchment"] .paper-grain {
+      mix-blend-mode: soft-light;
+    }
+
+    .device-screen.grain-off .paper-grain {
+      opacity: 0 !important;
+    }
+
+    /* Simulated Status Bar */
+    .status-bar {
+      position: relative;
+      z-index: 35;
+      height: 44px;
+      padding: 12px 24px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink);
+      opacity: 0.82;
+      flex-shrink: 0;
+      pointer-events: none;
+    }
+
+    .dynamic-island {
+      width: 90px;
+      height: 22px;
+      border-radius: 999px;
+      background: #050806;
+    }
+
+    .status-icons {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Floating Sanctuary Toast */
+    .sanctuary-toast {
+      position: absolute;
+      top: 56px;
+      left: 50%;
+      transform: translate(-50%, -8px);
+      z-index: 65;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 0.75px solid var(--gold-line);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      color: var(--gold);
+      opacity: 0;
+      pointer-events: none;
+      white-space: nowrap;
+      transition: opacity 0.22s ease, transform 0.24s ease;
+    }
+
+    .sanctuary-toast.visible {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    /* =========================================================================
+       LAYER CONTAINER TRANSITIONS
+       ========================================================================= */
+    .layer-screen {
+      position: absolute;
+      inset: 44px 0 0 0;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 0.3s ease, transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .layer-screen.active {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+      z-index: 14;
+    }
+
+    /* =========================================================================
+       LAYER 1: DAILY HADITH FOLIO (HOME SCREEN PREVIEW)
+       ========================================================================= */
+    .home-scroll {
+      flex: 1;
+      overflow-y: auto;
+      scrollbar-width: none;
+      padding: 18px 26px 104px;
+    }
+
+    .home-scroll::-webkit-scrollbar { display: none; }
+
+    .home-greeting-kicker {
+      font-size: 10.5px;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .home-greeting-title {
+      font-family: var(--font-serif);
+      font-size: 28px;
+      font-weight: 400;
+      letter-spacing: -0.01em;
+      margin: 6px 0 4px;
+      color: var(--ink);
+    }
+
+    .home-prayer-whisper {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 34px;
+    }
+
+    /* Frameless Daily Hadith Folio */
+    .folio-ornament-rule {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+    }
+
+    .folio-hairline {
+      flex: 1;
+      height: 0.75px;
+      background: linear-gradient(90deg, transparent, var(--gold-line), var(--gold-line));
+    }
+
+    .folio-hairline.right {
+      background: linear-gradient(90deg, var(--gold-line), var(--gold-line), transparent);
+    }
+
+    .folio-diamond {
+      color: var(--gold);
+      font-size: 8px;
+      line-height: 1;
+      opacity: 0.85;
+    }
+
+    .folio-body-wrap {
+      padding: 20px 0 22px;
+    }
+
+    .folio-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .folio-label {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .folio-ref {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    /* Collapsible Arabic Reveal inside Daily Folio */
+    .folio-arabic-reveal {
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+      transition: max-height 0.36s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease, margin-bottom 0.3s ease;
+      margin-bottom: 0;
+    }
+
+    .folio-arabic-reveal.open {
+      max-height: 180px;
+      opacity: 1;
+      margin-bottom: 16px;
+    }
+
+    .folio-arabic-text {
+      font-family: var(--font-arabic);
+      font-size: 24px;
+      line-height: 1.9;
+      direction: rtl;
+      text-align: right;
+      color: var(--ink);
+      margin: 0;
+    }
+
+    .folio-prose {
+      font-family: var(--font-serif);
+      font-size: 19.5px;
+      line-height: 1.62;
+      color: var(--ink);
+      margin: 0;
+    }
+
+    .folio-toggle-row {
+      margin-top: 14px;
+    }
+
+    .inline-whisper-btn {
+      background: transparent;
+      border: none;
+      padding: 3px 0;
+      font-family: var(--font-sans);
+      font-size: 11.5px;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      color: var(--gold);
+      opacity: 0.86;
+      cursor: pointer;
+      transition: opacity 0.2s ease;
+    }
+
+    .inline-whisper-btn:hover { opacity: 1; }
+
+    .folio-footer-row {
+      margin-top: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .folio-narrator {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    .folio-micro-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .micro-icon-btn {
+      background: transparent;
+      border: none;
+      padding: 4px;
+      color: var(--muted);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: color 0.2s ease, transform 0.2s ease;
+    }
+
+    .micro-icon-btn:hover,
+    .micro-icon-btn.saved {
+      color: var(--gold);
+    }
+
+    .micro-icon-btn:active { transform: scale(0.92); }
+
+    .folio-bottom-hairline {
+      height: 0.75px;
+      width: 100%;
+      background: linear-gradient(90deg, transparent, var(--gold-line) 22%, var(--gold-line) 78%, transparent);
+    }
+
+    .browse-library-link {
+      margin-top: 22px;
+      width: 100%;
+      background: transparent;
+      border: none;
+      padding: 8px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--ink-soft);
+      cursor: pointer;
+      transition: color 0.2s ease;
+    }
+
+    .browse-library-link:hover { color: var(--gold); }
+    .browse-library-link .arrow {
+      color: var(--gold);
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .browse-library-link:hover .arrow { transform: translateX(3px); }
+
+    /* =========================================================================
+       LAYER 2: 3-BOOK LIBRARY INDEX (MIRRORS QUIET SURAH INDEX)
+       ========================================================================= */
+    .index-header {
+      padding: 10px 24px 8px;
+      flex-shrink: 0;
+    }
+
+    .index-title {
+      font-family: var(--font-serif);
+      font-size: 29px;
+      font-weight: 400;
+      letter-spacing: -0.01em;
+      margin: 0;
+      line-height: 1.18;
+      color: var(--ink);
+    }
+
+    /* Unboxed Inline Search Bar with Center-Outward Gold Hairline */
+    .search-wrap {
+      position: relative;
+      margin-top: 14px;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 7px 0;
+      border-bottom: 0.75px solid var(--hairline);
+    }
+
+    .search-wrap::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -0.75px;
+      height: 1px;
+      background: var(--gold);
+      transform: scaleX(0);
+      transform-origin: center center;
+      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+
+    .search-wrap:focus-within::after { transform: scaleX(1); }
+
+    .search-icon {
+      color: var(--muted);
+      flex-shrink: 0;
+      transition: color 0.24s ease;
+    }
+
+    .search-wrap:focus-within .search-icon { color: var(--gold); }
+
+    .search-input {
+      flex: 1;
+      min-width: 0;
+      border: none;
+      background: transparent;
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      outline: none;
+      padding: 0;
+    }
+
+    .search-input::placeholder { color: var(--muted); }
+
+    .search-clear {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1;
+      padding: 2px 4px;
+      cursor: pointer;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.18s ease, color 0.18s ease;
+    }
+
+    .search-clear.visible { opacity: 1; pointer-events: auto; }
+    .search-clear:hover { color: var(--gold); }
+
+    /* One-Line Unboxed Resume Prompt */
+    .resume-line {
+      margin-top: 15px;
+      padding: 4px 0;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      cursor: pointer;
+    }
+
+    .resume-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+    }
+
+    .resume-dot {
+      width: 4.5px;
+      height: 4.5px;
+      border-radius: 999px;
+      background: var(--gold);
+      box-shadow: 0 0 6px var(--gold-glow);
+      flex-shrink: 0;
+    }
+
+    .resume-italic {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 14.5px;
+      color: var(--muted);
+    }
+
+    .resume-target {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      transition: color 0.2s ease;
+    }
+
+    .resume-arrow {
+      font-size: 14px;
+      color: var(--muted);
+      transition: transform 0.22s ease, color 0.2s ease;
+    }
+
+    .resume-line:hover .resume-target,
+    .resume-line:hover .resume-arrow { color: var(--gold); }
+    .resume-line:hover .resume-arrow { transform: translateX(3px); }
+
+    /* Pure Text 3-Book Switcher */
+    .book-switcher {
+      margin-top: 16px;
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .book-switcher::-webkit-scrollbar { display: none; }
+
+    .book-tab {
+      background: transparent;
+      border: none;
+      padding: 4px 0;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      color: var(--inactive);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: color 0.22s ease;
+    }
+
+    .book-tab:hover { color: var(--ink-soft); }
+    .book-tab.active { color: var(--gold); }
+
+    /* Scrollable Unboxed Chapter / Search List */
+    .index-scroll {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      scrollbar-width: none;
+      padding: 8px 24px 106px;
+      -webkit-mask-image: linear-gradient(
+        to bottom,
+        transparent 0%,
+        black 16px,
+        black calc(100% - 44px),
+        transparent 100%
+      );
+      mask-image: linear-gradient(
+        to bottom,
+        transparent 0%,
+        black 16px,
+        black calc(100% - 44px),
+        transparent 100%
+      );
+    }
+
+    .index-scroll::-webkit-scrollbar { display: none; }
+
+    .kitab-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 15px 0;
+      cursor: pointer;
+    }
+
+    .kitab-left {
+      display: flex;
+      align-items: baseline;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .kitab-num {
+      width: 28px;
+      flex-shrink: 0;
+      font-size: 12.5px;
+      color: var(--muted);
+      transition: color 0.2s ease;
+    }
+
+    .kitab-title-block {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .kitab-title-line {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+    }
+
+    .kitab-name {
+      font-size: 15.5px;
+      font-weight: 500;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      transition: color 0.2s ease;
+    }
+
+    .kitab-sub {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .kitab-right {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .kitab-arabic {
+      font-family: var(--font-arabic);
+      font-size: 19px;
+      color: var(--ink-soft);
+      direction: rtl;
+      transition: color 0.2s ease;
+    }
+
+    .kitab-count {
+      font-size: 11.5px;
+      color: var(--muted);
+      min-width: 16px;
+      text-align: right;
+    }
+
+    .kitab-row:hover .kitab-name,
+    .kitab-row:hover .kitab-arabic,
+    .kitab-row:hover .kitab-num {
+      color: var(--gold);
+    }
+
+    .ribbon-tick {
+      width: 8px;
+      height: 12px;
+      color: var(--gold);
+      flex-shrink: 0;
+    }
+
+    .empty-state {
+      padding: 52px 12px;
+      text-align: center;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 15.5px;
+      color: var(--muted);
+    }
+
+    /* =========================================================================
+       LOCKED 5-TAB BOTTOM NAVIGATION BAR (EXCLUSIVE HAIRLINE CRADLE)
+       ========================================================================= */
+    .bottom-nav-wrap {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 82px;
+      z-index: 24;
+      background: linear-gradient(
+        to top,
+        var(--bg) 78%,
+        color-mix(in srgb, var(--bg) 86%, transparent) 92%,
+        transparent 100%
+      );
+      transition: opacity 0.28s ease, transform 0.3s ease, background 0.34s ease;
+    }
+
+    .device-screen.immersive-mode .bottom-nav-wrap {
+      opacity: 0;
+      transform: translateY(16px);
+      pointer-events: none;
+    }
+
+    .nav-cradle-svg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 22px;
+      overflow: visible;
+      pointer-events: none;
+      z-index: 4;
+    }
+
+    .nav-cradle-glow {
+      position: absolute;
+      top: 4px;
+      left: 0;
+      width: 66px;
+      height: 40px;
+      margin-left: -33px;
+      border-radius: 999px;
+      background: radial-gradient(ellipse at 50% 42%, var(--gold-soft) 0%, transparent 72%);
+      pointer-events: none;
+      z-index: 1;
+      will-change: transform;
+    }
+
+    .nav-gliding-dot {
+      position: absolute;
+      bottom: 12px;
+      left: 0;
+      width: 3.5px;
+      height: 3.5px;
+      margin-left: -1.75px;
+      border-radius: 999px;
+      background: var(--gold);
+      box-shadow: 0 0 6px var(--gold-glow);
+      pointer-events: none;
+      z-index: 3;
+      will-change: transform;
+    }
+
+    .bottom-nav {
+      position: relative;
+      z-index: 2;
+      height: 100%;
+      padding: 12px 10px 18px;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      align-items: center;
+    }
+
+    .nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      background: transparent;
+      border: none;
+      color: var(--ink);
+      opacity: 0.42;
+      font-family: var(--font-sans);
+      font-size: 10px;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      padding: 4px 0;
+      transition: color 0.24s ease, opacity 0.24s ease;
+    }
+
+    .nav-item svg { transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1); }
+    .nav-item.active { color: var(--gold); opacity: 1; font-weight: 500; }
+    .nav-item.active svg { transform: translateY(-3.5px); }
+
+    /* =========================================================================
+       LAYER 3: HADITH READING FOLIO (FULL-BLEED IMMERSION)
+       ========================================================================= */
+    .reader-screen {
+      position: absolute;
+      inset: 0;
+      z-index: 28;
+      display: flex;
+      flex-direction: column;
+      background: var(--bg);
+      opacity: 0;
+      transform: translateY(14px);
+      pointer-events: none;
+      transition: opacity 0.32s ease, transform 0.36s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.34s ease;
+    }
+
+    .reader-screen.active {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    /* Hanging Physical Silk Bookmark Ribbon (Top-Right) */
+    .silk-ribbon-btn {
+      position: absolute;
+      top: 0;
+      right: 26px;
+      z-index: 40;
+      width: 30px;
+      height: 84px;
+      padding: 0;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      outline: none;
+    }
+
+    .silk-ribbon-svg {
+      width: 15px;
+      height: 56px;
+      transform-origin: top center;
+      filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.22));
+      transition: height 0.38s cubic-bezier(0.22, 1.25, 0.36, 1), filter 0.3s ease;
+      animation: ribbonBreath 4.4s ease-in-out infinite;
+    }
+
+    .silk-ribbon-path {
+      fill: var(--ribbon-idle);
+      stroke: var(--ribbon-idle-edge);
+      stroke-width: 0.8;
+      transition: fill 0.3s ease, stroke 0.3s ease;
+    }
+
+    .silk-ribbon-btn.saved .silk-ribbon-svg {
+      height: 70px;
+      filter: drop-shadow(0 5px 12px var(--gold-glow));
+    }
+
+    .silk-ribbon-btn.saved .silk-ribbon-path {
+      fill: var(--gold);
+      stroke: var(--gold-deep);
+    }
+
+    .silk-ribbon-btn.tugging .silk-ribbon-svg {
+      animation: ribbonTug 0.46s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes ribbonBreath {
+      0%, 100% { transform: rotate(0deg) translateY(0px); }
+      50% { transform: rotate(1deg) translateY(1.4px); }
+    }
+
+    @keyframes ribbonTug {
+      0% { transform: translateY(0) scaleY(1); }
+      35% { transform: translateY(8px) scaleY(1.08); }
+      70% { transform: translateY(-2px) scaleY(0.97); }
+      100% { transform: translateY(0) scaleY(1); }
+    }
+
+    .reader-top-bar {
+      padding: 50px 56px 10px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .reader-back-btn {
+      background: transparent;
+      border: none;
+      color: var(--ink);
+      opacity: 0.78;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 500;
+      padding: 4px 6px 4px 0;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: color 0.2s ease, opacity 0.2s ease;
+    }
+
+    .reader-back-btn:hover { color: var(--gold); opacity: 1; }
+
+    .reader-grade-tag {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      opacity: 0.88;
+    }
+
+    .reader-breadcrumb {
+      padding: 0 24px 6px;
+      font-size: 11.5px;
+      color: var(--muted);
+      letter-spacing: 0.02em;
+      flex-shrink: 0;
+    }
+
+    /* Swipeable Matn-First Reading Stage */
+    .reader-stage {
+      position: relative;
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 30px 20px;
+      overflow-y: auto;
+      scrollbar-width: none;
+    }
+
+    .reader-stage::-webkit-scrollbar { display: none; }
+
+    .folio-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 10;
+      width: 28px;
+      height: 48px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      opacity: 0.36;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.2s ease, color 0.2s ease;
+    }
+
+    .folio-arrow:hover { opacity: 1; color: var(--gold); }
+    .folio-arrow:disabled { opacity: 0; pointer-events: none; }
+    .folio-arrow.prev { left: 6px; }
+    .folio-arrow.next { right: 6px; }
+
+    .matn-content {
+      width: 100%;
+      max-width: 312px;
+      transition: opacity 0.24s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .matn-content.gliding-left { opacity: 0; transform: translateX(-16px); }
+    .matn-content.gliding-right { opacity: 0; transform: translateX(16px); }
+
+    .matn-arabic {
+      font-family: var(--font-arabic);
+      font-size: 27px;
+      line-height: 1.95;
+      color: var(--ink);
+      direction: rtl;
+      text-align: right;
+      margin: 0 0 20px;
+    }
+
+    .matn-english {
+      font-family: var(--font-serif);
+      font-size: 19px;
+      line-height: 1.66;
+      color: var(--ink-soft);
+      margin: 0;
+    }
+
+    .isnad-bar {
+      margin-top: 24px;
+      padding-top: 14px;
+      border-top: 0.75px solid var(--hairline);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .isnad-companion {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    .chain-expand-btn {
+      background: transparent;
+      border: none;
+      padding: 3px 0;
+      font-family: var(--font-sans);
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--gold);
+      cursor: pointer;
+      transition: opacity 0.2s ease;
+    }
+
+    .chain-expand-btn:hover { opacity: 0.8; }
+
+    /* Unified 3-Icon Book Dock */
+    .book-dock {
+      padding: 10px 36px 26px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+
+    .dock-icon-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      border: 0.75px solid var(--hairline);
+      background: transparent;
+      color: var(--ink-soft);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s ease;
+    }
+
+    .dock-icon-btn:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+      background: var(--gold-soft);
+    }
+
+    .jump-pill-btn {
+      min-width: 78px;
+      height: 34px;
+      padding: 0 14px;
+      border-radius: 999px;
+      border: 0.75px solid var(--gold-line);
+      background: var(--gold-soft);
+      color: var(--gold);
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      transition: transform 0.16s ease, background-color 0.2s ease;
+    }
+
+    .jump-pill-btn:active { transform: scale(0.95); }
+
+    /* 2px Bottom Progress Hairline */
+    .reader-progress-track {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 2px;
+      background: var(--hairline);
+      pointer-events: none;
+    }
+
+    .reader-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--gold);
+      box-shadow: 0 0 8px var(--gold-glow);
+      transition: width 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* =========================================================================
+       BORDERLESS OVERLAYS: EDITORIAL EXPAND (CHAIN & GRADING) + JUMP SHEET
+       ========================================================================= */
+    .full-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 48;
+      background: var(--bg);
+      color: var(--ink);
+      display: flex;
+      flex-direction: column;
+      opacity: 0;
+      transform: translateY(18px);
+      pointer-events: none;
+      transition: opacity 0.28s ease, transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .full-overlay.open {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    .overlay-top {
+      padding: 50px 22px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 0.75px solid var(--hairline);
+      flex-shrink: 0;
+    }
+
+    .overlay-kicker {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .overlay-body {
+      flex: 1;
+      overflow-y: auto;
+      scrollbar-width: none;
+      padding: 22px 26px 36px;
+    }
+
+    .overlay-body::-webkit-scrollbar { display: none; }
+
+    .ed-section-label {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin: 22px 0 8px;
+    }
+
+    .ed-section-label:first-child { margin-top: 4px; }
+
+    .ed-prose {
+      font-family: var(--font-serif);
+      font-size: 16px;
+      line-height: 1.7;
+      color: var(--ink-soft);
+      margin: 0;
+    }
+
+    .isnad-chain-list {
+      list-style: none;
+      margin: 0;
+      padding: 0 0 0 14px;
+      border-left: 0.75px solid var(--gold-line);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .isnad-chain-list li {
+      font-family: var(--font-serif);
+      font-size: 15px;
+      color: var(--ink);
+      position: relative;
+    }
+
+    .isnad-chain-list li::before {
+      content: '';
+      position: absolute;
+      left: -17px;
+      top: 8px;
+      width: 5px;
+      height: 5px;
+      border-radius: 999px;
+      background: var(--gold);
+    }
+
+    .jump-item {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: none;
+      border-bottom: 0.75px solid var(--hairline);
+      padding: 15px 0;
+      cursor: pointer;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      color: var(--ink);
+    }
+
+    .jump-item:hover .jump-item-title,
+    .jump-item.current .jump-item-title { color: var(--gold); }
+
+    .jump-item-title {
+      font-family: var(--font-serif);
+      font-size: 15.5px;
+      line-height: 1.45;
+      flex: 1;
+    }
+
+    .jump-item-num {
+      font-size: 11.5px;
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+
+    /* =========================================================================
+       LAYER 4: ARCHIVAL SHARE SHEET (LIVE MIHRAB FOLIO PREVIEW + PNG EXPORT)
+       ========================================================================= */
+    .share-stage {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 22px 10px;
+      min-height: 0;
+    }
+
+    .share-folio-preview {
+      position: relative;
+      width: 100%;
+      max-width: 276px;
+      aspect-ratio: 4 / 5;
+      background: #0D1210;
+      color: #F2ECE1;
+      padding: 28px 24px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      transition: aspect-ratio 0.3s ease, max-width 0.3s ease, background-color 0.3s ease, color 0.3s ease;
+    }
+
+    .share-folio-preview.format-story {
+      max-width: 214px;
+      aspect-ratio: 9 / 16;
+      padding: 30px 18px 20px;
+    }
+
+    .share-folio-preview[data-share-theme="parchment"] {
+      background: #F5F1E8;
+      color: #1C1A17;
+    }
+
+    .share-mihrab-svg {
+      position: absolute;
+      inset: 10px;
+      width: calc(100% - 20px);
+      height: calc(100% - 20px);
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .share-mihrab-path {
+      fill: none;
+      stroke: #C9A96E;
+      stroke-width: 0.75;
+      opacity: 0.62;
+    }
+
+    .share-folio-preview[data-share-theme="parchment"] .share-mihrab-path {
+      stroke: #9E7B3B;
+    }
+
+    .share-folio-content {
+      position: relative;
+      z-index: 3;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      text-align: center;
+      padding: 8px 4px;
+    }
+
+    .share-arabic {
+      font-family: var(--font-arabic);
+      font-size: 18px;
+      line-height: 1.8;
+      direction: rtl;
+      margin: 0 0 12px;
+    }
+
+    .share-english {
+      font-family: var(--font-serif);
+      font-size: 13.5px;
+      line-height: 1.58;
+      margin: 0;
+      opacity: 0.92;
+    }
+
+    .share-source {
+      margin-top: 14px;
+      font-size: 9.5px;
+      letter-spacing: 0.10em;
+      text-transform: uppercase;
+      color: #C9A96E;
+    }
+
+    .share-folio-preview[data-share-theme="parchment"] .share-source {
+      color: #9E7B3B;
+    }
+
+    .share-colophon {
+      position: relative;
+      z-index: 3;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      font-size: 8.5px;
+      font-weight: 600;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      opacity: 0.62;
+    }
+
+    .share-colophon-logo {
+      width: 14px;
+      height: 14px;
+      color: #C9A96E;
+      flex-shrink: 0;
+    }
+
+    .share-folio-preview[data-share-theme="parchment"] .share-colophon-logo {
+      color: #9E7B3B;
+    }
+
+    .share-folio-preview.format-story {
+      max-width: 214px;
+      aspect-ratio: 9 / 16;
+      padding: 30px 18px 20px;
+    }
+
+    .share-folio-preview[data-share-theme="parchment"] {
+      background: #F5EFE4;
+      color: #1C1A17;
+    }
+
+    .share-mihrab-svg {
+      position: absolute;
+      inset: 10px;
+      width: calc(100% - 20px);
+      height: calc(100% - 20px);
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .share-mihrab-path {
+      fill: none;
+      stroke: #C9A86A;
+      stroke-width: 0.75;
+      opacity: 0.62;
+    }
+
+    .share-folio-preview[data-share-theme="parchment"] .share-mihrab-path {
+      stroke: #A88446;
+    }
+
+    .share-folio-content {
+      position: relative;
+      z-index: 3;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      text-align: center;
+      padding: 8px 4px;
+    }
+
+    .share-arabic {
+      font-family: var(--font-arabic);
+      font-size: 18px;
+      line-height: 1.8;
+      direction: rtl;
+      margin: 0 0 12px;
+    }
+
+    .share-english {
+      font-family: var(--font-serif);
+      font-size: 13.5px;
+      line-height: 1.58;
+      margin: 0;
+      opacity: 0.92;
+    }
+
+    .share-source {
+      margin-top: 14px;
+      font-size: 9.5px;
+      letter-spacing: 0.10em;
+      text-transform: uppercase;
+      color: #C9A86A;
+    }
+
+    .share-folio-preview[data-share-theme="parchment"] .share-source {
+      color: #A88446;
+    }
+
+    .share-colophon {
+      position: relative;
+      z-index: 3;
+      text-align: center;
+      font-size: 8.5px;
+      font-weight: 600;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      opacity: 0.45;
+    }
+
+    .share-controls {
+      padding: 10px 24px 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex-shrink: 0;
+      border-top: 0.75px solid var(--hairline);
+    }
+
+    .share-control-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .share-text-toggles {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .share-opt-btn {
+      background: transparent;
+      border: none;
+      padding: 2px 0;
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--inactive);
+      cursor: pointer;
+      transition: color 0.2s ease;
+    }
+
+    .share-opt-btn.active { color: var(--gold); }
+
+    .save-folio-btn {
+      width: 100%;
+      padding: 11px 16px;
+      border-radius: 999px;
+      border: 0.75px solid var(--gold);
+      background: var(--gold-soft);
+      color: var(--gold);
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      transition: background-color 0.2s ease, transform 0.16s ease;
+    }
+
+    .save-folio-btn:hover { background: rgba(201, 168, 106, 0.22); }
+    .save-folio-btn:active { transform: scale(0.98); }
+
+    /* =========================================================================
+       EXTERNAL STUDIO CONTROLS DOCK
+       ========================================================================= */
+    .studio-dock {
+      width: min(344px, 100%);
+      background: rgba(16, 23, 19, 0.94);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 24px;
+      padding: 22px 24px;
+      box-shadow: 0 28px 72px rgba(0, 0, 0, 0.56);
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .dock-kicker {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(201, 168, 106, 0.88);
+    }
+
+    .dock-title {
+      font-family: var(--font-serif);
+      font-size: 21px;
+      font-weight: 400;
+      margin: 2px 0 0;
+      color: #F2ECE1;
+    }
+
+    .dock-section {
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .dock-label {
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.56);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .seg-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      padding: 4px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .seg-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 4px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .seg-btn {
+      font-family: var(--font-sans);
+      font-size: 11.5px;
+      font-weight: 500;
+      padding: 7.5px 9px;
+      border-radius: 8px;
+      border: none;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.66);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .seg-btn.left-align {
+      text-align: left;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .seg-btn:hover { color: rgba(255, 255, 255, 0.92); }
+    .seg-btn.active {
+      background: rgba(201, 168, 106, 0.20);
+      color: #F0DFBA;
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: rgba(242, 236, 225, 0.84);
+    }
+
+    .mini-switch {
+      position: relative;
+      width: 34px;
+      height: 19px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: transparent;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .mini-switch::after {
+      content: '';
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 13px;
+      height: 13px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.45);
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease;
+    }
+
+    .mini-switch.on {
+      border-color: #C9A86A;
+      background: rgba(201, 168, 106, 0.18);
+    }
+
+    .mini-switch.on::after {
+      transform: translateX(15px);
+      background: #C9A86A;
+    }
+  </style>
+</head>
+<body>
+  <div class="studio-shell">
+    <!-- 390x844 Mobile Device Frame -->
+    <div class="device-frame">
+      <div class="device-screen" id="deviceScreen" data-theme="obsidian">
+        <!-- Ambient Sanctuary Light (pointer-events: none) -->
+        <div class="ambient-light" aria-hidden="true"></div>
+
+        <!-- Archival Paper & Stone Grain Overlay (pointer-events: none) -->
+        <svg class="paper-grain" aria-hidden="true">
+          <filter id="hadithGrain">
+            <feTurbulence type="fractalNoise" baseFrequency="0.84" numOctaves="3" stitchTiles="stitch" />
+            <feColorMatrix type="saturate" values="0" />
+          </filter>
+          <rect width="100%" height="100%" filter="url(#hadithGrain)" />
+        </svg>
+
+        <!-- Simulated Mobile Status Bar -->
+        <div class="status-bar">
+          <span class="tabular-nums">9:41</span>
+          <div class="dynamic-island"></div>
+          <div class="status-icons">
+            <svg width="15" height="11" viewBox="0 0 16 12" fill="currentColor" aria-hidden="true">
+              <rect x="0" y="7" width="2.5" height="5" rx="0.8" />
+              <rect x="4" y="5" width="2.5" height="7" rx="0.8" />
+              <rect x="8" y="2.5" width="2.5" height="9.5" rx="0.8" />
+              <rect x="12" y="0" width="2.5" height="12" rx="0.8" />
+            </svg>
+            <svg width="21" height="11" viewBox="0 0 22 12" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
+              <rect x="0.8" y="1" width="17.5" height="10" rx="2.5" />
+              <rect x="2.6" y="2.8" width="13.5" height="6.4" rx="1.2" fill="currentColor" stroke="none" />
+              <path d="M20.2 4.2v3.6" stroke-linecap="round" />
+            </svg>
+          </div>
+        </div>
+
+        <div class="sanctuary-toast" id="sanctuaryToast">Saved</div>
+
+        <!-- =================================================================
+             LAYER 1: DAILY HADITH FOLIO (HOME SCREEN PREVIEW)
+             ================================================================= -->
+        <section class="layer-screen active" id="homeLayer" aria-label="Home Daily Hadith Folio">
+          <div class="home-scroll">
+            <div class="home-greeting-kicker">Wednesday · 29 Jumada al-Thani</div>
+            <h1 class="home-greeting-title">As-salamu alaykum</h1>
+            <div class="home-prayer-whisper">Maghrib has passed · Isha in 42 minutes</div>
+
+            <!-- Frameless Daily Hadith Folio -->
+            <article class="daily-folio" aria-label="Daily Hadith">
+              <div class="folio-ornament-rule" aria-hidden="true">
+                <span class="folio-hairline"></span>
+                <span class="folio-diamond">◆</span>
+                <span class="folio-hairline right"></span>
+              </div>
+
+              <div class="folio-body-wrap">
+                <div class="folio-meta-row">
+                  <span class="folio-label">Daily Hadith</span>
+                  <span class="folio-ref tabular-nums" id="dailyRef">Sahih al-Bukhari · 6018</span>
+                </div>
+
+                <div class="folio-arabic-reveal" id="dailyArabicWrap">
+                  <p class="folio-arabic-text" id="dailyArabicText"></p>
+                </div>
+
+                <p class="folio-prose" id="dailyProse"></p>
+
+                <div class="folio-toggle-row">
+                  <button class="inline-whisper-btn" id="toggleDailyArabicBtn">Show Arabic</button>
+                </div>
+
+                <div class="folio-footer-row">
+                  <span class="folio-narrator" id="dailyNarrator">Narrated by Abu Hurairah (RA)</span>
+                  <div class="folio-micro-actions">
+                    <button class="micro-icon-btn" id="dailyBookmarkBtn" aria-label="Bookmark Daily Hadith" title="Bookmark">
+                      <svg width="14" height="17" viewBox="0 0 14 18" fill="none" stroke="currentColor" stroke-width="1.4">
+                        <path d="M1 1.5h12v15l-6-4-6 4v-15z" />
+                      </svg>
+                    </button>
+                    <button class="micro-icon-btn" id="dailyShareBtn" aria-label="Share Archival Folio" title="Archival Share">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 3v12" />
+                        <path d="M7 8l5-5 5 5" />
+                        <path d="M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5" />
+                      </svg>
+                    </button>
+                    <button class="micro-icon-btn" id="dailyExpandBtn" aria-label="Open in Reading Folio" title="Read in Chapter">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M7 17L17 7" />
+                        <path d="M9 7h8v8" />
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="folio-bottom-hairline" aria-hidden="true"></div>
+            </article>
+
+            <button class="browse-library-link" id="browseLibraryBtn">
+              <span>Browse 3-Book Library</span>
+              <span class="arrow" aria-hidden="true">→</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- =================================================================
+             LAYER 2: 3-BOOK LIBRARY INDEX (MIRRORS QUIET SURAH INDEX)
+             ================================================================= -->
+        <section class="layer-screen" id="libraryLayer" aria-label="Hadith Library Index">
+          <header class="index-header">
+            <h1 class="index-title">Hadith</h1>
+
+            <!-- Unboxed Editorial Search Bar -->
+            <div class="search-wrap">
+              <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="7" />
+                <path d="M20 20l-3.5-3.5" />
+              </svg>
+              <input
+                type="text"
+                class="search-input"
+                id="searchInput"
+                placeholder="Search chapter, narrator, or number..."
+                autocomplete="off"
+              />
+              <button class="search-clear" id="searchClear" aria-label="Clear search">×</button>
+            </div>
+
+            <!-- Single-Line Unboxed Resume -->
+            <div class="resume-line" id="resumeLine" role="button" tabindex="0">
+              <span class="resume-left">
+                <span class="resume-dot" aria-hidden="true"></span>
+                <span class="resume-italic">Continue —</span>
+                <span class="resume-target tabular-nums" id="resumeTarget">Sahih al-Bukhari · 13</span>
+              </span>
+              <span class="resume-arrow" aria-hidden="true">→</span>
+            </div>
+
+            <!-- Pure Text 3-Book Switcher -->
+            <div class="book-switcher" id="bookSwitcher" role="tablist">
+              <button class="book-tab active" data-book="bukhari" role="tab" aria-selected="true">Bukhari</button>
+              <button class="book-tab" data-book="muslim" role="tab" aria-selected="false">Muslim</button>
+              <button class="book-tab" data-book="tirmidhi" role="tab" aria-selected="false">Tirmidhi</button>
+              <button class="book-tab" data-book="saved" role="tab" aria-selected="false">Saved</button>
+            </div>
+          </header>
+
+          <main class="index-scroll" id="libraryScroll"></main>
+        </section>
+
+        <!-- =================================================================
+             LOCKED 5-TAB BOTTOM NAVIGATION BAR (EXCLUSIVE HAIRLINE CRADLE)
+             ================================================================= -->
+        <div class="bottom-nav-wrap" id="bottomNavWrap">
+          <svg class="nav-cradle-svg" preserveAspectRatio="none" aria-hidden="true">
+            <path id="navCradlePath" d="M 0 10 L 372 10" fill="none" stroke="var(--hairline)" stroke-width="1" />
+          </svg>
+          <div class="nav-cradle-glow" id="navCradleGlow"></div>
+          <div class="nav-gliding-dot" id="navGlidingDot"></div>
+
+          <nav class="bottom-nav" id="bottomNav" aria-label="Main Navigation">
+            <button class="nav-item active" data-nav="0">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2.5C8.5 6.3 5 10 5 15c0 3.5 1.8 5.8 3.8 7 .7-3.4 3-5.8 6.4-5.8 1.6 0 2.9.6 3.8 1.5V15c0-5-3.5-8.7-7-12.5z" />
+              </svg>
+              <span>Home</span>
+            </button>
+            <button class="nav-item" data-nav="1">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 6.5C10 5 7 4.5 4 5.2v13c3-.7 6-.2 8 1.3m0-13c2-1.5 5-2 8-1.3v13c-3-.7-6-.2-8 1.3m0-13v13"/>
+              </svg>
+              <span>Quran</span>
+            </button>
+            <button class="nav-item" data-nav="2">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 13v-1a8 8 0 0 1 16 0v1" />
+                <rect x="3" y="13" width="3.5" height="6" rx="1.5" />
+                <rect x="17.5" y="13" width="3.5" height="6" rx="1.5" />
+              </svg>
+              <span>Listen</span>
+            </button>
+            <button class="nav-item" data-nav="3">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="7.5" stroke-dasharray="2.5 3.5" />
+                <circle cx="12" cy="4.5" r="1.4" fill="currentColor" stroke="none" />
+              </svg>
+              <span>Dhikr</span>
+            </button>
+            <button class="nav-item" data-nav="4">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+                <circle cx="6" cy="12" r="1.2" fill="currentColor" />
+                <circle cx="12" cy="12" r="1.2" fill="currentColor" />
+                <circle cx="18" cy="12" r="1.2" fill="currentColor" />
+              </svg>
+              <span>More</span>
+            </button>
+          </nav>
+        </div>
+
+        <!-- =================================================================
+             LAYER 3: HADITH READING FOLIO (FULL-BLEED IMMERSION)
+             ================================================================= -->
+        <section class="reader-screen" id="readerScreen" aria-hidden="true">
+          <!-- Physical Hanging Silk Bookmark Ribbon -->
+          <button class="silk-ribbon-btn" id="readerRibbonBtn" aria-label="Bookmark Hadith" title="Bookmark Hadith">
+            <svg class="silk-ribbon-svg" viewBox="0 0 14 78" preserveAspectRatio="none" aria-hidden="true">
+              <path class="silk-ribbon-path" d="M 0.5 0 L 13.5 0 L 13.5 76 L 7 66 L 0.5 76 Z" />
+            </svg>
+          </button>
+
+          <header class="reader-top-bar">
+            <button class="reader-back-btn" id="readerBackBtn">
+              <span aria-hidden="true">←</span>
+              <span id="readerBackLabel">Library</span>
+            </button>
+            <span class="reader-grade-tag" id="readerGradeTag">Sahih</span>
+          </header>
+
+          <div class="reader-breadcrumb tabular-nums" id="readerBreadcrumb">Sahih al-Bukhari · Book of Faith · 13</div>
+
+          <div class="reader-stage" id="readerStage">
+            <button class="folio-arrow prev" id="prevHadithBtn" aria-label="Previous Hadith">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>
+            </button>
+            <button class="folio-arrow next" id="nextHadithBtn" aria-label="Next Hadith">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+            </button>
+
+            <div class="matn-content" id="matnContent">
+              <p class="matn-arabic" id="readerArabic"></p>
+              <p class="matn-english" id="readerEnglish"></p>
+
+              <div class="isnad-bar">
+                <span class="isnad-companion" id="readerNarrator"></span>
+                <button class="chain-expand-btn" id="openChainBtn">Chain &amp; Grading ↗</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Unified 3-Icon Book Dock -->
+          <footer class="book-dock">
+            <button class="dock-icon-btn" id="viewModeBtn" aria-label="Cycle Reading View" title="Cycle Arabic / English View">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 6h16" />
+                <path d="M4 12h10" />
+                <path d="M4 18h14" />
+              </svg>
+            </button>
+
+            <button class="jump-pill-btn tabular-nums" id="jumpPillBtn" title="Jump to Hadith in Chapter">1 / 3</button>
+
+            <button class="dock-icon-btn" id="readerShareBtn" aria-label="Open Archival Share" title="Archival Share">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3v12" />
+                <path d="M7 8l5-5 5 5" />
+                <path d="M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5" />
+              </svg>
+            </button>
+          </footer>
+
+          <div class="reader-progress-track" aria-hidden="true">
+            <div class="reader-progress-fill" id="readerProgressFill"></div>
+          </div>
+        </section>
+
+        <!-- =================================================================
+             EDITORIAL EXPAND SHEET (CHAIN & GRADING)
+             ================================================================= -->
+        <section class="full-overlay" id="chainOverlay" aria-hidden="true">
+          <header class="overlay-top">
+            <button class="reader-back-btn" id="closeChainBtn">← Back</button>
+            <span class="overlay-kicker">Chain &amp; Grading</span>
+            <span style="width: 44px;"></span>
+          </header>
+          <div class="overlay-body">
+            <div class="ed-section-label">Reference &amp; Authenticity</div>
+            <p class="ed-prose tabular-nums" id="chainRefProse"></p>
+
+            <div class="ed-section-label">Isnad (Chain of Transmission)</div>
+            <ul class="isnad-chain-list" id="isnadChainList"></ul>
+
+            <div class="ed-section-label">Quiet Reflection</div>
+            <p class="ed-prose" id="chainReflectionProse"></p>
+          </div>
+        </section>
+
+        <!-- =================================================================
+             CHAPTER JUMP OVERLAY
+             ================================================================= -->
+        <section class="full-overlay" id="jumpOverlay" aria-hidden="true">
+          <header class="overlay-top">
+            <button class="reader-back-btn" id="closeJumpBtn">← Close</button>
+            <span class="overlay-kicker" id="jumpOverlayTitle">Chapter Hadiths</span>
+            <span style="width: 44px;"></span>
+          </header>
+          <div class="overlay-body" id="jumpListBody"></div>
+        </section>
+
+        <!-- =================================================================
+             LAYER 4: ARCHIVAL SHARE SHEET (LIVE MIHRAB FOLIO + PNG EXPORT)
+             ================================================================= -->
+        <section class="full-overlay" id="shareOverlay" aria-hidden="true">
+          <header class="overlay-top">
+            <button class="reader-back-btn" id="closeShareBtn">← Done</button>
+            <span class="overlay-kicker">Archival Share</span>
+            <span style="width: 44px;"></span>
+          </header>
+
+          <div class="share-stage">
+            <div class="share-folio-preview" id="shareFolioPreview" data-share-theme="obsidian">
+              <!-- 0.75px Perimeter Mihrab Arch Frame -->
+              <svg class="share-mihrab-svg" viewBox="0 0 256 320" preserveAspectRatio="none" aria-hidden="true">
+                <path class="share-mihrab-path" d="M 128 4 Q 90 12 40 22 Q 4 30 4 64 L 4 306 Q 4 316 14 316 L 242 316 Q 252 316 252 306 L 252 64 Q 252 30 216 22 Q 166 12 128 4 Z" />
+              </svg>
+
+              <div style="height: 8px;"></div>
+
+              <div class="share-folio-content">
+                <p class="share-arabic" id="shareArabic"></p>
+                <p class="share-english" id="shareEnglish"></p>
+                <div class="share-source tabular-nums" id="shareSource"></div>
+              </div>
+
+              <div class="share-colophon">
+                <svg class="share-colophon-logo" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M8 1.4C5.4 2.8 3.2 4.9 3.2 8.2V14.4H12.8V8.2C12.8 4.9 10.6 2.8 8 1.4Z" stroke="currentColor" stroke-width="0.9" stroke-linejoin="round" />
+                  <path d="M8 5.8L9.35 8.15L8 10.5L6.65 8.15Z" fill="currentColor" />
+                </svg>
+                <span>BARAKAH</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="share-controls">
+            <div class="share-control-row">
+              <span>Paper</span>
+              <div class="share-text-toggles" id="shareThemeBtns">
+                <button class="share-opt-btn active" data-stheme="obsidian">Obsidian</button>
+                <button class="share-opt-btn" data-stheme="parchment">Parchment</button>
+              </div>
+            </div>
+            <div class="share-control-row">
+              <span>Format</span>
+              <div class="share-text-toggles" id="shareFormatBtns">
+                <button class="share-opt-btn active" data-sformat="folio">Folio 4:5</button>
+                <button class="share-opt-btn" data-sformat="story">Story 9:16</button>
+              </div>
+            </div>
+            <div class="share-control-row">
+              <span>Arabic Script</span>
+              <div class="share-text-toggles" id="shareArabicBtns">
+                <button class="share-opt-btn active" data-sarabic="on">Shown</button>
+                <button class="share-opt-btn" data-sarabic="off">Hidden</button>
+              </div>
+            </div>
+
+            <button class="save-folio-btn" id="saveFolioBtn">Save Folio Image (PNG)</button>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <!-- =======================================================================
+         EXTERNAL STUDIO CONTROLS DOCK
+         ======================================================================= -->
+    <aside class="studio-dock">
+      <div>
+        <div class="dock-kicker">Barakah · Hadith Sanctuary</div>
+        <h2 class="dock-title">3-Book Experience</h2>
+      </div>
+
+      <!-- Theme Switcher -->
+      <div>
+        <div class="dock-label">
+          <span>Surface Polarity</span>
+          <span id="dockThemeLabel" style="color: #C9A86A;">Obsidian-Forest</span>
+        </div>
+        <div class="seg-row-2" id="dockThemeBtns">
+          <button class="seg-btn active" data-theme="obsidian">Obsidian-Forest</button>
+          <button class="seg-btn" data-theme="parchment">Warm Parchment</button>
+        </div>
+      </div>
+
+      <!-- Quick Jump Across All 4 Layers -->
+      <div class="dock-section">
+        <div class="dock-label"><span>Quick Jump</span></div>
+        <div class="seg-stack" id="dockJumpBtns">
+          <button class="seg-btn left-align active" data-jump="home">
+            <span>1. Home Folio</span>
+            <span style="font-size: 10px; opacity: 0.6;">Daily Hadith</span>
+          </button>
+          <button class="seg-btn left-align" data-jump="library">
+            <span>2. 3-Book Index</span>
+            <span style="font-size: 10px; opacity: 0.6;">Bukhari · Muslim · Tirmidhi</span>
+          </button>
+          <button class="seg-btn left-align" data-jump="reader">
+            <span>3. Reading Folio</span>
+            <span style="font-size: 10px; opacity: 0.6;">Matn &amp; Isnad</span>
+          </button>
+          <button class="seg-btn left-align" data-jump="share">
+            <span>4. Archival Share</span>
+            <span style="font-size: 10px; opacity: 0.6;">Mihrab PNG</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Materiality Toggle -->
+      <div class="dock-section">
+        <div class="dock-label"><span>Materiality</span></div>
+        <div class="toggle-row">
+          <span>Archival Paper Grain</span>
+          <button class="mini-switch on" id="swGrain" aria-label="Toggle Archival Paper Grain"></button>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <script>
+    /* =========================================================================
+       BARAKAH — HADITH EXPERIENCE (3-BOOK LIBRARY & ARCHIVAL SHARE ENGINE)
+       ========================================================================= */
+    (function () {
+      'use strict';
+
+      /* Original Paraphrased Ethical/Spiritual Summaries + Short Classical Arabic Phrases */
+      const LIBRARY = {
+        bukhari: {
+          id: 'bukhari',
+          shortName: 'Bukhari',
+          fullName: 'Sahih al-Bukhari',
+          chapters: [
+            {
+              id: 'b-rev', num: '01', en: 'Book of Revelation', ar: 'كِتَابُ بَدْءِ الْوَحْيِ',
+              hadiths: [
+                {
+                  id: 'b-1', number: 1, grade: 'Sahih',
+                  narrator: 'Umar ibn al-Khattab (RA)',
+                  arabic: 'إِنَّمَا الأَعْمَالُ بِالنِّيَّاتِ',
+                  english: 'Every deed is weighed by the sincerity of the intention behind it, and each person receives only what they truly intended in their heart.',
+                  isnad: ['Imam al-Bukhari', 'Al-Humaydi', 'Sufyan ibn Uyaynah', 'Yahya ibn Sa‘id', 'Umar ibn al-Khattab (RA)'],
+                  reflection: 'Before any action begins, pausing to renew intention transforms ordinary daily habits into quiet acts of devotion.'
+                },
+                {
+                  id: 'b-2', number: 2, grade: 'Sahih',
+                  narrator: 'Aisha (RA)',
+                  arabic: 'أَحْيَانًا يَأْتِينِي مِثْلَ صَلْصَلَةِ الْجَرَسِ',
+                  english: 'Revelation arrived with profound weight and clarity, settling deeply into the Prophet’s heart so that every word was preserved without loss.',
+                  isnad: ['Imam al-Bukhari', 'Abdullah ibn Yusuf', 'Malik ibn Anas', 'Hisham ibn Urwah', 'Aisha (RA)'],
+                  reflection: 'Sacred guidance asks for attentive stillness; when the heart is quiet, truth leaves a lasting imprint.'
+                },
+                {
+                  id: 'b-3', number: 3, grade: 'Sahih',
+                  narrator: 'Aisha (RA)',
+                  arabic: 'اقْرَأْ بِاسْمِ رَبِّكَ الَّذِي خَلَقَ',
+                  english: 'The first light of prophethood began with truthful dreams bright as the morning dawn, followed by quiet solitude in contemplation and the call to read in the name of the Creator.',
+                  isnad: ['Imam al-Bukhari', 'Yahya ibn Bukayr', 'Al-Layth', 'Uqayl', 'Aisha (RA)'],
+                  reflection: 'Solitude and reflection prepare the soul to recognize light when it arrives.'
+                }
+              ]
+            },
+            {
+              id: 'b-faith', num: '02', en: 'Book of Faith', ar: 'كِتَابُ الإِيمَانِ',
+              hadiths: [
+                {
+                  id: 'b-13', number: 13, grade: 'Sahih',
+                  narrator: 'Anas ibn Malik (RA)',
+                  arabic: 'لَا يُؤْمِنُ أَحَدُكُمْ حَتَّى يُحِبَّ لِأَخِيهِ مَا يُحِبُّ لِنَفْسِهِ',
+                  english: 'True faith matures when a person genuinely wishes for their neighbor and brother the very same goodness, peace, and dignity they desire for themselves.',
+                  isnad: ['Imam al-Bukhari', 'Musaddad', 'Yahya', 'Shu‘bah', 'Qatadah', 'Anas ibn Malik (RA)'],
+                  reflection: 'Faith is not only an inward belief; it is measured by the generosity of our goodwill toward others.'
+                },
+                {
+                  id: 'b-16', number: 16, grade: 'Sahih',
+                  narrator: 'Anas ibn Malik (RA)',
+                  arabic: 'ثَلَاثٌ مَنْ كُنَّ فِيهِ وَجَدَ حَلَاوَةَ الإِيمَانِ',
+                  english: 'The sweetness of faith is tasted by one who places love for Allah and His Messenger above all else, and whose affection for others is purely for Allah’s sake.',
+                  isnad: ['Imam al-Bukhari', 'Muhammad ibn al-Muthanna', 'Abd al-Wahhab', 'Ayyub', 'Anas ibn Malik (RA)'],
+                  reflection: 'When love is anchored in the Divine, it becomes steadier, freer from ego, and deeply nourishing.'
+                },
+                {
+                  id: 'b-39', number: 39, grade: 'Sahih',
+                  narrator: 'Abu Hurairah (RA)',
+                  arabic: 'إِنَّ الدِّينَ يُسْرٌ',
+                  english: 'This faith is built upon ease and mercy; whoever strains themselves beyond balance will be overcome, so walk steadily, seek nearness, and take heart.',
+                  isnad: ['Imam al-Bukhari', 'Abd al-Salam ibn Mutahhar', 'Umar ibn Ali', 'Ma‘n', 'Abu Hurairah (RA)'],
+                  reflection: 'Gentle consistency outlasts brief bursts of exhaustion.'
+                }
+              ]
+            },
+            {
+              id: 'b-know', num: '03', en: 'Book of Knowledge', ar: 'كِتَابُ الْعِلْمِ',
+              hadiths: [
+                {
+                  id: 'b-71', number: 71, grade: 'Sahih',
+                  narrator: 'Mu‘awiyah (RA)',
+                  arabic: 'مَنْ يُرِدِ اللَّهُ بِهِ خَيْرًا يُفَقِّهْهُ فِي الدِّينِ',
+                  english: 'When Allah intends lasting good for a servant, He opens their heart to deep, wise understanding of the faith.',
+                  isnad: ['Imam al-Bukhari', 'Sa‘id ibn Ufayr', 'Ibn Wahb', 'Yunus', 'Mu‘awiyah (RA)'],
+                  reflection: 'Understanding is a gift of clarity, not merely the accumulation of information.'
+                },
+                {
+                  id: 'b-79', number: 79, grade: 'Sahih',
+                  narrator: 'Abu Musa al-Ash‘ari (RA)',
+                  arabic: 'مَثَلُ مَا بَعَثَنِي اللَّهُ بِهِ مِنَ الْهُدَى وَالْعِلْمِ كَمَثَلِ الْغَيْثِ',
+                  english: 'Guidance and beneficial knowledge are like abundant rain falling upon the earth: fertile soil drinks it in and brings forth greenery that nourishes many.',
+                  isnad: ['Imam al-Bukhari', 'Muhammad ibn al-Ala', 'Hammad ibn Usamah', 'Burayd', 'Abu Musa (RA)'],
+                  reflection: 'A humble, receptive heart turns every reminder into living growth.'
+                },
+                {
+                  id: 'b-100', number: 100, grade: 'Sahih',
+                  narrator: 'Abdullah ibn Amr (RA)',
+                  arabic: 'إِنَّ اللَّهَ لَا يَقْبِضُ الْعِلْمَ انْتِزَاعًا',
+                  english: 'Knowledge is preserved through living scholars and sincere learners; cherishing wisdom keeps light alive across generations.',
+                  isnad: ['Imam al-Bukhari', 'Isma‘il ibn Abi Uways', 'Malik', 'Hisham', 'Abdullah ibn Amr (RA)'],
+                  reflection: 'Honoring teachers and passing on clarity is a quiet trust.'
+                }
+              ]
+            },
+            {
+              id: 'b-adab', num: '78', en: 'Book of Good Manners', ar: 'كِتَابُ الأَدَبِ',
+              hadiths: [
+                {
+                  id: 'b-6018', number: 6018, grade: 'Sahih',
+                  narrator: 'Abu Hurairah (RA)',
+                  arabic: 'مَنْ كَانَ يُؤْمِنُ بِاللَّهِ وَالْيَوْمِ الآخِرِ فَلْيَقُلْ خَيْرًا أَوْ لِيَصْمُتْ',
+                  english: 'Whoever truly believes in Allah and the Last Day should speak words that bring goodness and mercy—or else honor the moment with dignified silence.',
+                  isnad: ['Imam al-Bukhari', 'Qutaybah ibn Sa‘id', 'Abu al-Ahwas', 'Abu Hasin', 'Abu Salih', 'Abu Hurairah (RA)'],
+                  reflection: 'Restraint in speech protects the heart from regret and preserves peace in every gathering.'
+                },
+                {
+                  id: 'b-6114', number: 6114, grade: 'Sahih',
+                  narrator: 'Abu Hurairah (RA)',
+                  arabic: 'لَيْسَ الشَّدِيدُ بِالصُّرَعَةِ، إِنَّمَا الشَّدِيدُ الَّذِي يَمْلِكُ نَفْسَهُ عِنْدَ الْغَضَبِ',
+                  english: 'True strength is not measured by overpowering others; the genuinely strong person is the one who holds calm mastery over themselves in a moment of anger.',
+                  isnad: ['Imam al-Bukhari', 'Abdullah ibn Yusuf', 'Malik', 'Ibn Shihab', 'Sa‘id ibn al-Musayyab', 'Abu Hurairah (RA)'],
+                  reflection: 'Self-command under pressure is one of the highest forms of courage.'
+                },
+                {
+                  id: 'b-6116', number: 6116, grade: 'Sahih',
+                  narrator: 'Abu Hurairah (RA)',
+                  arabic: 'لَا تَغْضَبْ',
+                  english: 'When a man asked for concise counsel to guide his life, the Prophet answered simply: do not give in to anger—repeating the same gentle reminder again and again.',
+                  isnad: ['Imam al-Bukhari', 'Yahya ibn Yusuf', 'Abu Bakr', 'Abu Hasin', 'Abu Hurairah (RA)'],
+                  reflection: 'Guarding one’s composure protects relationships, clarity, and spiritual peace.'
+                }
+              ]
+            },
+            {
+              id: 'b-riqaq', num: '81', en: 'Book of Softening Hearts', ar: 'كِتَابُ الرِّقَاقِ',
+              hadiths: [
+                {
+                  id: 'b-6412', number: 6412, grade: 'Sahih',
+                  narrator: 'Ibn Abbas (RA)',
+                  arabic: 'نِعْمَتَانِ مَغْبُونٌ فِيهِمَا كَثِيرٌ مِنَ النَّاسِ: الصِّحَّةُ وَالْفَرَاغُ',
+                  english: 'Two quiet blessings are often overlooked until they pass: sound health and unhurried free time.',
+                  isnad: ['Imam al-Bukhari', 'Al-Makki ibn Ibrahim', 'Abdullah ibn Sa‘id', 'Ibn Abbas (RA)'],
+                  reflection: 'Gratitude begins by noticing the ordinary gifts already resting in our hands today.'
+                },
+                {
+                  id: 'b-6446', number: 6446, grade: 'Sahih',
+                  narrator: 'Abu Hurairah (RA)',
+                  arabic: 'لَيْسَ الْغِنَى عَنْ كَثْرَةِ الْعَرَضِ، وَلَكِنَّ الْغِنَى غِنَى النَّفْسِ',
+                  english: 'Real richness is never found in the abundance of possessions; true wealth is the quiet contentment of the soul.',
+                  isnad: ['Imam al-Bukhari', 'Ahmad ibn Yunus', 'Abu Bakr', 'Abu Hasin', 'Abu Hurairah (RA)'],
+                  reflection: 'A contented heart is already free from the endless chase for more.'
+                },
+                {
+                  id: 'b-6464', number: 6464, grade: 'Sahih',
+                  narrator: 'Aisha (RA)',
+                  arabic: 'أَحَبُّ الأَعْمَالِ إِلَى اللَّهِ أَدْوَمُهَا وَإِنْ قَلَّ',
+                  english: 'The deeds most beloved to Allah are those carried out with quiet steadiness, even if they appear small.',
+                  isnad: ['Imam al-Bukhari', 'Abd al-Aziz ibn Abdullah', 'Sulayman', 'Musa ibn Uqbah', 'Aisha (RA)'],
+                  reflection: 'Small, faithful habits practiced daily shape a lifetime of devotion.'
+                }
+              ]
+            }
+          ]
+        },
+
+        muslim: {
+          id: 'muslim',
+          shortName: 'Muslim',
+          fullName: 'Sahih Muslim',
+          chapters: [
+            {
+              id: 'm-faith', num: '01', en: 'Book of Faith', ar: 'كِتَابُ الإِيمَانِ',
+              hadiths: [
+                {
+                  id: 'm-55', number: 55, grade: 'Sahih',
+                  narrator: 'Tamim ad-Dari (RA)',
+                  arabic: 'الدِّينُ النَّصِيحَةُ',
+                  english: 'At its heart, faith is sincere goodwill—toward Allah, His Book, His Messenger, and every member of the community.',
+                  isnad: ['Imam Muslim', 'Muhammad ibn Abbad', 'Sufyan', 'Suhayl', 'Tamim ad-Dari (RA)'],
+                  reflection: 'Sincerity means wishing genuine good for others in both public and private.'
+                },
+                {
+                  id: 'm-91', number: 91, grade: 'Sahih',
+                  narrator: 'Abdullah ibn Mas‘ud (RA)',
+                  arabic: 'إِنَّ اللَّهَ جَمِيلٌ يُحِبُّ الْجَمَالَ',
+                  english: 'Allah is Beautiful and loves beauty; true humility accepts the truth gracefully and never looks down upon another human being.',
+                  isnad: ['Imam Muslim', 'Muhammad ibn al-Muthanna', 'Hammad ibn Salamah', 'Abdullah ibn Mas‘ud (RA)'],
+                  reflection: 'Graceful beauty and deep humility belong together.'
+                },
+                {
+                  id: 'm-54', number: 54, grade: 'Sahih',
+                  narrator: 'Abu Hurairah (RA)',
+                  arabic: 'أَفْشُوا السَّلَامَ بَيْنَكُمْ',
+                  english: 'Spreading sincere greetings of peace softens hearts, builds affection, and nurtures the bonds of faith.',
+                  isnad: ['Imam Muslim', 'Abu Bakr ibn Abi Shaybah', 'Abu Mu‘awiyah', 'Al-A‘mash', 'Abu Hurairah (RA)'],
+                  reflection: 'A warm greeting of peace is often the simplest bridge between souls.'
+                }
+              ]
+            },
+            {
+              id: 'm-pur', num: '02', en: 'Book of Purification', ar: 'كِتَابُ الطَّهَارَةِ',
+              hadiths: [
+                {
+                  id: 'm-223', number: 223, grade: 'Sahih',
+                  narrator: 'Abu Malik al-Ash‘ari (RA)',
+                  arabic: 'الطُّهُورُ شَطْرُ الإِيمَانِ',
+                  english: 'Cleanliness and inward purity form half of faith, while gratitude, patience, and prayer fill the soul with steady light.',
+                  isnad: ['Imam Muslim', 'Ishaq ibn Mansur', 'Habban ibn Hilal', 'Aban', 'Abu Malik al-Ash‘ari (RA)'],
+                  reflection: 'Outward renewal with water mirrors the inward renewal of the heart.'
+                },
+                {
+                  id: 'm-244', number: 244, grade: 'Sahih',
+                  narrator: 'Abu Hurairah (RA)',
+                  arabic: 'تَخْرُجُ خَطَايَاهُ مَعَ آخِرِ قَطْرِ الْمَاءِ',
+                  english: 'When a believer performs ablution with presence, the dust of minor missteps is gently washed away with the falling drops of water.',
+                  isnad: ['Imam Muslim', 'Umayyah ibn Bistam', 'Yazid ibn Zuray‘', 'Rawh', 'Abu Hurairah (RA)'],
+                  reflection: 'Every wudu is a quiet reset before standing in prayer.'
+                },
+                {
+                  id: 'm-251', number: 251, grade: 'Sahih',
+                  narrator: 'Abu Hurairah (RA)',
+                  arabic: 'إِسْبَاغُ الْوُضُوءِ عَلَى الْمَكَارِهِ',
+                  english: 'Perfecting ablution even in chilly mornings, walking calmly to the mosque, and awaiting the next prayer elevate a person’s spiritual rank.',
+                  isnad: ['Imam Muslim', 'Yahya ibn Ayyub', 'Isma‘il ibn Ja‘far', 'Al-Ala', 'Abu Hurairah (RA)'],
+                  reflection: 'Quiet devotion when no one is watching carries the greatest weight.'
+                }
+              ]
+            },
+            {
+              id: 'm-rem', num: '48', en: 'Book of Remembrance', ar: 'كِتَابُ الذِّكْرِ وَالدُّعَاءِ',
+              hadiths: [
+                {
+                  id: 'm-2675', number: 2675, grade: 'Sahih',
+                  narrator: 'Abu Hurairah (RA)',
+                  arabic: 'أَنَا عِنْدَ ظَنِّ عَبْدِي بِي، وَأَنَا مَعَهُ إِذَا ذَكَرَنِي',
+                  english: 'Allah meets His servant according to their hopeful trust in Him, and He is intimately near whenever a heart remembers Him in stillness.',
+                  isnad: ['Imam Muslim', 'Muhammad ibn Rafi‘', 'Abd al-Razzaq', 'Ma‘mar', 'Abu Hurairah (RA)'],
+                  reflection: 'Holding noble, hopeful expectation of Allah’s mercy opens the door to peace.'
+                },
+                {
+                  id: 'm-2699', number: 2699, grade: 'Sahih',
+                  narrator: 'Abu Hurairah (RA)',
+                  arabic: 'مَنْ سَلَكَ طَرِيقًا يَلْتَمِسُ فِيهِ عِلْمًا سَهَّلَ اللَّهُ لَهُ طَرِيقًا إِلَى الْجَنَّةِ',
+                  english: 'Whoever eases a hardship for someone in difficulty will find Allah easing their own path, and whoever walks in search of beneficial knowledge is guided toward Paradise.',
+                  isnad: ['Imam Muslim', 'Yahya ibn Yahya', 'Abu Mu‘awiyah', 'Al-A‘mash', 'Abu Hurairah (RA)'],
+                  reflection: 'Compassion and learning walk hand in hand.'
+                },
+                {
+                  id: 'm-2700', number: 2700, grade: 'Sahih',
+                  narrator: 'Abu Hurairah (RA)',
+                  arabic: 'نَزَلَتْ عَلَيْهِمُ السَّكِينَةُ وَغَشِيَتْهُمُ الرَّحْمَةُ',
+                  english: 'Whenever people gather quietly to recite and reflect upon the Book of Allah, serenity descends upon them and mercy enfolds them.',
+                  isnad: ['Imam Muslim', 'Abu Bakr ibn Abi Shaybah', 'Waki‘', 'Al-A‘mash', 'Abu Hurairah (RA)'],
+                  reflection: 'Stillness with the Quran brings sakina into the room.'
+                }
+              ]
+            },
+            {
+              id: 'm-virtue', num: '45', en: 'Book of Virtue & Kindness', ar: 'كِتَابُ الْبِرِّ وَالصِّلَةِ',
+              hadiths: [
+                {
+                  id: 'm-2564', number: 2564, grade: 'Sahih',
+                  narrator: 'Abu Hurairah (RA)',
+                  arabic: 'إِنَّ اللَّهَ لَا يَنْظُرُ إِلَى صُوَرِكُمْ وَلَكِنْ يَنْظُرُ إِلَى قُلُوبِكُمْ',
+                  english: 'Allah does not judge by outward appearances or material status; He looks directly into the sincerity of your heart and the integrity of your actions.',
+                  isnad: ['Imam Muslim', 'Amr an-Naqid', 'Kathir ibn Hisham', 'Ja‘far ibn Burqan', 'Abu Hurairah (RA)'],
+                  reflection: 'Tending the unseen garden of the heart matters more than any outward display.'
+                },
+                {
+                  id: 'm-2594', number: 2594, grade: 'Sahih',
+                  narrator: 'Aisha (RA)',
+                  arabic: 'إِنَّ الرِّفْقَ لَا يَكُونُ فِي شَيْءٍ إِلَّا زَانَهُ',
+                  english: 'Gentleness never enters a matter without adorning it with grace, and whenever gentleness is removed, beauty fades with it.',
+                  isnad: ['Imam Muslim', 'Ubaydullah ibn Mu‘adh', 'Mu‘adh', 'Shu‘bah', 'Aisha (RA)'],
+                  reflection: 'Softness of approach is a quiet sign of wisdom.'
+                },
+                {
+                  id: 'm-2588', number: 2588, grade: 'Sahih',
+                  narrator: 'Abu Hurairah (RA)',
+                  arabic: 'مَا نَقَصَتْ صَدَقَةٌ مِنْ مَالٍ',
+                  english: 'Generosity never diminishes true wealth, forgiveness only raises a person in honor, and humility for Allah’s sake elevates the soul.',
+                  isnad: ['Imam Muslim', 'Yahya ibn Ayyub', 'Isma‘il ibn Ja‘far', 'Al-Ala', 'Abu Hurairah (RA)'],
+                  reflection: 'Giving and pardoning expand the spirit rather than depleting it.'
+                }
+              ]
+            },
+            {
+              id: 'm-zuhd', num: '55', en: 'Book of Contentment', ar: 'كِتَابُ الزُّهْدِ وَالرَّقَائِقِ',
+              hadiths: [
+                {
+                  id: 'm-2999', number: 2999, grade: 'Sahih',
+                  narrator: 'Suhayb ar-Rumi (RA)',
+                  arabic: 'عَجَبًا لِأَمْرِ الْمُؤْمِنِ إِنَّ أَمْرَهُ كُلَّهُ خَيْرٌ',
+                  english: 'How remarkable is the state of a believer: in times of ease they offer gratitude, and in times of trial they hold onto graceful patience—so every season becomes good for them.',
+                  isnad: ['Imam Muslim', 'Haddab ibn Khalid', 'Hammad ibn Salamah', 'Thabit', 'Suhayb (RA)'],
+                  reflection: 'Gratitude and patience are the two wings that keep the heart steady through change.'
+                },
+                {
+                  id: 'm-2963', number: 2963, grade: 'Sahih',
+                  narrator: 'Abu Hurairah (RA)',
+                  arabic: 'انْظُرُوا إِلَى مَنْ أَسْفَلَ مِنْكُمْ',
+                  english: 'Look with compassion toward those who have less than you in worldly means; it keeps the heart humble and deeply appreciative of Allah’s favors.',
+                  isnad: ['Imam Muslim', 'Qutaybah ibn Sa‘id', 'Al-Mughirah', 'Abu az-Zinad', 'Abu Hurairah (RA)'],
+                  reflection: 'Shifting our gaze from comparison to gratitude restores calm.'
+                },
+                {
+                  id: 'm-2984', number: 2984, grade: 'Sahih',
+                  narrator: 'Abdullah ibn Amr (RA)',
+                  arabic: 'قَدْ أَفْلَحَ مَنْ أَسْلَمَ وَرُزِقَ كَفَافًا',
+                  english: 'True success belongs to the one guided to faith, granted enough for their needs, and blessed with contentment in what Allah has provided.',
+                  isnad: ['Imam Muslim', 'Abu at-Tahir', 'Ibn Wahb', 'Abu Hani', 'Abdullah ibn Amr (RA)'],
+                  reflection: 'Sufficiency paired with contentment is the quietest luxury.'
+                }
+              ]
+            }
+          ]
+        },
+
+        tirmidhi: {
+          id: 'tirmidhi',
+          shortName: 'Tirmidhi',
+          fullName: "Jami' at-Tirmidhi",
+          chapters: [
+            {
+              id: 't-birr', num: '27', en: 'Chapters on Righteousness', ar: 'أَبْوَابُ الْبِرِّ وَالصِّلَةِ',
+              hadiths: [
+                {
+                  id: 't-1924', number: 1924, grade: 'Sahih',
+                  narrator: 'Abdullah ibn Amr (RA)',
+                  arabic: 'الرَّاحِمُونَ يَرْحَمُهُمُ الرَّحْمَٰنُ',
+                  english: 'Those who show mercy to others are shown mercy by the Most Merciful; extend kindness to those upon the earth, and the One above the heavens will shower mercy upon you.',
+                  isnad: ['Imam at-Tirmidhi', 'Ibn Abi Umar', 'Sufyan', 'Amr ibn Dinar', 'Abdullah ibn Amr (RA)'],
+                  reflection: 'Mercy given outward returns as serenity inward.'
+                },
+                {
+                  id: 't-1956', number: 1956, grade: 'Hasan',
+                  narrator: 'Abu Dharr al-Ghifari (RA)',
+                  arabic: 'تَبَسُّمُكَ فِي وَجْهِ أَخِيكَ لَكَ صَدَقَةٌ',
+                  english: 'A warm, sincere smile offered to another person is an act of charity, just as guiding someone who has lost their way or clearing harm from a path.',
+                  isnad: ['Imam at-Tirmidhi', 'Abbas ibn Abd al-Azim', 'Al-Nadr ibn Muhammad', 'Ikrimah', 'Abu Dharr (RA)'],
+                  reflection: 'Kindness does not require wealth; a gentle presence is already a gift.'
+                },
+                {
+                  id: 't-1987', number: 1987, grade: 'Hasan',
+                  narrator: 'Abu Dharr & Mu‘adh (RA)',
+                  arabic: 'اتَّقِ اللَّهَ حَيْثُمَا كُنْتَ، وَخَالِقِ النَّاسَ بِخُلُقٍ حَسَنٍ',
+                  english: 'Be mindful of Allah wherever you find yourself, follow any misstep with a good deed to erase it, and meet people with noble character.',
+                  isnad: ['Imam at-Tirmidhi', 'Mahmud ibn Ghaylan', 'Abu Ahmad', 'Sufyan', 'Abu Dharr (RA)'],
+                  reflection: 'Three simple anchors for a balanced life: mindfulness, renewal, and grace.'
+                }
+              ]
+            },
+            {
+              id: 't-zuhd', num: '36', en: 'Chapters on Asceticism', ar: 'أَبْوَابُ الزُّهْدِ',
+              hadiths: [
+                {
+                  id: 't-2317', number: 2317, grade: 'Hasan',
+                  narrator: 'Abu Hurairah (RA)',
+                  arabic: 'مِنْ حُسْنِ إِسْلَامِ الْمَرْءِ تَرْكُهُ مَا لَا يَعْنِيهِ',
+                  english: 'Part of the quiet beauty of a person’s faith is letting go of distractions and matters that do not concern them.',
+                  isnad: ['Imam at-Tirmidhi', 'Ahmad ibn Nasr', 'Abu Mushir', 'Isma‘il', 'Abu Hurairah (RA)'],
+                  reflection: 'Releasing unnecessary noise leaves space for what truly matters.'
+                },
+                {
+                  id: 't-2344', number: 2344, grade: 'Sahih',
+                  narrator: 'Umar ibn al-Khattab (RA)',
+                  arabic: 'لَوْ أَنَّكُمْ تَتَوَكَّلُونَ عَلَى اللَّهِ حَقَّ تَوَكُّلِهِ',
+                  english: 'If you place genuine trust in Allah, He will provide for you as He provides for the birds—who leave their nests at dawn with empty stomachs and return at dusk nourished.',
+                  isnad: ['Imam at-Tirmidhi', 'Ali ibn Sa‘id', 'Ibn al-Mubarak', 'Haywah', 'Umar ibn al-Khattab (RA)'],
+                  reflection: 'Trust in Allah combines sincere effort with a peaceful, unanxious heart.'
+                },
+                {
+                  id: 't-2346', number: 2346, grade: 'Hasan',
+                  narrator: 'Ubaydullah ibn Mihsan (RA)',
+                  arabic: 'مَنْ أَصْبَحَ مِنْكُمْ آمِنًا فِي سِرْبِهِ مُعَافًى فِي جَسَدِهِ',
+                  english: 'Whoever wakes feeling safe in their home, well in their body, and with nourishment for the day has been given the essence of the whole world.',
+                  isnad: ['Imam at-Tirmidhi', 'Suwayd ibn Nasr', 'Ibn al-Mubarak', 'Abdur-Rahman', 'Ubaydullah (RA)'],
+                  reflection: 'Peace of mind and daily provision are treasures often disguised as ordinary mornings.'
+                }
+              ]
+            },
+            {
+              id: 't-qiyamah', num: '37', en: 'Chapters on Mindfulness', ar: 'أَبْوَابُ صِفَةِ الْقِيَامَةِ',
+              hadiths: [
+                {
+                  id: 't-2516', number: 2516, grade: 'Sahih',
+                  narrator: 'Ibn Abbas (RA)',
+                  arabic: 'احْفَظِ اللَّهَ يَحْفَظْكَ، احْفَظِ اللَّهَ تَجِدْهُ تُجَاهَكَ',
+                  english: 'Guard your mindfulness of Allah and He will guard you; when you ask, ask of Allah, and when you seek help, turn to Him with steady confidence.',
+                  isnad: ['Imam at-Tirmidhi', 'Ahmad ibn Muhammad', 'Ibn al-Mubarak', 'Layth', 'Ibn Abbas (RA)'],
+                  reflection: 'Inner courage grows from knowing we are never walking alone.'
+                },
+                {
+                  id: 't-2517', number: 2517, grade: 'Hasan',
+                  narrator: 'Anas ibn Malik (RA)',
+                  arabic: 'اعْقِلْهَا وَتَوَكَّلْ',
+                  english: 'Tie your camel securely first, and then place your full trust in Allah—wisdom pairs practical care with spiritual reliance.',
+                  isnad: ['Imam at-Tirmidhi', 'Abu Hafs Amr ibn Ali', 'Yahya ibn Sa‘id', 'Al-Mughirah', 'Anas ibn Malik (RA)'],
+                  reflection: 'Thoughtful preparation and surrender to Allah complement each other.'
+                },
+                {
+                  id: 't-2459', number: 2459, grade: 'Hasan',
+                  narrator: 'Shaddad ibn Aws (RA)',
+                  arabic: 'الْكَيِّسُ مَنْ دَانَ نَفْسَهُ وَعَمِلَ لِمَا بَعْدَ الْمَوْتِ',
+                  english: 'The wise person gently holds themselves accountable and invests their days in what will endure beyond this fleeting life.',
+                  isnad: ['Imam at-Tirmidhi', 'Suwayd ibn Nasr', 'Ibn al-Mubarak', 'Abu Bakr', 'Shaddad ibn Aws (RA)'],
+                  reflection: 'Quiet self-reflection keeps our compass aligned with lasting purpose.'
+                }
+              ]
+            },
+            {
+              id: 't-dua', num: '48', en: 'Chapters on Supplication', ar: 'أَبْوَابُ الدَّعَوَاتِ',
+              hadiths: [
+                {
+                  id: 't-3371', number: 3371, grade: 'Sahih',
+                  narrator: 'An-Nu‘man ibn Bashir (RA)',
+                  arabic: 'الدُّعَاءُ هُوَ الْعِبَادَةُ',
+                  english: 'Turning to Allah in sincere supplication is the very essence of worship, expressing humble dependence and quiet hope.',
+                  isnad: ['Imam at-Tirmidhi', 'Ahmad ibn Mani‘', 'Marwan ibn Mu‘awiyah', 'Al-A‘mash', 'An-Nu‘man ibn Bashir (RA)'],
+                  reflection: 'Even a whispered prayer from an honest heart is deeply heard.'
+                },
+                {
+                  id: 't-3513', number: 3513, grade: 'Hasan',
+                  narrator: 'Aisha (RA)',
+                  arabic: 'اللَّهُمَّ إِنَّكَ عَفُوٌّ تُحِبُّ الْعَفْوَ فَاعْفُ عَنِّي',
+                  english: 'In the quietest nights of devotion, ask with simplicity: O Allah, You are Pardoning and love to pardon, so grant me Your pardon.',
+                  isnad: ['Imam at-Tirmidhi', 'Qutaybah', 'Ja‘far ibn Sulayman', 'Kahmas', 'Aisha (RA)'],
+                  reflection: 'The most luminous prayers are often the simplest.'
+                },
+                {
+                  id: 't-3522', number: 3522, grade: 'Sahih',
+                  narrator: 'Anas ibn Malik (RA)',
+                  arabic: 'يَا مُقَلِّبَ الْقُلُوبِ ثَبِّتْ قَلْبِي عَلَى دِينِكَ',
+                  english: 'A frequent whispered prayer of the Prophet was asking the Turner of hearts to keep his heart firm and steady upon faith.',
+                  isnad: ['Imam at-Tirmidhi', 'Hannad', 'Abu Mu‘awiyah', 'Al-A‘mash', 'Anas ibn Malik (RA)'],
+                  reflection: 'Steadfastness is something we ask for gently every day.'
+                }
+              ]
+            },
+            {
+              id: 't-quran', num: '45', en: 'Virtues of the Quran', ar: 'أَبْوَابُ فَضَائِلِ الْقُرْآنِ',
+              hadiths: [
+                {
+                  id: 't-2910', number: 2910, grade: 'Sahih',
+                  narrator: 'Abdullah ibn Mas‘ud (RA)',
+                  arabic: 'مَنْ قَرَأَ حَرْفًا مِنْ كِتَابِ اللَّهِ فَلَهُ بِهِ حَسَنَةٌ',
+                  english: 'Every single letter recited from the Book of Allah carries a multiplied reward, honoring even the smallest moment spent with revelation.',
+                  isnad: ['Imam at-Tirmidhi', 'Muhammad ibn Bashshar', 'Abu Bakr al-Hanafi', 'Ad-Dahhak', 'Ibn Mas‘ud (RA)'],
+                  reflection: 'No recitation is too brief to bring blessing.'
+                },
+                {
+                  id: 't-2914', number: 2914, grade: 'Hasan',
+                  narrator: 'Abdullah ibn Amr (RA)',
+                  arabic: 'اقْرَأْ وَارْتَقِ وَرَتِّلْ كَمَا كُنْتَ تُرَتِّلُ فِي الدُّنْيَا',
+                  english: 'The companion of the Quran will be invited to recite calmly and ascend with every verse, just as they recited with unhurried care in this life.',
+                  isnad: ['Imam at-Tirmidhi', 'Mahmud ibn Ghaylan', 'Abu Dawud', 'Shu‘bah', 'Abdullah ibn Amr (RA)'],
+                  reflection: 'Unhurried, mindful recitation builds a lifelong companionship.'
+                },
+                {
+                  id: 't-2890', number: 2890, grade: 'Hasan',
+                  narrator: 'Abu Hurairah (RA)',
+                  arabic: 'إِنَّ سُورَةً مِنَ الْقُرْآنِ ثَلَاثُونَ آيَةً',
+                  english: 'A thirty-verse chapter of the Quran—Surah Al-Mulk—stands as a gentle intercessor and nightly shield for the one who recites it.',
+                  isnad: ['Imam at-Tirmidhi', 'Muhammad ibn Bashshar', 'Muhammad ibn Ja‘far', 'Shu‘bah', 'Abu Hurairah (RA)'],
+                  reflection: 'Ending the evening with Al-Mulk brings calm closure to the day.'
+                }
+              ]
+            }
+          ]
+        }
+      };
+
+      /* Flatten lookup helper */
+      function findHadithById(hadithId) {
+        for (const bookKey of Object.keys(LIBRARY)) {
+          const book = LIBRARY[bookKey];
+          for (const chapter of book.chapters) {
+            const idx = chapter.hadiths.findIndex((h) => h.id === hadithId);
+            if (idx !== -1) {
+              return { book, chapter, hadith: chapter.hadiths[idx], index: idx };
+            }
+          }
+        }
+        return null;
+      }
+
+      const state = {
+        theme: 'obsidian',        // 'obsidian' | 'parchment'
+        grainOn: true,
+        activeLayer: 'home',      // 'home' | 'library' | 'reader'
+        activeNav: 0,             // 0: Home, 4: More/Library
+        activeBook: 'bukhari',    // 'bukhari' | 'muslim' | 'tirmidhi' | 'saved'
+        searchQuery: '',
+        dailyHadithId: 'b-6018',
+        dailyArabicOpen: false,
+        resumeHadithId: 'b-13',
+        currentBookId: 'bukhari',
+        currentChapterId: 'b-faith',
+        currentHadithIdx: 0,
+        readerReturnLayer: 'library',
+        readingViewMode: 0,       // 0: Arabic + English, 1: English Only, 2: Arabic Only
+        bookmarkedIds: new Set(['b-6018', 'b-13', 'm-2999', 't-1924']),
+        shareHadithId: 'b-6018',
+        shareTheme: 'obsidian',   // 'obsidian' | 'parchment'
+        shareFormat: 'folio',     // 'folio' | 'story'
+        shareShowArabic: true
+      };
+
+      const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
+
+      /* Subtle Web Audio Soft Chime for Silk Bookmark Ribbon */
+      let audioCtx = null;
+      function playSoftChime() {
+        try {
+          if (!audioCtx) {
+            const Ctx = window.AudioContext || window.webkitAudioContext;
+            if (Ctx) audioCtx = new Ctx();
+          }
+          if (!audioCtx) return;
+          if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+          const now = audioCtx.currentTime;
+          [523.25, 659.25].forEach((freq, i) => {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(freq, now + i * 0.055);
+            gain.gain.setValueAtTime(0.035, now + i * 0.055);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.055 + 0.28);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now + i * 0.055);
+            osc.stop(now + i * 0.055 + 0.30);
+          });
+        } catch (e) {}
+      }
+
+      /* Critically Damped Spring Physics for Bottom Hairline Cradle */
+      const navSpring = {
+        value: 44,
+        target: 44,
+        velocity: 0,
+        stiffness: 215,
+        damping: 2 * Math.sqrt(215)
+      };
+
+      function stepSpring(sp, dt) {
+        const force = (sp.target - sp.value) * sp.stiffness;
+        const accel = force - sp.velocity * sp.damping;
+        sp.velocity += accel * dt;
+        sp.value += sp.velocity * dt;
+        if (Math.abs(sp.target - sp.value) < 0.05 && Math.abs(sp.velocity) < 0.05) {
+          sp.value = sp.target;
+          sp.velocity = 0;
+        }
+        return sp.value;
+      }
+
+      function buildCradlePath(width, baseY, cx, dip, halfW) {
+        const lx = clamp(cx - halfW, 0, width);
+        const rx = clamp(cx + halfW, 0, width);
+        const cp = halfW * 0.48;
+        const dy = baseY + dip;
+        return `M 0 ${baseY} L ${lx.toFixed(2)} ${baseY} C ${(lx + cp).toFixed(2)} ${baseY}, ${(cx - cp * 0.72).toFixed(2)} ${dy.toFixed(2)}, ${cx.toFixed(2)} ${dy.toFixed(2)} C ${(cx + cp * 0.72).toFixed(2)} ${dy.toFixed(2)}, ${(rx - cp).toFixed(2)} ${baseY}, ${rx.toFixed(2)} ${baseY} L ${width.toFixed(2)} ${baseY}`;
+      }
+
+      function init() {
+        const byId = (id) => document.getElementById(id);
+
+        const deviceScreen = byId('deviceScreen');
+        const sanctuaryToast = byId('sanctuaryToast');
+        const homeLayer = byId('homeLayer');
+        const libraryLayer = byId('libraryLayer');
+        const readerScreen = byId('readerScreen');
+
+        const dailyRef = byId('dailyRef');
+        const dailyArabicWrap = byId('dailyArabicWrap');
+        const dailyArabicText = byId('dailyArabicText');
+        const dailyProse = byId('dailyProse');
+        const dailyNarrator = byId('dailyNarrator');
+        const toggleDailyArabicBtn = byId('toggleDailyArabicBtn');
+        const dailyBookmarkBtn = byId('dailyBookmarkBtn');
+        const dailyShareBtn = byId('dailyShareBtn');
+        const dailyExpandBtn = byId('dailyExpandBtn');
+        const browseLibraryBtn = byId('browseLibraryBtn');
+
+        const searchInput = byId('searchInput');
+        const searchClear = byId('searchClear');
+        const resumeLine = byId('resumeLine');
+        const resumeTarget = byId('resumeTarget');
+        const libraryScroll = byId('libraryScroll');
+
+        const bottomNavWrap = byId('bottomNavWrap');
+        const navItems = Array.from(document.querySelectorAll('#bottomNav .nav-item'));
+        const navCradlePath = byId('navCradlePath');
+        const navCradleGlow = byId('navCradleGlow');
+        const navGlidingDot = byId('navGlidingDot');
+
+        const readerRibbonBtn = byId('readerRibbonBtn');
+        const readerBackBtn = byId('readerBackBtn');
+        const readerBackLabel = byId('readerBackLabel');
+        const readerGradeTag = byId('readerGradeTag');
+        const readerBreadcrumb = byId('readerBreadcrumb');
+        const readerStage = byId('readerStage');
+        const matnContent = byId('matnContent');
+        const readerArabic = byId('readerArabic');
+        const readerEnglish = byId('readerEnglish');
+        const readerNarrator = byId('readerNarrator');
+        const prevHadithBtn = byId('prevHadithBtn');
+        const nextHadithBtn = byId('nextHadithBtn');
+        const viewModeBtn = byId('viewModeBtn');
+        const jumpPillBtn = byId('jumpPillBtn');
+        const readerShareBtn = byId('readerShareBtn');
+        const readerProgressFill = byId('readerProgressFill');
+
+        const chainOverlay = byId('chainOverlay');
+        const chainRefProse = byId('chainRefProse');
+        const isnadChainList = byId('isnadChainList');
+        const chainReflectionProse = byId('chainReflectionProse');
+
+        const jumpOverlay = byId('jumpOverlay');
+        const jumpOverlayTitle = byId('jumpOverlayTitle');
+        const jumpListBody = byId('jumpListBody');
+
+        const shareOverlay = byId('shareOverlay');
+        const shareFolioPreview = byId('shareFolioPreview');
+        const shareArabic = byId('shareArabic');
+        const shareEnglish = byId('shareEnglish');
+        const shareSource = byId('shareSource');
+        const saveFolioBtn = byId('saveFolioBtn');
+
+        const ribbonTickSvg = `<svg class="ribbon-tick" viewBox="0 0 8 12" fill="currentColor" aria-label="Bookmarked"><path d="M0 0h8v12L4 9.2 0 12V0z"/></svg>`;
+
+        let toastTimer = null;
+        function showToast(msg) {
+          sanctuaryToast.textContent = msg;
+          sanctuaryToast.classList.add('visible');
+          if (toastTimer) clearTimeout(toastTimer);
+          toastTimer = setTimeout(() => sanctuaryToast.classList.remove('visible'), 1600);
+        }
+
+        function syncDockJump(key) {
+          document.querySelectorAll('#dockJumpBtns .seg-btn').forEach((b) => {
+            b.classList.toggle('active', b.dataset.jump === key);
+          });
+        }
+
+        /* =====================================================================
+           LAYER NAVIGATION
+           ===================================================================== */
+        function closeAllOverlays() {
+          chainOverlay.classList.remove('open');
+          chainOverlay.setAttribute('aria-hidden', 'true');
+          jumpOverlay.classList.remove('open');
+          jumpOverlay.setAttribute('aria-hidden', 'true');
+          shareOverlay.classList.remove('open');
+          shareOverlay.setAttribute('aria-hidden', 'true');
+        }
+
+        function showHomeLayer() {
+          closeAllOverlays();
+          state.activeLayer = 'home';
+          deviceScreen.classList.remove('immersive-mode');
+          homeLayer.classList.add('active');
+          libraryLayer.classList.remove('active');
+          readerScreen.classList.remove('active');
+          readerScreen.setAttribute('aria-hidden', 'true');
+          setActiveNav(0);
+          renderDailyFolio();
+          syncDockJump('home');
+        }
+
+        function showLibraryLayer() {
+          closeAllOverlays();
+          state.activeLayer = 'library';
+          deviceScreen.classList.remove('immersive-mode');
+          homeLayer.classList.remove('active');
+          libraryLayer.classList.add('active');
+          readerScreen.classList.remove('active');
+          readerScreen.setAttribute('aria-hidden', 'true');
+          setActiveNav(4);
+          renderLibrary();
+          syncDockJump('library');
+        }
+
+        function openReader(bookId, chapterId, hadithIdx, returnLayer) {
+          closeAllOverlays();
+          state.currentBookId = bookId;
+          state.currentChapterId = chapterId;
+          state.currentHadithIdx = hadithIdx || 0;
+          state.readerReturnLayer = returnLayer || 'library';
+          state.activeLayer = 'reader';
+
+          deviceScreen.classList.add('immersive-mode');
+          readerScreen.classList.add('active');
+          readerScreen.setAttribute('aria-hidden', 'false');
+          readerBackLabel.textContent = state.readerReturnLayer === 'home' ? 'Home' : 'Library';
+
+          renderReader(null);
+          syncDockJump('reader');
+        }
+
+        /* =====================================================================
+           LAYER 1: DAILY HADITH FOLIO
+           ===================================================================== */
+        function renderDailyFolio() {
+          const found = findHadithById(state.dailyHadithId);
+          if (!found) return;
+          const { book, hadith } = found;
+          dailyRef.textContent = `${book.fullName} · ${hadith.number}`;
+          dailyArabicText.textContent = hadith.arabic;
+          dailyProse.textContent = `“${hadith.english}”`;
+          dailyNarrator.textContent = `Narrated by ${hadith.narrator}`;
+
+          const isSaved = state.bookmarkedIds.has(hadith.id);
+          dailyBookmarkBtn.classList.toggle('saved', isSaved);
+          dailyBookmarkBtn.querySelector('path').setAttribute('fill', isSaved ? 'currentColor' : 'none');
+
+          dailyArabicWrap.classList.toggle('open', state.dailyArabicOpen);
+          toggleDailyArabicBtn.textContent = state.dailyArabicOpen ? 'Hide Arabic' : 'Show Arabic';
+        }
+
+        toggleDailyArabicBtn.addEventListener('click', () => {
+          state.dailyArabicOpen = !state.dailyArabicOpen;
+          renderDailyFolio();
+        });
+
+        dailyBookmarkBtn.addEventListener('click', () => {
+          const id = state.dailyHadithId;
+          const nowSaved = !state.bookmarkedIds.has(id);
+          if (nowSaved) state.bookmarkedIds.add(id);
+          else state.bookmarkedIds.delete(id);
+          playSoftChime();
+          renderDailyFolio();
+          showToast(nowSaved ? 'Saved to Bookmarks' : 'Removed from Saved');
+        });
+
+        dailyShareBtn.addEventListener('click', () => openShareSheet(state.dailyHadithId));
+
+        dailyExpandBtn.addEventListener('click', () => {
+          const found = findHadithById(state.dailyHadithId);
+          if (found) openReader(found.book.id, found.chapter.id, found.index, 'home');
+        });
+
+        browseLibraryBtn.addEventListener('click', showLibraryLayer);
+
+        /* =====================================================================
+           LAYER 2: 3-BOOK LIBRARY INDEX
+           ===================================================================== */
+        function renderLibrary() {
+          const res = findHadithById(state.resumeHadithId);
+          if (res) {
+            resumeTarget.textContent = `${res.book.fullName} · ${res.hadith.number}`;
+          }
+
+          const q = state.searchQuery.trim().toLowerCase();
+
+          // Live search across all 3 books (chapters & individual Hadiths)
+          if (q) {
+            const results = [];
+            for (const bKey of Object.keys(LIBRARY)) {
+              const book = LIBRARY[bKey];
+              for (const ch of book.chapters) {
+                ch.hadiths.forEach((h, idx) => {
+                  const hay = `${book.fullName} ${ch.en} ${h.narrator} ${h.english} ${h.number}`.toLowerCase();
+                  if (hay.includes(q) || h.arabic.includes(q)) {
+                    results.push({ book, ch, h, idx });
+                  }
+                });
+              }
+            }
+
+            if (results.length === 0) {
+              libraryScroll.innerHTML = `<div class="empty-state">No Hadiths match “${state.searchQuery}”</div>`;
+              return;
+            }
+
+            libraryScroll.innerHTML = results.map(({ book, ch, h, idx }) => `
+              <div class="kitab-row" data-open-book="${book.id}" data-open-ch="${ch.id}" data-open-idx="${idx}">
+                <div class="kitab-left">
+                  <span class="kitab-num tabular-nums">${h.number}</span>
+                  <div class="kitab-title-block">
+                    <span class="kitab-title-line">
+                      <span class="kitab-name">${book.shortName} · ${ch.en}</span>
+                      ${state.bookmarkedIds.has(h.id) ? ribbonTickSvg : ''}
+                    </span>
+                    <span class="kitab-sub">${h.narrator} — ${h.english}</span>
+                  </div>
+                </div>
+              </div>
+            `).join('');
+
+            libraryScroll.querySelectorAll('.kitab-row').forEach((row) => {
+              row.addEventListener('click', () => {
+                openReader(row.dataset.openBook, row.dataset.openCh, Number(row.dataset.openIdx), 'library');
+              });
+            });
+            return;
+          }
+
+          // Saved Tab
+          if (state.activeBook === 'saved') {
+            const savedList = Array.from(state.bookmarkedIds).map(findHadithById).filter(Boolean);
+            if (savedList.length === 0) {
+              libraryScroll.innerHTML = `<div class="empty-state">Tap the silk ribbon on any Hadith to save it here.</div>`;
+              return;
+            }
+            libraryScroll.innerHTML = savedList.map(({ book, chapter, hadith, index }) => `
+              <div class="kitab-row" data-open-book="${book.id}" data-open-ch="${chapter.id}" data-open-idx="${index}">
+                <div class="kitab-left">
+                  <span class="kitab-num tabular-nums">${hadith.number}</span>
+                  <div class="kitab-title-block">
+                    <span class="kitab-title-line">
+                      ${ribbonTickSvg}
+                      <span class="kitab-name">${book.fullName}</span>
+                    </span>
+                    <span class="kitab-sub">${chapter.en} · ${hadith.narrator}</span>
+                  </div>
+                </div>
+                <div class="kitab-right">
+                  <span class="kitab-count">${hadith.grade}</span>
+                </div>
+              </div>
+            `).join('');
+
+            libraryScroll.querySelectorAll('.kitab-row').forEach((row) => {
+              row.addEventListener('click', () => {
+                openReader(row.dataset.openBook, row.dataset.openCh, Number(row.dataset.openIdx), 'library');
+              });
+            });
+            return;
+          }
+
+          // Chapter (Kitab) Rows for Bukhari / Muslim / Tirmidhi
+          const book = LIBRARY[state.activeBook];
+          libraryScroll.innerHTML = book.chapters.map((ch) => {
+            const hasSaved = ch.hadiths.some((h) => state.bookmarkedIds.has(h.id));
+            return `
+              <div class="kitab-row" data-book="${book.id}" data-ch="${ch.id}">
+                <div class="kitab-left">
+                  <span class="kitab-num tabular-nums">${ch.num}</span>
+                  <div class="kitab-title-block">
+                    <span class="kitab-title-line">
+                      <span class="kitab-name">${ch.en}</span>
+                      ${hasSaved ? ribbonTickSvg : ''}
+                    </span>
+                  </div>
+                </div>
+                <div class="kitab-right">
+                  <span class="kitab-arabic">${ch.ar}</span>
+                  <span class="kitab-count tabular-nums">${ch.hadiths.length}</span>
+                </div>
+              </div>
+            `;
+          }).join('');
+
+          libraryScroll.querySelectorAll('.kitab-row').forEach((row) => {
+            row.addEventListener('click', () => {
+              openReader(row.dataset.book, row.dataset.ch, 0, 'library');
+            });
+          });
+        }
+
+        searchInput.addEventListener('input', (e) => {
+          state.searchQuery = e.target.value;
+          searchClear.classList.toggle('visible', state.searchQuery.length > 0);
+          renderLibrary();
+        });
+
+        searchClear.addEventListener('click', () => {
+          state.searchQuery = '';
+          searchInput.value = '';
+          searchClear.classList.remove('visible');
+          renderLibrary();
+          searchInput.focus();
+        });
+
+        resumeLine.addEventListener('click', () => {
+          const res = findHadithById(state.resumeHadithId);
+          if (res) openReader(res.book.id, res.chapter.id, res.index, 'library');
+        });
+
+        document.querySelectorAll('#bookSwitcher .book-tab').forEach((tab) => {
+          tab.addEventListener('click', () => {
+            state.activeBook = tab.dataset.book;
+            document.querySelectorAll('#bookSwitcher .book-tab').forEach((t) => {
+              const act = t === tab;
+              t.classList.toggle('active', act);
+              t.setAttribute('aria-selected', String(act));
+            });
+            renderLibrary();
+          });
+        });
+
+        /* =====================================================================
+           LAYER 3: HADITH READING FOLIO + EDITORIAL EXPAND + JUMP
+           ===================================================================== */
+        function getActiveReaderContext() {
+          const book = LIBRARY[state.currentBookId];
+          const chapter = book.chapters.find((c) => c.id === state.currentChapterId) || book.chapters[0];
+          const hadith = chapter.hadiths[state.currentHadithIdx] || chapter.hadiths[0];
+          return { book, chapter, hadith };
+        }
+
+        function renderReader(glideDir) {
+          const { book, chapter, hadith } = getActiveReaderContext();
+          state.resumeHadithId = hadith.id;
+
+          const apply = () => {
+            readerGradeTag.textContent = hadith.grade;
+            readerBreadcrumb.textContent = `${book.fullName} · ${chapter.en} · ${hadith.number}`;
+            readerArabic.textContent = hadith.arabic;
+            readerEnglish.textContent = `“${hadith.english}”`;
+            readerNarrator.textContent = `Narrated by ${hadith.narrator}`;
+
+            readerArabic.classList.toggle('hidden', state.readingViewMode === 1);
+            readerEnglish.classList.toggle('hidden', state.readingViewMode === 2);
+
+            const isSaved = state.bookmarkedIds.has(hadith.id);
+            readerRibbonBtn.classList.toggle('saved', isSaved);
+
+            const total = chapter.hadiths.length;
+            jumpPillBtn.textContent = `${state.currentHadithIdx + 1} / ${total}`;
+            prevHadithBtn.disabled = state.currentHadithIdx <= 0;
+            nextHadithBtn.disabled = state.currentHadithIdx >= total - 1;
+            readerProgressFill.style.width = `${(((state.currentHadithIdx + 1) / total) * 100).toFixed(1)}%`;
+          };
+
+          if (glideDir) {
+            const cls = glideDir === 'next' ? 'gliding-left' : 'gliding-right';
+            matnContent.classList.add(cls);
+            setTimeout(() => {
+              apply();
+              matnContent.classList.remove(cls);
+            }, 140);
+          } else {
+            apply();
+          }
+        }
+
+        function stepHadith(delta) {
+          const { chapter } = getActiveReaderContext();
+          const nextIdx = state.currentHadithIdx + delta;
+          if (nextIdx < 0 || nextIdx >= chapter.hadiths.length) return;
+          state.currentHadithIdx = nextIdx;
+          renderReader(delta > 0 ? 'next' : 'prev');
+        }
+
+        prevHadithBtn.addEventListener('click', () => stepHadith(-1));
+        nextHadithBtn.addEventListener('click', () => stepHadith(1));
+
+        // Touch / Drag Horizontal Swipe on Reader Stage
+        let swipeStartX = 0;
+        readerStage.addEventListener('pointerdown', (e) => { swipeStartX = e.clientX; });
+        readerStage.addEventListener('pointerup', (e) => {
+          const dx = e.clientX - swipeStartX;
+          if (Math.abs(dx) > 52) stepHadith(dx < 0 ? 1 : -1);
+        });
+
+        readerBackBtn.addEventListener('click', () => {
+          if (state.readerReturnLayer === 'home') showHomeLayer();
+          else showLibraryLayer();
+        });
+
+        readerRibbonBtn.addEventListener('click', () => {
+          const { hadith } = getActiveReaderContext();
+          const nowSaved = !state.bookmarkedIds.has(hadith.id);
+          if (nowSaved) state.bookmarkedIds.add(hadith.id);
+          else state.bookmarkedIds.delete(hadith.id);
+
+          readerRibbonBtn.classList.toggle('saved', nowSaved);
+          readerRibbonBtn.classList.remove('tugging');
+          void readerRibbonBtn.offsetWidth;
+          readerRibbonBtn.classList.add('tugging');
+          playSoftChime();
+          showToast(nowSaved ? 'Saved to Bookmarks' : 'Removed from Saved');
+        });
+
+        viewModeBtn.addEventListener('click', () => {
+          state.readingViewMode = (state.readingViewMode + 1) % 3;
+          renderReader(null);
+          const labels = ['Arabic + English', 'English Only', 'Arabic Only'];
+          showToast(labels[state.readingViewMode]);
+        });
+
+        // Editorial Expand (Chain & Grading)
+        byId('openChainBtn').addEventListener('click', () => {
+          const { book, chapter, hadith } = getActiveReaderContext();
+          chainRefProse.textContent = `${book.fullName} · ${chapter.en} · Hadith ${hadith.number} · Grade: ${hadith.grade}`;
+          isnadChainList.innerHTML = hadith.isnad.map((person) => `<li>${person}</li>`).join('');
+          chainReflectionProse.textContent = hadith.reflection;
+          chainOverlay.classList.add('open');
+          chainOverlay.setAttribute('aria-hidden', 'false');
+        });
+
+        byId('closeChainBtn').addEventListener('click', () => {
+          chainOverlay.classList.remove('open');
+          chainOverlay.setAttribute('aria-hidden', 'true');
+        });
+
+        // Chapter Jump Overlay
+        jumpPillBtn.addEventListener('click', () => {
+          const { chapter } = getActiveReaderContext();
+          jumpOverlayTitle.textContent = chapter.en;
+          jumpListBody.innerHTML = chapter.hadiths.map((h, i) => `
+            <button class="jump-item ${i === state.currentHadithIdx ? 'current' : ''}" data-jidx="${i}">
+              <span class="jump-item-title">${h.english.slice(0, 76)}…</span>
+              <span class="jump-item-num tabular-nums">#${h.number}</span>
+            </button>
+          `).join('');
+
+          jumpListBody.querySelectorAll('.jump-item').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              state.currentHadithIdx = Number(btn.dataset.jidx);
+              jumpOverlay.classList.remove('open');
+              jumpOverlay.setAttribute('aria-hidden', 'true');
+              renderReader(null);
+            });
+          });
+
+          jumpOverlay.classList.add('open');
+          jumpOverlay.setAttribute('aria-hidden', 'false');
+        });
+
+        byId('closeJumpBtn').addEventListener('click', () => {
+          jumpOverlay.classList.remove('open');
+          jumpOverlay.setAttribute('aria-hidden', 'true');
+        });
+
+        readerShareBtn.addEventListener('click', () => {
+          const { hadith } = getActiveReaderContext();
+          openShareSheet(hadith.id);
+        });
+
+        /* =====================================================================
+           LAYER 4: ARCHIVAL SHARE SHEET + OFF-SCREEN HTML5 CANVAS PNG EXPORT
+           ===================================================================== */
+        function openShareSheet(hadithId) {
+          state.shareHadithId = hadithId;
+          renderSharePreview();
+          shareOverlay.classList.add('open');
+          shareOverlay.setAttribute('aria-hidden', 'false');
+          syncDockJump('share');
+        }
+
+        function renderSharePreview() {
+          const found = findHadithById(state.shareHadithId);
+          if (!found) return;
+          const { book, hadith } = found;
+
+          shareFolioPreview.setAttribute('data-share-theme', state.shareTheme);
+          shareFolioPreview.classList.toggle('format-story', state.shareFormat === 'story');
+
+          shareArabic.textContent = hadith.arabic;
+          shareArabic.classList.toggle('hidden', !state.shareShowArabic);
+          shareEnglish.textContent = `“${hadith.english}”`;
+          shareSource.textContent = `${book.fullName} · ${hadith.number}`;
+        }
+
+        byId('closeShareBtn').addEventListener('click', () => {
+          shareOverlay.classList.remove('open');
+          shareOverlay.setAttribute('aria-hidden', 'true');
+          syncDockJump(state.activeLayer);
+        });
+
+        document.querySelectorAll('#shareThemeBtns .share-opt-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.shareTheme = btn.dataset.stheme;
+            document.querySelectorAll('#shareThemeBtns .share-opt-btn').forEach((b) => b.classList.toggle('active', b === btn));
+            renderSharePreview();
+          });
+        });
+
+        document.querySelectorAll('#shareFormatBtns .share-opt-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.shareFormat = btn.dataset.sformat;
+            document.querySelectorAll('#shareFormatBtns .share-opt-btn').forEach((b) => b.classList.toggle('active', b === btn));
+            renderSharePreview();
+          });
+        });
+
+        document.querySelectorAll('#shareArabicBtns .share-opt-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.shareShowArabic = btn.dataset.sarabic === 'on';
+            document.querySelectorAll('#shareArabicBtns .share-opt-btn').forEach((b) => b.classList.toggle('active', b === btn));
+            renderSharePreview();
+          });
+        });
+
+        /* Off-screen HTML5 Canvas PNG Export */
+        function wrapCanvasText(ctx, text, maxWidth) {
+          const words = text.split(' ');
+          const lines = [];
+          let current = '';
+          for (const word of words) {
+            const test = current ? `${current} ${word}` : word;
+            if (ctx.measureText(test).width > maxWidth && current) {
+              lines.push(current);
+              current = word;
+            } else {
+              current = test;
+            }
+          }
+          if (current) lines.push(current);
+          return lines;
+        }
+
+        saveFolioBtn.addEventListener('click', () => {
+          try {
+            const found = findHadithById(state.shareHadithId);
+            if (!found) return;
+            const { book, hadith } = found;
+
+            const isStory = state.shareFormat === 'story';
+            const W = 1080;
+            const H = isStory ? 1920 : 1350;
+            const isParchment = state.shareTheme === 'parchment';
+
+            const canvas = document.createElement('canvas');
+            canvas.width = W;
+            canvas.height = H;
+            const ctx = canvas.getContext('2d');
+
+            // Background
+            ctx.fillStyle = isParchment ? '#F5F1E8' : '#0D1210';
+            ctx.fillRect(0, 0, W, H);
+
+            // Soft Ambient Sanctuary Radial Light
+            const grad = ctx.createRadialGradient(W / 2, H * 0.42, 40, W / 2, H * 0.42, W * 0.58);
+            grad.addColorStop(0, isParchment ? 'rgba(255,252,244,0.85)' : 'rgba(201,169,110,0.12)');
+            grad.addColorStop(1, 'rgba(0,0,0,0)');
+            ctx.fillStyle = grad;
+            ctx.fillRect(0, 0, W, H);
+
+            // Subtle Archival Paper/Stone Grain on Exported PNG
+            ctx.fillStyle = isParchment ? 'rgba(28,26,23,0.018)' : 'rgba(242,236,225,0.020)';
+            for (let i = 0; i < 4200; i++) {
+              const gx = Math.random() * W;
+              const gy = Math.random() * H;
+              ctx.fillRect(gx, gy, 2, 2);
+            }
+
+            // 0.75px-style Perimeter Mihrab Arch Frame
+            const pad = 54;
+            const gold = isParchment ? '#9E7B3B' : '#C9A96E';
+            ctx.strokeStyle = gold;
+            ctx.lineWidth = 2.2;
+            ctx.beginPath();
+            ctx.moveTo(W / 2, pad);
+            ctx.quadraticCurveTo(W * 0.35, pad + 32, pad + 110, pad + 72);
+            ctx.quadraticCurveTo(pad, pad + 102, pad, pad + 210);
+            ctx.lineTo(pad, H - pad - 36);
+            ctx.quadraticCurveTo(pad, H - pad, pad + 36, H - pad);
+            ctx.lineTo(W - pad - 36, H - pad);
+            ctx.quadraticCurveTo(W - pad, H - pad, W - pad, H - pad - 36);
+            ctx.lineTo(W - pad, pad + 210);
+            ctx.quadraticCurveTo(W - pad, pad + 102, W - pad - 110, pad + 72);
+            ctx.quadraticCurveTo(W * 0.65, pad + 32, W / 2, pad);
+            ctx.closePath();
+            ctx.stroke();
+
+            // Typography
+            ctx.textAlign = 'center';
+            ctx.fillStyle = isParchment ? '#1C1A17' : '#F2ECE1';
+            const maxTextW = W - 240;
+            let cursorY = H * 0.40;
+
+            if (state.shareShowArabic) {
+              ctx.font = '400 54px Amiri, Georgia, serif';
+              ctx.direction = 'rtl';
+              const arLines = wrapCanvasText(ctx, hadith.arabic, maxTextW);
+              cursorY -= (arLines.length * 46);
+              for (const line of arLines) {
+                ctx.fillText(line, W / 2, cursorY);
+                cursorY += 86;
+              }
+              cursorY += 36;
+            }
+
+            ctx.direction = 'ltr';
+            ctx.font = '400 40px Newsreader, Georgia, serif';
+            const enLines = wrapCanvasText(ctx, `“${hadith.english}”`, maxTextW);
+            for (const line of enLines) {
+              ctx.fillText(line, W / 2, cursorY);
+              cursorY += 64;
+            }
+
+            // Source
+            ctx.fillStyle = gold;
+            ctx.font = '600 24px "DM Sans", sans-serif';
+            ctx.fillText(`${book.fullName.toUpperCase()}  ·  ${hadith.number}`, W / 2, cursorY + 54);
+
+            // Colophon: Minimalist Geometric Mihrab + Diamond Emblem beside "BARAKAH"
+            const colY = H - pad - 42;
+            const wordmark = 'B A R A K A H';
+            ctx.font = '600 20px "DM Sans", sans-serif';
+            const wordW = ctx.measureText(wordmark).width;
+            const logoSize = 26;
+            const logoGap = 14;
+            const totalColW = logoSize + logoGap + wordW;
+            const startX = (W - totalColW) / 2;
+
+            // Draw crisp pointed Mihrab arch + centered diamond emblem
+            ctx.save();
+            ctx.translate(startX, colY - 19);
+            ctx.strokeStyle = gold;
+            ctx.lineWidth = 1.9;
+            ctx.lineJoin = 'round';
+            ctx.beginPath();
+            ctx.moveTo(13, 2);
+            ctx.bezierCurveTo(8.4, 4.4, 4.8, 8.2, 4.8, 13.6);
+            ctx.lineTo(4.8, 24);
+            ctx.lineTo(21.2, 24);
+            ctx.lineTo(21.2, 13.6);
+            ctx.bezierCurveTo(21.2, 8.2, 17.6, 4.4, 13, 2);
+            ctx.closePath();
+            ctx.stroke();
+
+            ctx.fillStyle = gold;
+            ctx.beginPath();
+            ctx.moveTo(13, 9.6);
+            ctx.lineTo(15.4, 13.6);
+            ctx.lineTo(13, 17.6);
+            ctx.lineTo(10.6, 13.6);
+            ctx.closePath();
+            ctx.fill();
+            ctx.restore();
+
+            // Draw wordmark beside emblem
+            ctx.textAlign = 'left';
+            ctx.fillStyle = isParchment ? 'rgba(28,26,23,0.56)' : 'rgba(242,236,225,0.56)';
+            ctx.fillText(wordmark, startX + logoSize + logoGap, colY);
+            ctx.textAlign = 'center';
+
+            const link = document.createElement('a');
+            link.download = `barakah-hadith-${hadith.number}.png`;
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+            showToast('Archival Folio saved as PNG');
+          } catch (err) {
+            showToast('Folio preview ready');
+          }
+        });
+
+        /* =====================================================================
+           5-TAB BOTTOM NAVIGATION BAR (EXCLUSIVE HAIRLINE CRADLE)
+           ===================================================================== */
+        function getNavCenterX(idx) {
+          const cr = bottomNavWrap.getBoundingClientRect();
+          const er = navItems[idx].getBoundingClientRect();
+          return (er.left - cr.left) + er.width * 0.5;
+        }
+
+        function setActiveNav(idx, snap) {
+          state.activeNav = idx;
+          navItems.forEach((b, i) => b.classList.toggle('active', i === idx));
+          const x = getNavCenterX(idx);
+          navSpring.target = x;
+          if (snap) { navSpring.value = x; navSpring.velocity = 0; }
+        }
+
+        navItems.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const idx = Number(btn.dataset.nav);
+            if (idx === 0) showHomeLayer();
+            else if (idx === 4) showLibraryLayer();
+            else setActiveNav(idx, false);
+          });
+        });
+
+        window.addEventListener('resize', () => setActiveNav(state.activeNav, true));
+
+        /* =====================================================================
+           EXTERNAL STUDIO CONTROLS DOCK
+           ===================================================================== */
+        document.querySelectorAll('#dockThemeBtns .seg-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const t = btn.dataset.theme;
+            state.theme = t;
+            deviceScreen.setAttribute('data-theme', t);
+            byId('dockThemeLabel').textContent = t === 'obsidian' ? 'Obsidian-Forest' : 'Warm Parchment';
+            document.querySelectorAll('#dockThemeBtns .seg-btn').forEach((b) => b.classList.toggle('active', b === btn));
+          });
+        });
+
+        document.querySelectorAll('#dockJumpBtns .seg-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const target = btn.dataset.jump;
+            if (target === 'home') showHomeLayer();
+            else if (target === 'library') showLibraryLayer();
+            else if (target === 'reader') openReader(state.currentBookId, state.currentChapterId, state.currentHadithIdx, 'library');
+            else if (target === 'share') {
+              const id = state.activeLayer === 'reader' ? getActiveReaderContext().hadith.id : state.dailyHadithId;
+              openShareSheet(id);
+            }
+          });
+        });
+
+        byId('swGrain').addEventListener('click', (e) => {
+          state.grainOn = !state.grainOn;
+          e.currentTarget.classList.toggle('on', state.grainOn);
+          deviceScreen.classList.toggle('grain-off', !state.grainOn);
+        });
+
+        /* 60fps Bottom Hairline Cradle Loop */
+        let lastFrame = performance.now();
+        function animate(now) {
+          const dt = Math.min((now - lastFrame) / 1000, 0.05);
+          lastFrame = now;
+
+          const nx = stepSpring(navSpring, dt);
+          const navW = bottomNavWrap.clientWidth || 372;
+          navCradlePath.setAttribute('d', buildCradlePath(navW, 10, nx, 7, 32));
+          navCradleGlow.style.transform = `translate3d(${nx.toFixed(2)}px, 0, 0)`;
+          navGlidingDot.style.transform = `translate3d(${nx.toFixed(2)}px, 0, 0)`;
+
+          requestAnimationFrame(animate);
+        }
+
+        // Initial Boot
+        renderDailyFolio();
+        renderLibrary();
+        setActiveNav(0, true);
+        requestAnimationFrame(animate);
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+      } else {
+        init();
+      }
+    })();
+  </script>
+</body>
+</html>
