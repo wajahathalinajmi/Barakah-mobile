@@ -1,17 +1,13 @@
 name: Gate 01 emulator screenshots
 on:
-  push:
-    branches: [codex/barakah-phase-1-gate-01, codex/gate01-emulator-recapture]
   workflow_dispatch:
 permissions:
   contents: read
-  actions: read
 concurrency:
   group: gate01-emulator-${{ github.ref }}
   cancel-in-progress: true
 jobs:
   build:
-    if: github.ref_name != 'codex/gate01-emulator-recapture'
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     env:
@@ -80,27 +76,17 @@ jobs:
           retention-days: 7
   capture:
     needs: build
-    if: ${{ !cancelled() && (needs.build.result == 'success' || github.ref_name == 'codex/gate01-emulator-recapture') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 40
     env:
       TZ: UTC
-      GATE01_APK_SOURCE_SHA: ${{ github.ref_name == 'codex/gate01-emulator-recapture' && '4459ac740a3557dccbff791463356ca2e8c0d2de' || github.sha }}
+      GATE01_APK_SOURCE_SHA: ${{ github.sha }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
-        if: github.ref_name != 'codex/gate01-emulator-recapture'
         with:
           name: gate01-emulator-fixture-internal
           path: android/app/build/outputs/apk/release
-      - name: Download previously built emulator fixture
-        if: github.ref_name == 'codex/gate01-emulator-recapture'
-        uses: actions/download-artifact@v4
-        with:
-          name: gate01-emulator-fixture-internal
-          path: android/app/build/outputs/apk/release
-          github-token: ${{ github.token }}
-          run-id: 49070829628
       - name: Select emulator acceleration
         id: acceleration
         run: |
