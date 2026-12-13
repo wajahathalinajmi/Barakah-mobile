@@ -6,4 +6,4 @@ Download **gate01-emulator-evidence** from the relevant Actions run. It includes
 
 Visual approval is pending. When the owner approves a matched set, record the reviewer, date and source revision. Place the originals and the candidate manifest under `emulator-baseline/` in this directory, renaming the manifest to `manifest.json`. Subsequent runs compare all listed cases at exact decoded RGBA equality through [visual-qa.py](../../../scripts/visual-qa.py), saving side-by-side, overlay and diff PNGs. Emulator revision changes or missing captures require diagnosis and review. Keep raw originals and the run link when reviewing intended changes.
 
-Emulator captures complement the physical Wi-Fi milestone checks for haptics, touch feel, real-device rendering, TalkBack and timing. See the [device matrix](../phase-0/12_DEVICE_TEST_MATRIX.md).
+Emulator captures complement the physical Wi-Fi milestone checks for haptics, touch feel, real-device rendering, TalkBack and timing. See the [canonical design specification](../DESIGN.md).

@@ -5,7 +5,7 @@ import Animated, {
   useAnimatedStyle, useSharedValue, withSequence, withTiming,
 } from 'react-native-reanimated';
 import { useReducedMotion } from '@/components/ScrollTools';
-import { useSanctuaryTheme } from './material';
+import { sanctuaryStroke, useSanctuaryTheme } from './material';
 import { editorialEase } from './motion';
 
 const swallowtail = 'M 0.5 0 L 13.5 0 L 13.5 76 L 7 66 L 0.5 76 Z';
@@ -41,11 +41,11 @@ export function SilkBookmarkRibbon({ saved, onToggle }: { saved: boolean; onTogg
         width: 15, height: 70, viewBox: '0 0 14 78', preserveAspectRatio: 'none', 'aria-hidden': true,
       }, React.createElement('path', {
         d: swallowtail, fill: saved ? theme.gold : theme.ribbon,
-        stroke: saved ? theme.gold : theme.action, strokeWidth: 0.8,
+        stroke: saved ? theme.gold : theme.action, strokeWidth: sanctuaryStroke,
       })) : <Canvas style={{ width: 15, height: 70 }}>
         <Group transform={[{ scaleX: 15 / 14 }, { scaleY: 70 / 78 }]}>
           <Path path={swallowtail} color={saved ? theme.gold : theme.ribbon} />
-          <Path path={swallowtail} color={saved ? theme.gold : theme.action} style="stroke" strokeWidth={0.8} />
+          <Path path={swallowtail} color={saved ? theme.gold : theme.action} style="stroke" strokeWidth={sanctuaryStroke} />
         </Group>
       </Canvas>}
     </Animated.View>

@@ -21,7 +21,7 @@ export function BottomPanel({ state, emitter, navigateToTab, insets }: BottomTab
     ? 'more' : destinations.some(tab => tab.id === route?.name) ? route.name : 'more';
   if (route?.name === 'listen') return null;
 
-  return <HairlineCradle selected={selected} insets={insets} tabs={destinations.map(tab => {
+  return <HairlineCradle refined selected={selected} insets={insets} tabs={destinations.map(tab => {
     const key = state.routes.find(candidate => candidate.name === tab.id)?.key;
     return {
       ...tab,
