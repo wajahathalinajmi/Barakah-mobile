@@ -1,5 +1,7 @@
 """Drive the isolated Gate 01 APK through its on-screen controls and capture review PNGs."""
+import hashlib
 import json
+import os
 import re
 import subprocess
 import sys
@@ -43,7 +45,7 @@ class EmulatorReview:
         return {
             "profile": "api35-google_apis-x86_64-1080x1920-d480",
             "fingerprint": self.adb("shell", "getprop", "ro.build.fingerprint").decode().strip(),
-            "emulator_version": subprocess.check_output(["emulator", "-version"], text=True, stderr=subprocess.STDOUT)
+            "emulator_version": subprocess.check_output([Path(os.environ["ANDROID_HOME"]) / "emulator/emulator", "-version"], text=True, stderr=subprocess.STDOUT)
             .splitlines()[0].strip(),
             "locale": self.adb("shell", "getprop", "persist.sys.locale").decode().strip(),
             "font_scale": "1.0",
@@ -54,7 +56,10 @@ class EmulatorReview:
         last_error = None
         while time.monotonic() < deadline:
             try:
-                self.adb("shell", "uiautomator", "dump", UI_DUMP)
+                dump = self.adb("shell", "uiautomator", "dump", UI_DUMP)
+                if b"dumped to" not in dump:
+                    time.sleep(0.35)
+                    continue
                 xml = self.adb("shell", "cat", UI_DUMP)
                 self.output.joinpath("latest-window.xml").write_bytes(xml)
                 for node in ET.fromstring(xml).iter("node"):
@@ -127,8 +132,11 @@ class EmulatorReview:
             raise RuntimeError("Current screenshot cases differ from the approved baseline manifest.")
         changed = []
         for case in self.cases:
+            reference = BASELINE / f"{case}.png"
+            if hashlib.sha256(reference.read_bytes()).hexdigest() != approved["png_sha256"][case]:
+                raise RuntimeError(f"Approved reference checksum differs for {case}")
             result = subprocess.run([
-                sys.executable, COMPARATOR, "compare", BASELINE / f"{case}.png",
+                sys.executable, COMPARATOR, "compare", reference,
                 self.originals / f"{case}.png", self.output / "diffs" / case,
             ], check=False, timeout=60)
             if result.returncode == 1:
@@ -148,6 +156,9 @@ class EmulatorReview:
         self.theme("dark")
         self.output.joinpath("candidate-manifest.json").write_text(json.dumps({
             "profile": metadata, "cases": self.cases,
+            "source": os.environ.get("GITHUB_SHA"),
+            "png_sha256": {case: hashlib.sha256((self.originals / f"{case}.png").read_bytes()).hexdigest()
+                           for case in self.cases},
         }, indent=2) + "\n")
         print(self.verify(metadata), flush=True)
 
