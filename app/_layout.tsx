@@ -1,8 +1,7 @@
 import 'react-native-gesture-handler';
 import React from 'react';
-import Constants from 'expo-constants';
 import { useFonts } from 'expo-font';
-import { ActivityIndicator, Alert, Platform, Pressable, Text, View } from 'react-native';
+import { ActivityIndicator, Alert, Pressable, Text, View } from 'react-native';
 import { useReducedMotion } from '@/components/ScrollTools';
 import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
@@ -10,11 +9,6 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { AppProvider, useApp } from '@/state/AppProvider';
 import { useColors } from '@/components/ui';
 import { sanctuaryFonts, useSanctuaryTheme } from '@/features/sanctuary/material';
-
-function isGate01EmulatorBuild() {
-  return Platform.OS === 'android' && process.env.EXPO_PUBLIC_GATE01_EMULATOR === '1'
-    && Constants.expoConfig?.android?.package === 'com.barakah.spiritualtracker.gate01emu';
-}
 
 export function AppShell() {
   const reduceMotion=useReducedMotion(); const c = useColors(); const { session, loading, syncError, signOut } = useApp();
@@ -36,10 +30,6 @@ function FontGate() {
   const [fontsReady,fontError]=useFonts({AppBody:require('../assets/fonts/DMSans.ttf'),AppHeading:require('../assets/fonts/Manrope.ttf'),...sanctuaryFonts});
   const theme = useSanctuaryTheme();
   if(!fontsReady&&!fontError)return <View style={{flex:1,backgroundColor:theme.background,justifyContent:'center'}}><ActivityIndicator accessibilityLabel="Preparing Barakah" color={theme.gold}/></View>;
-  if (isGate01EmulatorBuild()) {
-    const { SanctuaryPreview } = require('@/features/sanctuary/SanctuaryPreview') as typeof import('@/features/sanctuary/SanctuaryPreview');
-    return <SanctuaryPreview initialPaper="light" showControls />;
-  }
   return <AppShell />;
 }
 

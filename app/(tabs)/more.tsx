@@ -15,10 +15,6 @@ export default function More() {
     ...(__DEV__ ? [
       ['Component playground', () => router.push('/sanctuary-evidence')],
     ] as const : []),
-    ...(process.env.EXPO_PUBLIC_SANCTUARY_EVIDENCE === '1' ? [
-      ['Gate 01 preview · light', () => router.push({ pathname: '/sanctuary-evidence', params: { paper: 'light' } })],
-      ['Gate 01 preview · dark', () => router.push({ pathname: '/sanctuary-evidence', params: { paper: 'dark' } })],
-    ] as const : []),
   ] as const;
 
   return <ArchivalSurface>
