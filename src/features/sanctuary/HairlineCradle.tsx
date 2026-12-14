@@ -14,6 +14,9 @@ export type CradleTab = {
 
 const glowRadius = 33 * Math.SQRT2;
 const glowScaleY = (40 * 0.58) / 33;
+const quranIconSize = 20;
+const quranGlowRadius = 24;
+const quranGlowHeight = 12;
 
 function cradlePath(width: number, x: number, kind: 'full' | 'rail' | 'accent' = 'full') {
   'worklet';
@@ -28,8 +31,8 @@ function cradlePath(width: number, x: number, kind: 'full' | 'rail' | 'accent' =
   return `${start} ${dip} ${end}`;
 }
 
-function Tab({ tab, active, reduced, quiet, mutedIcon }: {
-  tab: CradleTab; active: boolean; reduced: boolean; quiet: boolean; mutedIcon?: string;
+function Tab({ tab, active, reduced, quiet, mutedIcon, iconGlow }: {
+  tab: CradleTab; active: boolean; reduced: boolean; quiet: boolean; mutedIcon?: string; iconGlow?: string[];
 }) {
   const theme = useSanctuaryTheme();
   const lift = useSharedValue(0);
@@ -42,7 +45,21 @@ function Tab({ tab, active, reduced, quiet, mutedIcon }: {
     accessibilityState={{ selected: active }} onPress={tab.press} onLongPress={tab.longPress}
     style={{ flex: 1, minWidth: 48, minHeight: 48, alignItems: 'center', justifyContent: 'center', gap: 4,
       paddingHorizontal: 2 }}>
-    <Animated.View style={motion}><VectorIcon name={tab.icon} color={active ? color : mutedIcon ?? color} /></Animated.View>
+    <Animated.View style={motion}>
+      {iconGlow && <View pointerEvents="none" importantForAccessibility="no-hide-descendants" style={styles.iconGlow}>
+        {/* Ref: .nav-cradle-glow. Center the falloff on the Quran glyph and follow its existing lift. */}
+        {Platform.OS === 'web'
+          ? <View style={{ flex: 1, backgroundImage: `radial-gradient(ellipse closest-side, ${iconGlow[0]}, ${iconGlow[1]})` }} />
+          : <Canvas style={StyleSheet.absoluteFill}>
+            <Group transform={[{ scaleY: quranGlowHeight / quranGlowRadius }]}>
+              <Circle cx={quranGlowRadius} cy={quranGlowRadius} r={quranGlowRadius}>
+                <RadialGradient c={vec(quranGlowRadius, quranGlowRadius)} r={quranGlowRadius} colors={iconGlow} />
+              </Circle>
+            </Group>
+          </Canvas>}
+      </View>}
+      <VectorIcon name={tab.icon} color={active ? color : mutedIcon ?? color} />
+    </Animated.View>
     <Text style={[
       typography.ui, { color, fontSize: quiet ? 10 : 13, lineHeight: quiet ? 13 : 18, letterSpacing: quiet ? 0.2 : 0,
         textAlign: 'center', fontWeight: active ? '500' : '400' },
@@ -94,14 +111,14 @@ export function HairlineCradle({ tabs, selected, insets, quietIndex = false }: {
       }),
       React.createElement('circle', { cx: target, cy: dotY, r: 1.75, fill: gold }))
       : <Canvas style={StyleSheet.absoluteFill}>
-        <Group transform={glowPosition}>
+        {!quietIndex && <Group transform={glowPosition}>
           <Group transform={[{ translateY: 4 }, { scaleY: glowScaleY }]}>
             <Rect x={0} y={0} width={66} height={40 / glowScaleY}>
               <RadialGradient c={vec(33, 40 * 0.42 / glowScaleY)} r={glowRadius}
                 colors={[theme.goldGlow, 'transparent']} positions={[0, 0.72]} />
             </Rect>
           </Group>
-        </Group>
+        </Group>}
         <Path path={path} color={railColor} strokeWidth={sanctuaryStroke} style="stroke" />
         {activeCradle && <Path path={accent} color={gold} strokeWidth={0.75} style="stroke" />}
         <Circle cx={x} cy={dotY} r={1.75} color={gold} />
@@ -109,7 +126,15 @@ export function HairlineCradle({ tabs, selected, insets, quietIndex = false }: {
     </View>}
     <View accessibilityRole="tablist" style={{ flexDirection: 'row', alignItems: 'stretch',
       paddingTop: 16, paddingBottom: bottomPadding, paddingLeft: left, paddingRight: right }}>
-      {tabs.map(tab => <Tab key={tab.id} tab={tab} active={tab.id === selected} reduced={reduced} quiet={quietIndex} mutedIcon={paper?.inkMuted} />)}
+      {tabs.map(tab => <Tab key={tab.id} tab={tab} active={tab.id === selected} reduced={reduced} quiet={quietIndex}
+        mutedIcon={paper?.inkMuted} iconGlow={activeCradle && tab.id === selected ? paper?.tabGlow : undefined} />)}
     </View>
   </View>;
 }
+
+const styles = StyleSheet.create({
+  iconGlow: {
+    position: 'absolute', top: quranIconSize / 2 - quranGlowHeight, left: quranIconSize / 2 - quranGlowRadius,
+    width: quranGlowRadius * 2, height: quranGlowHeight * 2,
+  },
+});

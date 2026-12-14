@@ -7,7 +7,8 @@ export const quietIndexTokens = {
     arabic: 'rgba(243,239,230,0.82)',
     gold: '#D4AF6A',
     hairline: 'rgba(243,239,230,0.12)',
-    ambient: ['rgba(212,175,106,0.028)', 'rgba(212,175,106,0)'],
+    ambient: ['rgba(117,92,39,0.08)', 'rgba(117,92,39,0)'],
+    tabGlow: ['rgba(212,175,106,0.12)', 'rgba(212,175,106,0)'],
     grainOpacity: 0.014,
   },
   light: {
@@ -17,7 +18,8 @@ export const quietIndexTokens = {
     arabic: 'rgba(28,25,21,0.82)',
     gold: '#A67C37',
     hairline: 'rgba(28,25,21,0.12)',
-    ambient: ['rgba(255,238,194,0.035)', 'rgba(255,238,194,0)'],
+    ambient: ['rgba(255,229,176,0.07)', 'rgba(255,229,176,0)'],
+    tabGlow: ['rgba(166,124,55,0.09)', 'rgba(166,124,55,0)'],
     grainOpacity: 0.025,
   },
 };

@@ -49,6 +49,7 @@ export function QuietSurahIndex({
   const [query, setQuery] = useState('');
   const [focused, setFocused] = useState(false);
   const list = useRef<FlatList<IndexRow>>(null);
+  const [listCenterY, setListCenterY] = useState<number>();
   const input = useRef<React.ComponentRef<typeof TextInput>>(null);
   const byNumber = useMemo(() => new Map(chapters.map(chapter => [chapter.number, chapter])), [chapters]);
   const savedSurahs = useMemo(() => new Set(bookmarks.map(bookmark => bookmark.surahId)), [bookmarks]);
@@ -87,7 +88,7 @@ export function QuietSurahIndex({
     list.current?.scrollToOffset({ offset: 0, animated: false });
   }
 
-  return <ArchivalSurface paper={paper} grain={82}>
+  return <ArchivalSurface paper={paper} grain={82} ambientCenterY={listCenterY}>
     <SafeAreaView edges={['top', 'left', 'right']} style={{ flex: 1 }} testID="quiet-surah-index">
       <View style={{ paddingHorizontal: 24, paddingTop: Math.max(10, 54 - insets.top) }}>
         {/* ref: .page-title, x24 y54, Newsreader 28/33.6/-0.28 */}
@@ -142,6 +143,9 @@ export function QuietSurahIndex({
         <Text accessibilityLiveRegion="polite" style={[typography.ui, { color: theme.error }]}>{error}{onRetry ? ' Try again' : ''}</Text>
       </Pressable>}
       <FlatList ref={list} data={rows} keyExtractor={item => item.key} keyboardShouldPersistTaps="handled"
+        onLayout={({ nativeEvent: { layout } }) => {
+          if (layout.height > 0) setListCenterY(layout.y + layout.height / 2);
+        }}
         showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingLeft: 24, paddingRight: 28, paddingBottom: 34 }}
         ListEmptyComponent={view === 'Surah' && loading
           ? <ActivityIndicator color={theme.action} accessibilityLabel="Loading Surahs" />
