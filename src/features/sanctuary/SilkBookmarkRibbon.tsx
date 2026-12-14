@@ -6,16 +6,17 @@ import Animated, {
 } from 'react-native-reanimated';
 import { useReducedMotion } from '@/components/ScrollTools';
 import { sanctuaryStroke, useSanctuaryTheme } from './material';
+import { silkAccent } from '@/theme/sanctuaryTokens';
 import { editorialEase } from './motion';
 
 const swallowtail = 'M 0.5 0 L 13.5 0 L 13.5 76 L 7 66 L 0.5 76 Z';
-const silk = ['#E5C98B', '#C9A45C', '#8A6A2F', '#C9A45C'];
-const idleSilk = ['#E5C98B44', '#C9A45C38', '#8A6A2F48', '#C9A45C30'];
-const silkStops = [0, 0.32, 0.78, 1];
 const indexTick = 'M0 0h8v12L4 9.2 0 12V0z';
 export function SilkBookmarkRibbon({ saved, onToggle, metallic = false }: { saved: boolean; onToggle: () => void; metallic?: boolean }) {
   const theme = useSanctuaryTheme();
-  const dye = saved ? silk : idleSilk;
+  const dye = [silkAccent.highlight, theme.goldPrimary, silkAccent.bronze, theme.goldPrimary];
+  const silkStops = [...silkAccent.stops];
+  const hasMetal = metallic && saved;
+  const stroke = saved ? theme.goldPrimary : theme.ribbonEdge;
   const reduced = useReducedMotion();
   const height = useSharedValue(saved ? 70 : 56);
 
@@ -43,19 +44,19 @@ export function SilkBookmarkRibbon({ saved, onToggle, metallic = false }: { save
     <Animated.View pointerEvents="none" style={[{ transformOrigin: 'top center' }, motion]}>
       {Platform.OS === 'web' ? React.createElement('svg', {
         width: 15, height: 70, viewBox: '0 0 14 78', preserveAspectRatio: 'none', 'aria-hidden': true,
-      }, metallic && React.createElement('defs', null, React.createElement('linearGradient', {
+      }, hasMetal && React.createElement('defs', null, React.createElement('linearGradient', {
         id: 'reader-silk', x1: '0%', y1: '0%', x2: '100%', y2: '100%',
       }, ...dye.map((color, index) => React.createElement('stop', {
         key: index, offset: silkStops[index], stopColor: color,
       })))), React.createElement('path', {
-        d: swallowtail, fill: metallic ? 'url(#reader-silk)' : saved ? theme.gold : theme.ribbon,
-        stroke: saved ? theme.gold : theme.action, strokeWidth: sanctuaryStroke,
+        d: swallowtail, fill: hasMetal ? 'url(#reader-silk)' : saved ? theme.goldPrimary : theme.ribbon,
+        stroke, strokeWidth: sanctuaryStroke,
       })) : <Canvas style={{ width: 15, height: 70 }}>
         <Group transform={[{ scaleX: 15 / 14 }, { scaleY: 70 / 78 }]}>
           <Path path={swallowtail} color={saved ? theme.gold : theme.ribbon}>
-            {metallic && <LinearGradient start={vec(0, 0)} end={vec(22, 76)} colors={dye} positions={silkStops} />}
+            {hasMetal && <LinearGradient start={vec(0, 0)} end={vec(22, 76)} colors={dye} positions={silkStops} />}
           </Path>
-          <Path path={swallowtail} color={saved ? theme.gold : theme.action} style="stroke" strokeWidth={sanctuaryStroke} />
+          <Path path={swallowtail} color={stroke} style="stroke" strokeWidth={sanctuaryStroke} />
         </Group>
       </Canvas>}
     </Animated.View>

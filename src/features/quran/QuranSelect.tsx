@@ -1,7 +1,7 @@
 import {useReducedMotion} from '@/components/ScrollTools';
 import React, { useRef, useState } from 'react';
 import { FlatList, Modal, Pressable, Text, useWindowDimensions, View } from 'react-native';
-import { sanctuaryStroke } from '@/features/sanctuary/material';
+import { sanctuaryStroke, typography } from '@/features/sanctuary/material';
 import { useQuranColors as useColors } from './useQuranColors';
 
 export function QuranSelect({ label, value, options, onChange, compact = false }: {
@@ -24,13 +24,13 @@ export function QuranSelect({ label, value, options, onChange, compact = false }
   return <>
     <View ref={anchor} collapsable={false}>
       <Pressable accessibilityRole="combobox" accessibilityLabel={label} accessibilityValue={{ text: selected?.label ?? value }} accessibilityState={{ expanded: !!position }} onPress={open} style={{ minHeight: 48, minWidth: 48, paddingHorizontal: compact ? 4 : 10, borderBottomWidth: sanctuaryStroke, borderColor: c.line, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12 }}>
-        <Text style={{ color: c.text, fontFamily: 'QuranBody', fontSize: 11, flexShrink: 1 }}>{selected?.label ?? value}</Text><Text style={{ color: c.muted, fontSize: 12 }}>⌄</Text>
+        <Text style={{ color: c.text, fontFamily: typography.ui.fontFamily, fontSize: 11, flexShrink: 1 }}>{selected?.label ?? value}</Text><Text style={{ color: c.muted, fontSize: 12 }}>⌄</Text>
       </Pressable>
     </View>
     <Modal transparent visible={!!position} animationType={reduceMotion?'none':'fade'} onRequestClose={() => setPosition(null)} statusBarTranslucent>
       <Pressable accessibilityLabel={`Close ${label} options`} onPress={() => setPosition(null)} style={{ flex: 1 }}>
         {position && <View style={{ position: 'absolute', left: position.x, top: position.y, width: position.width, maxHeight: position.height, paddingVertical: 5, borderTopWidth: sanctuaryStroke, borderBottomWidth: sanctuaryStroke, borderColor: c.line, backgroundColor: c.panel }}>
-          <FlatList<{ value: string; label: string }> data={options} keyExtractor={(item) => item.value} initialNumToRender={12} getItemLayout={compact ? (_, index) => ({ length: rowHeight, offset: rowHeight * index, index }) : undefined} initialScrollIndex={compact ? Math.max(0, options.findIndex(item => item.value === value)) : undefined} renderItem={({ item }: { item: { value: string; label: string } }) => <Pressable accessibilityRole="menuitem" accessibilityState={{ selected: item.value === value }} onPress={() => { onChange(item.value); setPosition(null); }} style={{ height: compact ? rowHeight : undefined, minHeight: rowHeight, minWidth: 48, paddingHorizontal: 10, borderBottomWidth: sanctuaryStroke, borderColor: c.line, justifyContent: 'center' }}><Text style={{ color: item.value === value ? c.accent : c.text, fontFamily: 'QuranBody', fontSize: 13 }}>{item.value === value ? '✓  ' : ''}{item.label}</Text></Pressable>} />
+          <FlatList<{ value: string; label: string }> data={options} keyExtractor={(item) => item.value} initialNumToRender={12} getItemLayout={compact ? (_, index) => ({ length: rowHeight, offset: rowHeight * index, index }) : undefined} initialScrollIndex={compact ? Math.max(0, options.findIndex(item => item.value === value)) : undefined} renderItem={({ item }: { item: { value: string; label: string } }) => <Pressable accessibilityRole="menuitem" accessibilityState={{ selected: item.value === value }} onPress={() => { onChange(item.value); setPosition(null); }} style={{ height: compact ? rowHeight : undefined, minHeight: rowHeight, minWidth: 48, paddingHorizontal: 10, borderBottomWidth: sanctuaryStroke, borderColor: c.line, justifyContent: 'center' }}><Text style={{ color: item.value === value ? c.accent : c.text, fontFamily: typography.ui.fontFamily, fontSize: 13 }}>{item.value === value ? '✓  ' : ''}{item.label}</Text></Pressable>} />
         </View>}
       </Pressable>
     </Modal>

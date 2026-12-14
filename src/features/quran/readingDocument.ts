@@ -1,4 +1,5 @@
 import { prefatoryBismillahEnd } from './readerAppearance';
+import { defaultAyahMarkerColor } from '@/theme/quranTajweed';
 import { tajweedParts } from '@/utils/tajweed';
 
 export type ReadingDocument = {
@@ -42,7 +43,7 @@ export function readingDocument(
     if (presentation?.ornate) {
       result.markers.push({ start: markerStart + 1, end: result.text.length - 1, label: number, passageIndex });
     } else {
-      result.spans.push({ start: markerStart, end: result.text.length, color: mapColor('#9AAB72') });
+      result.spans.push({ start: markerStart, end: result.text.length, color: mapColor(defaultAyahMarkerColor) });
     }
   }
   let hash = 2166136261;

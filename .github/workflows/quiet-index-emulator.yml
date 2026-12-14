@@ -77,6 +77,9 @@ jobs:
           set -o pipefail
           chmod +x gradlew
           ./gradlew :app:assembleRelease -PreactNativeArchitectures=x86_64 --max-workers=1 --no-daemon --console=plain --stacktrace 2>&1 | tee index-build.log
+      - name: Verify the packaged Amiri font matches the shared asset
+        run: |
+          cmp assets/fonts/Amiri-Regular.ttf <(unzip -p android/app/build/outputs/apk/release/app-release.apk assets/barakah-quran/Amiri-Regular.ttf)
       - name: Store the internal emulator APK
         uses: actions/upload-artifact@v4
         with:

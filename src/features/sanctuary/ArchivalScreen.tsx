@@ -1,7 +1,7 @@
 import type { ComponentProps } from 'react';
 import { Screen } from '@/components/ui';
-import { ArchivalSurface } from './ArchivalSurface';
+import { SanctuarySurface } from './SanctuarySurface';
 
 export function ArchivalScreen(props: Omit<ComponentProps<typeof Screen>, 'archival'>) {
-  return <ArchivalSurface><Screen {...props} archival /></ArchivalSurface>;
+  return <SanctuarySurface><Screen {...props} archival /></SanctuarySurface>;
 }

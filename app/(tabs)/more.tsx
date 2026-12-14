@@ -2,7 +2,7 @@ import React from 'react';
 import { useRouter } from 'expo-router';
 import { Pressable, ScrollView, Text } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { ArchivalSurface } from '@/features/sanctuary/ArchivalSurface';
+import { SanctuarySurface } from '@/features/sanctuary/SanctuarySurface';
 import { sanctuaryStroke, typography, useSanctuaryTheme } from '@/features/sanctuary/material';
 
 export default function More() {
@@ -17,7 +17,7 @@ export default function More() {
     ] as const : []),
   ] as const;
 
-  return <ArchivalSurface>
+  return <SanctuarySurface>
     <SafeAreaView edges={['top', 'left', 'right']} style={{ flex: 1 }}>
       <ScrollView contentContainerStyle={{ paddingTop: 10, paddingHorizontal: 24 }}>
         <Text accessibilityRole="header" style={[typography.editorial, {
@@ -32,5 +32,5 @@ export default function More() {
         </Pressable>)}
       </ScrollView>
     </SafeAreaView>
-  </ArchivalSurface>;
+  </SanctuarySurface>;
 }

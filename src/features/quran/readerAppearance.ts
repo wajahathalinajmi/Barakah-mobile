@@ -1,14 +1,3 @@
-export const readerPaper = {
-  dark: {
-    background: '#080E0C', ambient: ['#13221D', '#101B17', '#080E0C'],
-    stops: [0, 0.45, 1], radius: 0.66, center: 0.46, grainOpacity: 0.032, blend: 'overlay',
-  },
-  light: {
-    background: '#F3ECE0', ambient: ['#FAF7F0', '#F8F2E8', '#F3ECE0'],
-    stops: [0, 0.48, 1], radius: 0.7, center: 0.46, grainOpacity: 0.028, blend: 'multiply',
-  },
-} as const;
-
 export const openingBismillah = 'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ';
 
 const bareArabic = (text: string) => text.normalize('NFD')

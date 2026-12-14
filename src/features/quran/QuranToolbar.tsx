@@ -1,8 +1,9 @@
+import { arabicTypography } from '@/theme/sanctuaryTokens';
 import React, { useState } from 'react';
 import { Keyboard, Pressable, Text, View } from 'react-native';
 import { useQuranColors as useColors } from './useQuranColors';
 import { InlineSearch } from '@/features/sanctuary/InlineSearch';
-import { sanctuaryStroke } from '@/features/sanctuary/material';
+import { sanctuaryStroke, typography } from '@/features/sanctuary/material';
 import { QuranSelect } from './QuranSelect';
 
 type Chapter = { number: number; name: string; englishName: string; englishNameTranslation: string };
@@ -36,14 +37,14 @@ export function QuranToolbar<T extends Chapter>({ query, onQuery, suggestions, o
             gap: 10, paddingVertical: 8, borderBottomWidth: sanctuaryStroke,
             borderColor: c.line, backgroundColor: pressed ? c.panel : 'transparent',
           })}>
-          <Text style={{ fontFamily: 'QuranBody', color: c.muted }}>{String(item.number).padStart(3, '0')}</Text>
+          <Text style={{ fontFamily: typography.ui.fontFamily, color: c.muted }}>{String(item.number).padStart(3, '0')}</Text>
           <View style={{ flex: 1 }}>
-            <Text style={{ fontFamily: 'QuranHeading', color: c.text }}>{item.englishName}</Text>
-            <Text style={{ fontFamily: 'QuranBody', color: c.muted }}>{item.englishNameTranslation}</Text>
+            <Text style={{ fontFamily: typography.editorial.fontFamily, color: c.text }}>{item.englishName}</Text>
+            <Text style={{ fontFamily: typography.ui.fontFamily, color: c.muted }}>{item.englishNameTranslation}</Text>
           </View>
-          <Text style={{ fontFamily: 'QuranArabic', fontSize: 18, color: c.accent, writingDirection: 'rtl' }}>{item.name}</Text>
+          <Text style={{ ...arabicTypography, fontSize: 18, color: c.accent, writingDirection: 'rtl' }}>{item.name}</Text>
         </Pressable>
-      )) : <Text style={{ color: c.muted, paddingVertical: 12, fontFamily: 'QuranBody' }}>No close matches. Try another spelling.</Text>}
+      )) : <Text style={{ color: c.muted, paddingVertical: 12, fontFamily: typography.ui.fontFamily }}>No close matches. Try another spelling.</Text>}
     </View>}
     <View accessibilityRole="tablist" style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 12 }}>
       {(['mushaf', 'verse'] as const).map(item => (
@@ -52,23 +53,23 @@ export function QuranToolbar<T extends Chapter>({ query, onQuery, suggestions, o
             minHeight: 48, minWidth: 48, justifyContent: 'center', borderBottomWidth: sanctuaryStroke,
             borderBottomColor: mode === item ? c.accent : 'transparent',
           }}>
-          <Text style={{ fontFamily: 'QuranBody', color: mode === item ? c.accent : c.muted }}>
+          <Text style={{ fontFamily: typography.ui.fontFamily, color: mode === item ? c.accent : c.muted }}>
             {item === 'mushaf' ? 'Mushaf pages' : 'Verse by verse'}
           </Text>
         </Pressable>
       ))}
     </View>
     {mode === 'mushaf' ? <View style={{ gap: 5 }}>
-      <Text style={{ color: c.muted, fontFamily: 'QuranBody', fontSize: 12 }}>Script</Text>
+      <Text style={{ color: c.muted, fontFamily: typography.ui.fontFamily, fontSize: 12 }}>Script</Text>
       <QuranSelect label="Mushaf script" value={script}
         options={[{ value: 'uthmani', label: 'Uthmani Mushaf' }, { value: 'tajweed', label: 'Tajweed color-coded' }]}
         onChange={value => onScript(value as 'uthmani' | 'tajweed')} />
     </View> : <Pressable accessibilityRole="switch" accessibilityState={{ checked: tajweed }}
       onPress={onTajweed} style={{ minWidth: 48, minHeight: 48, alignSelf: 'flex-start', justifyContent: 'center' }}>
-      <Text style={{ color: c.accent, fontFamily: 'QuranBody' }}>{tajweed ? '✓ ' : ''}Show Tajweed rules</Text>
+      <Text style={{ color: c.accent, fontFamily: typography.ui.fontFamily }}>{tajweed ? '✓ ' : ''}Show Tajweed rules</Text>
     </Pressable>}
     {onTextScale && <View style={{ flexDirection: 'row', gap: 12, alignItems: 'center' }}>
-      <Text style={{ fontFamily: 'QuranBody', fontSize: 12, color: c.text, flex: 1 }}>Arabic text size</Text>
+      <Text style={{ fontFamily: typography.ui.fontFamily, fontSize: 12, color: c.text, flex: 1 }}>Arabic text size</Text>
       {[-.1, .1].map(delta => (
         <Pressable key={delta} accessibilityRole="button" accessibilityLabel={delta < 0 ? 'Smaller Arabic text' : 'Larger Arabic text'}
           onPress={() => onTextScale(Math.round(Math.max(.8, Math.min(1.4, textScale + delta)) * 10) / 10)}

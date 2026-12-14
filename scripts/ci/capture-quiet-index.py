@@ -41,7 +41,7 @@ def wait_for(label):
                     adb("shell", "input", "tap", str((left + right) // 2), str((top + bottom) // 2))
                     continue
             for node in nodes:
-                if node.get("package") == PACKAGE and label in (node.get("text"), node.get("content-desc")):
+                if node.get("package") == PACKAGE and label in (node.get("text"), node.get("content-desc"), node.get("resource-id")):
                     return [int(n) for n in re.findall(r"\d+", node.get("bounds", ""))]
         except (RuntimeError, subprocess.TimeoutExpired, ET.ParseError) as error:
             last_error = error
@@ -76,6 +76,18 @@ def assert_immersive():
     for label in ("Reading layers", "Back to Surah index", "Bookmark", "Remove bookmark"):
         if label in labels:
             raise RuntimeError(f"Immersive capture exposed reader chrome: {label}")
+
+
+def verify_mushaf_fit(theme):
+    arabic = wait_for("mushaf-page-arabic")
+    _, dock_top, _, _ = wait_for("Jump")
+    if arabic[3] > dock_top - 12:
+        raise RuntimeError(f"Page 562 Arabic reaches the dock in {theme}: {arabic[3]} vs {dock_top}.")
+    adb("shell", "input", "swipe", "90", "1810", "90", "630", "350")
+    if wait_for("mushaf-page-arabic") != arabic:
+        raise RuntimeError(f"Page 562 required vertical scrolling at the standard emulator size in {theme}.")
+    print(annotation("notice", f"Page 562 fit ({theme})",
+                     f"Arabic bounds {arabic}; dock starts at y={dock_top}px. Page stayed fixed during the vertical swipe."))
 
 
 def capture(name):
@@ -173,10 +185,12 @@ def main():
             tap("Reading layers")
             tap("Pure Mushaf")
             wait_for("Page 562 / 604")
+            verify_mushaf_fit(theme)
             capture(f"mushaf-{theme}")
             tap_canvas("Hide reader controls")
             wait_for("Show reader controls")
             assert_immersive()
+            wait_for("PAGE 562")
             capture(f"mushaf-{theme}-immersive")
             swipe()
             wait_for("Show reader controls")

@@ -3,6 +3,7 @@ import { act, mount } from './mounted';
 import { IlluminatedStudyReader } from '../src/features/quran/IlluminatedStudyReader';
 
 jest.mock('react-native', () => ({
+  useWindowDimensions: () => ({ width: 372, height: 826, scale: 3, fontScale: 1 }),
   Platform: { OS: 'web' }, View: 'View', Text: 'Text', Pressable: 'Pressable', ScrollView: 'ScrollView', ActivityIndicator: 'ActivityIndicator',
   Modal: ({ children, visible }: { children: React.ReactNode; visible: boolean }) => {
     const React = require('react') as typeof import('react');
@@ -26,7 +27,7 @@ jest.mock('react-native-safe-area-context', () => ({
 }));
 jest.mock('../src/state/AppProvider', () => ({ useApp: () => ({ state: { appearance: 'light' } }) }));
 jest.mock('../src/components/ScrollTools', () => ({ useReducedMotion: () => true }));
-jest.mock('../src/features/sanctuary/ArchivalSurface', () => ({ ArchivalSurface: 'ArchivalSurface' }));
+jest.mock('../src/features/sanctuary/SanctuarySurface', () => ({ SanctuarySurface: 'SanctuarySurface', SanctuarySurfaceFade: 'SanctuarySurfaceFade' }));
 jest.mock('../src/features/sanctuary/SilkBookmarkRibbon', () => ({ SilkBookmarkRibbon: 'SilkBookmarkRibbon' }));
 jest.mock('../src/features/quran/QuranText', () => ({ QuranText: 'QuranText' }));
 

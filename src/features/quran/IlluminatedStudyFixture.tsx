@@ -35,7 +35,7 @@ export function IlluminatedStudyFixture({ onBack }: { onBack: () => void }) {
   const [step, setStep] = useState(0);
   const [layer, setLayer] = useState<StudyLayer>('translation');
   const [word, setWord] = useState<{ index: number; word: string }>();
-  return <IlluminatedStudyReader surahId={67} surahName="Al-Mulk" surahArabic="الْمُلْك" ayahCount={30} ayah={passages[index]}
+  return <IlluminatedStudyReader surahId={67} surahName="Al-Mulk" surahArabic="الْمُلْك" revelationType="Meccan" ayahCount={30} ayah={passages[index]}
     page={page ? { number: 562 + step, ayahs: mushafSample, activeIndex: index } : undefined}
     audio={{ playing, progress: playing ? .36 : 0, reciter: 'Mishary Rashid Alafasy',
       activeKey: playing ? `67:${passages[index].numberInSurah}` : undefined,

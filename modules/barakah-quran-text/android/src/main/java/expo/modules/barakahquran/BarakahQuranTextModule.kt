@@ -76,7 +76,9 @@ class BarakahQuranTextModule : Module() {
     }
     View(BarakahQuranTextView::class) {
       Events("onContentSize", "onWord", "onMedallion", "onCanvasTap")
+      Prop("fitLines") { view: BarakahQuranTextView, value: Int -> view.fitLines = value }
       Prop("fitHeight") { view: BarakahQuranTextView, value: Double -> view.fitHeightDp = value.toFloat() }
+      Prop("fontAsset") { view: BarakahQuranTextView, value: String -> view.bindTypeface(value) }
       Prop("centered") { view: BarakahQuranTextView, value: Boolean -> view.centered = value }
       Prop("canvasTapEnabled") { view: BarakahQuranTextView, value: Boolean -> view.canvasTapEnabled = value }
       Prop("markerColor") { view: BarakahQuranTextView, value: String -> view.markerColor = Color.parseColor(value) }
@@ -111,8 +113,10 @@ class BarakahQuranTextView(context: Context, appContext: AppContext) : ExpoView(
   var activeMarker = -1
   var animateMarker = false
   private val reader = TextView(context)
+  private var typefaceAsset = ""
   var document = JSONObject("{\"text\":\"\",\"spans\":[],\"words\":[],\"id\":\"\"}")
   var fitHeightDp = 0f
+  var fitLines = 0
   var justify = false
   var ink = Color.rgb(41, 61, 49)
   var highlight = Color.rgb(237, 242, 223)
@@ -131,7 +135,6 @@ class BarakahQuranTextView(context: Context, appContext: AppContext) : ExpoView(
 
   init {
     clipChildren = false
-    reader.typeface = Typeface.createFromAsset(context.assets, "barakah-quran/NotoNaskhArabic.ttf")
     reader.setPadding(2, 4, 2, 6)
     reader.includeFontPadding = true
     reader.textDirection = TEXT_DIRECTION_RTL
@@ -292,6 +295,13 @@ class BarakahQuranTextView(context: Context, appContext: AppContext) : ExpoView(
     }
   }
 
+  fun bindTypeface(file: String) {
+    if (file == typefaceAsset) return
+    reader.typeface = Typeface.createFromAsset(context.assets, "barakah-quran/$file")
+    typefaceAsset = file
+    lastFitKey = ""
+  }
+
   fun renderDocument() {
     if (android.os.Build.VERSION.SDK_INT >= 26) {
       reader.justificationMode = if (justify) Layout.JUSTIFICATION_MODE_INTER_WORD else Layout.JUSTIFICATION_MODE_NONE
@@ -326,8 +336,7 @@ class BarakahQuranTextView(context: Context, appContext: AppContext) : ExpoView(
       }
     }
     reader.setTextColor(ink)
-    reader.setTextSize(TypedValue.COMPLEX_UNIT_SP, sizeSp)
-    reader.setLineSpacing((lineSp * resources.displayMetrics.scaledDensity - reader.paint.fontSpacing).coerceAtLeast(0f), 1f)
+    applyTextMetrics(sizeSp, lineSp)
     reader.text = content
     post { measureReader() }
   }
@@ -336,30 +345,43 @@ class BarakahQuranTextView(context: Context, appContext: AppContext) : ExpoView(
     measureReader()
   }
 
+  private fun applyTextMetrics(size: Float, leading: Float) {
+    reader.setTextSize(TypedValue.COMPLEX_UNIT_SP, size)
+    val pixels = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, leading, resources.displayMetrics)
+    reader.setLineSpacing((pixels - reader.paint.fontSpacing).coerceAtLeast(0f), 1f)
+  }
+
   private fun measureReader() {
     if (width <= 0) return
-    reader.measure(MeasureSpec.makeMeasureSpec(width, MeasureSpec.EXACTLY), MeasureSpec.makeMeasureSpec(0, MeasureSpec.UNSPECIFIED))
-    if (fitHeightDp > 0f) {
+    val widthSpec = MeasureSpec.makeMeasureSpec(width, MeasureSpec.EXACTLY)
+    val heightSpec = MeasureSpec.makeMeasureSpec(0, MeasureSpec.UNSPECIFIED)
+    if (fitHeightDp > 0f && sizeSp > 0f) {
       val limit = fitHeightDp * resources.displayMetrics.density
-      val fitKey = "${document.getString("id")}:$width:$fitHeightDp:$sizeSp:${resources.displayMetrics.scaledDensity}"
+      val fitKey = "${document.getString("id")}:$width:$fitHeightDp:$fitLines:$sizeSp:$lineSp:$justify:${resources.configuration.fontScale}"
+      val ratio = if (fitLines > 0) lineSp / sizeSp else 1.7f
       if (lastFitKey != fitKey) {
-      var low = 18f
-      var high = sizeSp.coerceAtLeast(low)
-      var best = low
-      repeat(9) {
-        val candidate = (low + high) / 2f
-        reader.setTextSize(TypedValue.COMPLEX_UNIT_SP, candidate)
-        reader.setLineSpacing((candidate * 1.7f * resources.displayMetrics.scaledDensity - reader.paint.fontSpacing).coerceAtLeast(0f), 1f)
-        reader.measure(MeasureSpec.makeMeasureSpec(width, MeasureSpec.EXACTLY), MeasureSpec.makeMeasureSpec(0, MeasureSpec.UNSPECIFIED))
-        if (reader.measuredHeight <= limit) { best = candidate; low = candidate } else high = candidate
+        // At the minimum size the view can still grow into the scroll container.
+        val minimum = (if (fitLines > 0) 16f else 18f).coerceAtMost(sizeSp)
+        var low = minimum
+        var high = sizeSp
+        var best = minimum
+        repeat(9) {
+          val candidate = (low + high) / 2f
+          applyTextMetrics(candidate, candidate * ratio)
+          reader.measure(widthSpec, heightSpec)
+          if (reader.measuredHeight <= limit && (fitLines == 0 || reader.lineCount <= fitLines)) {
+            best = candidate
+            low = candidate
+          } else {
+            high = candidate
+          }
+        }
+        lastFitKey = fitKey
+        lastFitSize = best
       }
-      lastFitKey = fitKey
-      lastFitSize = best
-      }
-      reader.setTextSize(TypedValue.COMPLEX_UNIT_SP, lastFitSize)
-      reader.setLineSpacing((lastFitSize * 1.7f * resources.displayMetrics.scaledDensity - reader.paint.fontSpacing).coerceAtLeast(0f), 1f)
-      reader.measure(MeasureSpec.makeMeasureSpec(width, MeasureSpec.EXACTLY), MeasureSpec.makeMeasureSpec(0, MeasureSpec.UNSPECIFIED))
+      applyTextMetrics(lastFitSize, lastFitSize * ratio)
     }
+    reader.measure(widthSpec, heightSpec)
     reader.layout(0, 0, width, reader.measuredHeight)
     val id = document.getString("id")
     val heightDp = ceil(reader.measuredHeight / resources.displayMetrics.density.toDouble()).toInt()
