@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import { ActivityIndicator, Linking, Modal, PanResponder, Platform, Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
+import { ActivityIndicator, Modal, PanResponder, Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaProvider, SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { StatusBar } from 'expo-status-bar';
 import { requireOptionalNativeModule } from 'expo';
@@ -12,6 +12,8 @@ import { VectorIcon } from '@/features/sanctuary/VectorIcon';
 import { sanctuaryStroke, sanctuaryThemes, typography, useSanctuaryTheme } from '@/features/sanctuary/material';
 import { QuranText } from './QuranText';
 import { openingBismillah } from './readerAppearance';
+import { QuranReaderEditorial, ReaderProse, type ReaderTafsir } from './QuranReaderEditorial';
+import type { EditorialTranslation } from '@/services/quranEditorial';
 
 export type StudyLayer = 'translation' | 'tafsir' | 'word' | 'arabic';
 type Panel = 'mode' | 'jump' | 'settings' | 'translation' | 'tafsir';
@@ -24,7 +26,6 @@ type Props = {
   surahId: number;
   surahName?: string;
   surahArabic?: string;
-  revelationType?: string;
   page?: { number: number; ayahs: Passage[]; activeIndex: number };
   transliteration?: string;
   onEditorial?: (showTafsir: boolean) => void;
@@ -43,7 +44,8 @@ type Props = {
   tajweed: boolean;
   saved: boolean;
   word?: { word: string; index: number };
-  tafsir: { text: string; loading: boolean; error: string; onRetry: () => void };
+  tafsir: ReaderTafsir;
+  comparisons?: readonly EditorialTranslation[];
   onWord: (index: number, word: string) => void;
   onLayer: (layer: StudyLayer) => void;
   onBack: () => void;
@@ -67,35 +69,23 @@ export function StudyAction({ label, onPress, selected, accessibilityLabel, disa
   </Pressable>;
 }
 
-function StudyProse({ children, size = 16.5, lineHeight = 26, centered = false }: {
-  children: string; size?: number; lineHeight?: number; centered?: boolean;
-}) {
-  const theme = useSanctuaryTheme();
-  // A rendered spacing substitution keeps the honorific with the preceding name.
-  const display = children.replace(/(\S) +(?=ﷺ)/gu, '$1\u00a0');
-  return <Text selectable style={[typography.editorial, { color: theme.inkTranslation, fontSize: size, lineHeight,
-    textAlign: centered ? 'center' : 'left', writingDirection: 'ltr' }]}>{display}</Text>;
-}
-
 const layerOptions: readonly { id: StudyLayer; title: string }[] = [
   { id: 'translation', title: 'Translation' }, { id: 'tafsir', title: 'Tafsir' },
   { id: 'arabic', title: 'Arabic only' }, { id: 'word', title: 'Word focus' },
 ];
 
-function CeremonialOpening({ name, id, metadata, compact, onHeight }: {
-  name: string; id: number; metadata?: string; compact?: boolean; onHeight?: (height: number) => void;
+function CeremonialOpening({ name, id, compact }: {
+  name: string; id: number; compact?: boolean;
 }) {
   const theme = useSanctuaryTheme();
   if (id === 9) return null;
   const title = name.replace(/^سُ?ورَ?ةُ?\s+/u, '');
-  return <View style={styles.opener} pointerEvents="none"
-    onLayout={onHeight ? ({ nativeEvent }) => onHeight(nativeEvent.layout.height) : undefined}>
+  return <View style={styles.opener} pointerEvents="none">
     <Text accessibilityLanguage="ar" style={[arabicTypography, styles.surahArabic,
       compact && styles.compactTitle, { color: theme.inkPrimary }]}>{`سُورَةُ ${title}`}</Text>
-    {!!metadata && <Text style={[typography.ui, styles.openerMeta, { color: theme.inkMuted }]}>{metadata}</Text>}
     {id !== 1 && <Text accessibilityLanguage="ar"
       style={[arabicTypography, styles.bismillah, compact && styles.compactBismillah,
-        { color: theme.inkMuted }]}>{openingBismillah}</Text>}
+        { color: theme.goldText }]}>{openingBismillah}</Text>}
   </View>;
 }
 
@@ -112,8 +102,8 @@ function mushafSections(ayahs: Passage[], fallbackId: number) {
 
 export function IlluminatedStudyReader(props: Props) {
   const {
-    surahId, surahName, surahArabic, revelationType, ayahCount, ayah, page, audio, readingOptions, transliteration,
-    layer, loading, error, warning, textScale, tajweed, saved, word, tafsir, onEditorial,
+    surahId, surahName, surahArabic, ayahCount, ayah, page, audio, readingOptions, transliteration,
+    layer, loading, error, warning, textScale, tajweed, saved, word, tafsir, comparisons, onEditorial,
     onWord, onLayer, onBack, onBookmark, onRetry, onPrevious, onNext, modeOptions, jumpOptions, settings,
   } = props;
   const theme = useSanctuaryTheme();
@@ -123,10 +113,7 @@ export function IlluminatedStudyReader(props: Props) {
   const [editorialSize, setEditorialSize] = useState(17);
   const [immersive, setImmersive] = useState(false);
   const insets = useSafeAreaInsets();
-  const { fontScale } = useWindowDimensions();
   const [dockHeight, setDockHeight] = useState(56);
-  const [pageHeight, setPageHeight] = useState(0);
-  const [openerHeight, setOpenerHeight] = useState(68);
   const steadyInsets = useRef(insets);
   if (!immersive && insets.top > 0) steadyInsets.current = insets;
   const chrome = useSharedValue(1);
@@ -165,15 +152,13 @@ export function IlluminatedStudyReader(props: Props) {
   const verseKey = ayah ? `${surahId}:${ayah.numberInSurah}` : '';
   const heading = `${surahId} · ${surahName ?? 'Quran'}`;
   const meta = [typography.ui, styles.meta, { color: theme.inkMuted }];
-  const title = panel === 'translation' ? 'Full translation' : panel === 'tafsir' ? 'Full tafsir'
-    : panel === 'mode' ? 'Reading layers' : panel === 'jump' ? 'Jump' : 'Listening Sanctuary';
+  const title = panel === 'mode' ? 'Reading layers' : panel === 'jump' ? 'Jump' : 'Listening Sanctuary';
   const isEditorial = panel === 'translation' || panel === 'tafsir';
   const gold = theme.goldPrimary;
   const mutedIcon = theme.inkMuted;
   const dockBottom = steadyInsets.current.bottom;
   const pageTop = steadyInsets.current.top + 75;
   const pageFooterGap = 10;
-  const ceremonialMeta = [surahName, revelationType, ayahCount && `${ayahCount} ayahs`].filter(Boolean).join(' · ');
   const opening = !page && !!surahArabic && ayah?.numberInSurah === 1 && surahId !== 9;
   const active = audio?.activeKey === verseKey && audio?.playing;
   const sections = useMemo(() => page ? mushafSections(page.ayahs, surahId) : [], [page?.ayahs, surahId]);
@@ -197,12 +182,11 @@ export function IlluminatedStudyReader(props: Props) {
         {ayah && !loading && !error && <SilkBookmarkRibbon metallic saved={saved} onToggle={onBookmark} />}
       </Animated.View>
       <View style={[styles.fill, page && { marginBottom: dockBottom + dockHeight + 14 }]}
-        onLayout={page ? ({ nativeEvent }) => setPageHeight(nativeEvent.layout.height) : undefined}
         {...pager.panHandlers}>
         <ScrollView key={page ? `page:${page.number}` : verseKey} showsVerticalScrollIndicator={false}
           contentContainerStyle={styles.fillScroll} style={styles.fill}>
           <View style={[styles.canvas, page ? {
-            paddingHorizontal: 13, paddingTop: pageTop, paddingBottom: pageFooterGap,
+            paddingHorizontal: 22, paddingTop: pageTop, paddingBottom: pageFooterGap, justifyContent: 'flex-start',
           } : {
             paddingTop: steadyInsets.current.top + 62, paddingBottom: dockBottom + 75,
           }]} pointerEvents="box-none">
@@ -214,33 +198,28 @@ export function IlluminatedStudyReader(props: Props) {
             {loading ? <View pointerEvents="none" style={styles.center} accessibilityLiveRegion="polite">
               <ActivityIndicator color={theme.action} /><Text style={meta}>Loading verified Quran text…</Text>
             </View> : error || !ayah ? <View style={styles.center} accessibilityLiveRegion="polite" pointerEvents="box-none">
-              <StudyProse centered>{error || 'The passage is unavailable.'}</StudyProse>
+              <ReaderProse centered>{error || 'The passage is unavailable.'}</ReaderProse>
               <StudyAction label="Try again" onPress={onRetry} />
             </View> : <View style={styles.verse} pointerEvents="box-none">
               {page ? sections.map(section => {
                 const openSurah = section.ayahs[0].numberInSurah === 1 && !!section.arabic && section.id !== 9;
                 const oneSection = sections.length === 1;
-                const available = pageHeight - pageTop - pageFooterGap - (openSurah ? openerHeight : 0);
-                const fitHeight = oneSection && textScale <= 1 && fontScale <= 1 && available > 200 ? available : 0;
-                const fitLines = openSurah ? (section.id === 1 ? 14 : 13) : 15;
                 return <View key={section.id} pointerEvents="box-none">
-                  {openSurah && <CeremonialOpening name={section.arabic!} id={section.id} compact
-                    onHeight={oneSection ? height => setOpenerHeight(height + 5) : undefined} />}
+                  {openSurah && <CeremonialOpening name={section.arabic!} id={section.id} compact />}
                   <QuranText testID={oneSection ? 'mushaf-page-arabic' : undefined} ayahs={section.ayahs} colored={tajweed} dark={dark} scale={textScale} mushaf
-                    fitHeight={fitHeight} fitLines={fitHeight ? fitLines : 0}
                     onCanvasTap={toggleImmersion}
-                    medallions={{ color: gold, active: active ? page.activeIndex - section.start : -1, animate: !reduceMotion,
+                    medallions={{ color: theme.goldText, active: active ? page.activeIndex - section.start : -1, animate: !reduceMotion,
                       onPress: index => audio?.onToggle(section.start + index) }}
-                    presentation={{ color: theme.inkPrimary, textSize: 21, lineHeight: 37,
+                    presentation={{ color: theme.inkPrimary, textSize: 23, lineHeight: 46,
                       wash: true, openingSurah: openSurah ? section.id : undefined }} />
                 </View>;
               }) : <>
-                {opening && <CeremonialOpening name={surahArabic!} id={surahId} metadata={ceremonialMeta} />}
+                {opening && <CeremonialOpening name={surahArabic!} id={surahId} />}
                 <QuranText ayahs={passage} colored={tajweed} dark={dark} scale={textScale}
                   onCanvasTap={toggleImmersion} onWord={layer === 'word' ? onWord : undefined}
-                  focusedWord={word?.index} medallions={{ color: gold, active: active ? 0 : -1,
+                  focusedWord={word?.index} medallions={{ color: theme.goldText, active: active ? 0 : -1,
                     animate: !reduceMotion, onPress: () => audio?.onToggle(0) }}
-                  presentation={{ color: theme.inkPrimary, textSize: 32, lineHeight: 68, centered: true,
+                  presentation={{ color: theme.inkPrimary, textSize: 30, lineHeight: 64, centered: true,
                     wash: true, openingSurah: opening ? surahId : undefined }} />
               </>}
               {!page && layer !== 'arabic' && <View style={styles.study} pointerEvents="box-none">
@@ -251,7 +230,7 @@ export function IlluminatedStudyReader(props: Props) {
                 {layer === 'tafsir' ? <>
                   <Pressable accessibilityRole="button" accessibilityLabel="Open full tafsir"
                     onPress={() => openEditorial('tafsir')} style={styles.action}>
-                    <Text style={[typography.ui, styles.kicker, { color: theme.secondary }]}>Tafsir ↗</Text>
+                    <Text style={[typography.ui, styles.kicker, { color: theme.secondary }]}>Tafsir <Text style={{ color: theme.goldText }}>↗</Text></Text>
                   </Pressable>
                   {tafsir.error ? <StudyAction label="Retry tafsir" onPress={tafsir.onRetry} /> :
                     tafsir.loading || !tafsir.text ? <ActivityIndicator accessibilityLabel="Loading tafsir" color={theme.action} /> :
@@ -261,9 +240,9 @@ export function IlluminatedStudyReader(props: Props) {
                 </> : <>
                   <Pressable accessibilityRole="button" accessibilityLabel="Open full translation"
                     onPress={() => openEditorial('translation')} style={[styles.action, styles.inlineLabel]}>
-                    <Text style={[typography.ui, styles.kicker, { color: theme.inkMuted }]}>Translation ↗</Text>
+                    <Text style={[typography.ui, styles.kicker, { color: theme.inkMuted }]}>Translation <Text style={{ color: theme.goldText }}>↗</Text></Text>
                   </Pressable>
-                  {!!ayah.translation && <View pointerEvents="none"><StudyProse centered>{ayah.translation}</StudyProse></View>}
+                  {!!ayah.translation && <View pointerEvents="none"><ReaderProse centered>{ayah.translation}</ReaderProse></View>}
                 </>}
                 {!!transliteration && <Text pointerEvents="none" style={[meta, styles.transliteration]}>{transliteration}</Text>}
                 {!!warning && <View style={styles.center}><Text style={meta}>{warning}</Text><StudyAction label="Retry meaning" onPress={onRetry} /></View>}
@@ -308,56 +287,29 @@ export function IlluminatedStudyReader(props: Props) {
       <SafeAreaProvider>
         <SanctuarySurface>
           <SafeAreaView edges={['top', 'bottom', 'left', 'right']} style={styles.fill}>
-            <View style={styles.panelHeader}>
-              <StudyAction label="‹ Back" accessibilityLabel="Back to ayah" onPress={close} />
-              <View style={styles.panelHeading}>
-                <Text accessibilityRole="header" accessibilityLabel={title} style={[typography.ui, styles.kicker, { color: theme.action }]}>{title}</Text>
-                {isEditorial && ayah && <Text style={meta}>{heading} · Ayah {ayah.numberInSurah}</Text>}
-              </View>
-              <View style={styles.panelHeaderSpacer} />
-            </View>
-            <ScrollView key={panel} keyboardShouldPersistTaps="handled" style={styles.fill} contentContainerStyle={styles.panelBody}>
-              {panel === 'mode' && <>
-                {modeOptions(close)}
-                {!page && layerOptions.map(option => <StudyAction key={option.id}
-                  label={option.title} selected={option.id === layer} onPress={() => { onLayer(option.id); close(); }} />)}
-                {readingOptions}
-              </>}
-              {panel === 'jump' && jumpOptions(close)}
-              {panel === 'settings' && settings}
-              {isEditorial && ayah && <>
-                <QuranText ayahs={passage} colored={tajweed} dark={dark} scale={textScale}
-                  presentation={{ color: theme.inkPrimary, textSize: 27, lineHeight: 54 }} />
-                <View style={styles.editorialTabs}>
-                  <StudyAction label="Translation" selected={panel === 'translation'} onPress={() => openEditorial('translation')} />
-                  <StudyAction label="Tafsir & context" selected={panel === 'tafsir'} onPress={() => openEditorial('tafsir')} />
+            {isEditorial ? <QuranReaderEditorial mode={panel} heading={heading} surahId={surahId}
+              ayah={ayah} loading={loading} error={error} tafsir={tafsir} textScale={textScale} tajweed={tajweed}
+              size={editorialSize} onSize={setEditorialSize} onClose={close} onRetry={onRetry}
+              onPrevious={onPrevious} onNext={onNext} comparisons={comparisons} /> : <>
+              <View style={styles.panelHeader}>
+                <StudyAction label="‹ Back" accessibilityLabel="Back to ayah" onPress={close} />
+                <View style={styles.panelHeading}>
+                  <Text accessibilityRole="header" accessibilityLabel={title}
+                    style={[typography.ui, styles.kicker, { color: theme.action }]}>{title}</Text>
                 </View>
-                {panel === 'translation' ? <>
-                  <Text style={[typography.ui, styles.kicker, { color: theme.action }]}>Saheeh International</Text>
-                  {!!ayah.translation && <StudyProse size={editorialSize + 4} lineHeight={Math.round((editorialSize + 4) * 1.65)}>{ayah.translation}</StudyProse>}
-                  <Text style={meta}>English meaning · Al Quran Cloud</Text>
-                </> : <>
-                  <Text style={[typography.ui, styles.kicker, { color: theme.action }]}>Tafsir Ibn Kathir</Text>
-                  <Text style={meta}>Abridged English · Quran.com indexes some commentary to a group of ayahs.</Text>
-                  {tafsir.error ? <View accessibilityLiveRegion="polite">
-                    <StudyProse>{tafsir.error}</StudyProse><StudyAction label="Retry tafsir" onPress={tafsir.onRetry} />
-                  </View> : tafsir.loading || !tafsir.text ?
-                    <ActivityIndicator accessibilityLabel="Loading Ibn Kathir commentary" color={theme.action} /> :
-                    tafsir.text.split(/\n\s*\n/).filter(Boolean).map((paragraph, index) =>
-                      <StudyProse key={index} size={editorialSize} lineHeight={Math.round(editorialSize * 1.85)}>{paragraph.trim()}</StudyProse>)}
-                  <Pressable accessibilityRole="link" style={styles.action}
-                    onPress={() => void Linking.openURL(`https://quran.com/${verseKey.replace(':', '/')}/tafsirs/en-tafisr-ibn-kathir`)}>
-                    <Text style={[typography.ui, styles.actionText, { color: theme.action }]}>Source on Quran.com ↗</Text>
-                  </Pressable>
+                <View style={styles.panelHeaderSpacer} />
+              </View>
+              <ScrollView key={panel} keyboardShouldPersistTaps="handled" style={styles.fill} contentContainerStyle={styles.panelBody}>
+                {panel === 'mode' && <>
+                  {modeOptions(close)}
+                  {!page && layerOptions.map(option => <StudyAction key={option.id}
+                    label={option.title} selected={option.id === layer} onPress={() => { onLayer(option.id); close(); }} />)}
+                  {readingOptions}
                 </>}
-              </>}
-            </ScrollView>
-            {isEditorial && <View style={styles.editorialControls}>
-              <StudyAction label="A−" accessibilityLabel="Decrease editorial text size" disabled={editorialSize <= 14}
-                onPress={() => setEditorialSize(size => size - 1)} />
-              <StudyAction label="A+" accessibilityLabel="Increase editorial text size" disabled={editorialSize >= 22}
-                onPress={() => setEditorialSize(size => size + 1)} />
-            </View>}
+                {panel === 'jump' && jumpOptions(close)}
+                {panel === 'settings' && settings}
+              </ScrollView>
+            </>}
           </SafeAreaView>
         </SanctuarySurface>
       </SafeAreaProvider>
@@ -375,14 +327,13 @@ const styles = StyleSheet.create({
   fillScroll: { flexGrow: 1 },
   opener: { alignItems: 'center', marginBottom: 5 },
   surahArabic: { fontSize: 28, lineHeight: 43, textAlign: 'center' },
-  openerMeta: { textAlign: 'center', fontSize: 10, lineHeight: 14, letterSpacing: 1.8, textTransform: 'uppercase' },
   bismillah: { fontSize: 20, lineHeight: 32, textAlign: 'center' },
   compactTitle: { fontSize: 22, lineHeight: 32 },
   compactBismillah: { fontSize: 17, lineHeight: 27 },
   immersiveFoot: { position: 'absolute', left: 0, right: 0, alignItems: 'center' },
   layersRing: { width: 34, height: 34, borderRadius: 17, borderWidth: sanctuaryStroke, alignItems: 'center', justifyContent: 'center' },
   meta: { fontSize: 12, lineHeight: 18, textAlign: 'center' },
-  canvas: { flexGrow: 1, justifyContent: 'center', paddingHorizontal: 24 },
+  canvas: { flexGrow: 1, justifyContent: 'center', paddingHorizontal: 26 },
   verse: { width: '100%', maxWidth: 460, alignSelf: 'center' },
   study: { marginTop: 18, alignItems: 'center', alignSelf: 'center', width: '100%', maxWidth: 326 },
   preview: { fontSize: 15.5, lineHeight: 25, textAlign: 'center' },
@@ -393,11 +344,9 @@ const styles = StyleSheet.create({
   progress: { position: 'absolute', left: 0, bottom: 0, height: sanctuaryStroke },
   inlineLabel: { alignSelf: 'center' },
   transliteration: { marginTop: 12 },
-  editorialTabs: { flexDirection: 'row', flexWrap: 'wrap' },
   panelHeader: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 14 },
   panelHeading: { flex: 1, alignItems: 'center', paddingVertical: 12, paddingHorizontal: 4 },
   panelHeaderSpacer: { width: 60 },
-  editorialControls: { flexDirection: 'row', justifyContent: 'flex-end', paddingHorizontal: 18 },
   panelBody: { width: '100%', maxWidth: 520, alignSelf: 'center', paddingHorizontal: 24, paddingVertical: 28, gap: 14 },
   kicker: { fontSize: 11, lineHeight: 17, textTransform: 'uppercase', letterSpacing: 1.4 },
 });

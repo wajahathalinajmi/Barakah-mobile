@@ -1,5 +1,6 @@
 import {stagingCurlEnabled} from '@/features/quran/immersive/stagingCurl';
 import { loadReading, loadRecitation, loadJuzStart, loadTransliteration, quranJson } from '@/services/quranResources';
+import { parseTafsirBlocks, type TafsirBlock } from '@/services/quranEditorial';
 import { useFocusEffect } from 'expo-router';
 import { AppState, BackHandler } from 'react-native';
 import { useCallback } from 'react';
@@ -211,7 +212,7 @@ export function QuranReading({ listen = false, position, onIndex }: {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [tafseerKey, setTafseerKey] = useState('');
-  const [tafsirResult, setTafsirResult] = useState<{ key: string; text: string; error: string } | null>(null);
+  const [tafsirResult, setTafsirResult] = useState<{ key: string; text: string; blocks?: TafsirBlock[]; error: string } | null>(null);
   const [readingWarning,setReadingWarning]=useState('');
   const [audioError,setAudioError]=useState('');
   const [audioUrls,setAudioUrls]=useState<Record<number,string>>({});
@@ -226,7 +227,7 @@ export function QuranReading({ listen = false, position, onIndex }: {
   const selectedIndex = selectedAyah > 0 ? verses.findIndex(verse => verse.numberInSurah === selectedAyah) : verseStart;
   const currentIndex = Math.max(0, selectedIndex);
   const currentAyah = verses[currentIndex];
-  const passageKey = currentAyah ? `${surahId}:${currentAyah.numberInSurah}` : '';
+  const passageKey = currentAyah?.surahId === surahId ? `${surahId}:${currentAyah.numberInSurah}` : '';
   const selectedPageIndex = pageSelection ? pageAyahs.findIndex(item =>
     item.surah?.number === pageSelection.surahId && item.numberInSurah === pageSelection.ayah) : -1;
   const pageIndex = Math.max(0, selectedPageIndex);
@@ -367,9 +368,10 @@ export function QuranReading({ listen = false, position, onIndex }: {
         if (!tafsir?.text || (tafsir.verse_key && tafsir.verse_key !== requestedTafsir)) {
           throw new Error('The tafsir response did not match the selected ayah.');
         }
-        const text = String(tafsir.text).replace(/<\/(p|div|h[1-6]|li|blockquote)>/gi, '\n\n').replace(/<br\s*\/?\s*>/gi, '\n').replace(/<[^>]*>/g, '').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/[ \t]+\n/g, '\n').replace(/\n{3,}/g, '\n\n').trim();
+        const blocks = parseTafsirBlocks(String(tafsir.text));
+        const text = blocks.map(block => block.text).join('\n\n');
         if (!text) throw new Error('The source returned no commentary.');
-        setTafsirResult({ key: requestedTafsir, text, error: '' });
+        setTafsirResult({ key: requestedTafsir, text, blocks, error: '' });
       })
       .catch((e: Error) => {
         if (!controller.signal.aborted) setTafsirResult({ key: requestedTafsir, text: '', error: `Tafsir Ibn Kathir could not be loaded: ${e.message}` });
@@ -506,7 +508,7 @@ export function QuranReading({ listen = false, position, onIndex }: {
     playing={audioStatus.playing} currentTime={audioStatus.currentTime || 0} duration={audioStatus.duration || 0}
     enabled={!!activeAudio} onToggle={() => { if (audioStatus.playing) player.pause(); else player.play(); }}
     onSeek={seconds => { void player.seekTo(seconds); }} />;
-  const availableAyah = !loading && !error ? readerAyah : undefined;
+  const availableAyah = !loading && !error && (mode === 'mushaf' || readerAyah?.surahId === surahId) ? readerAyah : undefined;
   const selectVerse = (next: number) => {
     playback.stop();
     setSelectedAyah(next);
@@ -556,7 +558,7 @@ export function QuranReading({ listen = false, position, onIndex }: {
 
   if (fidelityReader && onIndex) return <IlluminatedStudyReader
     surahId={readerSurah?.number ?? surahId} surahName={readerSurah?.englishName}
-    surahArabic={readerSurah?.name} revelationType={readerSurah?.revelationType} ayahCount={readerSurah?.numberOfAyahs}
+    surahArabic={readerSurah?.name} ayahCount={readerSurah?.numberOfAyahs}
     page={mode === 'mushaf' ? { number: page, ayahs: pageAyahs, activeIndex: pageIndex } : undefined}
     transliteration={showTransliteration && transliteration?.surahId === surahId && availableAyah
       ? transliteration.rows[availableAyah.numberInSurah] : undefined}
@@ -570,7 +572,7 @@ export function QuranReading({ listen = false, position, onIndex }: {
     loading={loading} error={error} warning={readingWarning} tajweed={colored}
     saved={!!availableAyah && bookmark(availableAyah)}
     word={wordContext?.key === passageKey ? wordContext ?? undefined : undefined}
-    tafsir={{ text: currentTafsir?.text ?? '', error: currentTafsir?.error ?? '',
+    tafsir={{ text: currentTafsir?.text ?? '', blocks: currentTafsir?.blocks, error: currentTafsir?.error ?? '',
       loading: !!requestedTafsir && !currentTafsir, onRetry: retryTafsir }}
     onBack={onIndex} onRetry={retryReading} onBookmark={() => { if (availableAyah) toggleBookmark(availableAyah); }}
     onWord={(index, word) => {

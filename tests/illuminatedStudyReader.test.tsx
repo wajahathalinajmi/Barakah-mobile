@@ -101,3 +101,25 @@ it('preserves immersive state on a page turn and routes medallion taps to the ex
     expect(root.container.queryAll(node => node.type === 'AnimatedView' && node.props.importantForAccessibility === 'no-hide-descendants')).toHaveLength(2);
   } finally { await act(async () => root.unmount()); }
 });
+
+it('opens the book layout with verified labels and turns the ayah from its footer', async () => {
+  const props = fixture({
+    comparisons: [{ edition: 'en.pickthall', translator: 'Marmaduke Pickthall', text: 'Comparison fixture.' }],
+  });
+  const root = await mount(<IlluminatedStudyReader {...props} />);
+  const nodes = (label: string) => root.container.queryAll(node =>
+    node.type === 'Pressable' && node.props.accessibilityLabel === label);
+  try {
+    await act(async () => nodes('Open full translation')[0].props.onPress());
+    const open = JSON.stringify(root.container.toJSON());
+    expect(open).toContain('Marmaduke Pickthall');
+    expect(open).toContain('Comparison fixture.');
+    expect(open).toContain('67 · Al-Mulk · Ayah 14');
+    expect(open).toContain('✦');
+    expect(open).not.toContain('Tafsir & context');
+    expect(nodes('Decrease editorial text size')).toHaveLength(1);
+    expect(nodes('Previous Ayah')[0].props.disabled).toBe(true);
+    await act(async () => nodes('Next Ayah')[0].props.onPress());
+    expect(props.onNext).toHaveBeenCalledTimes(1);
+  } finally { await act(async () => root.unmount()); }
+});

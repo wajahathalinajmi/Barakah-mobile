@@ -27,6 +27,13 @@ const mushafSample = [
 ].map(ayah => ({ ...ayah, surah: { number: 67, name: 'الْمُلْك' } }));
 const commentary = 'Allah glorifies Himself and declares that absolute sovereignty over the heavens, the earth, and all creation rests solely in His Hand.';
 
+const comparisons = [
+  { edition: 'en.pickthall', translator: 'Marmaduke Pickthall',
+    text: 'Blessed is He in Whose hand is the Sovereignty, and, He is Able to do all things.' },
+  { edition: 'en.yusufali', translator: 'Abdullah Yusuf Ali',
+    text: 'Blessed be He in Whose hands is Dominion; and He over all things hath Power;' },
+];
+
 export function IlluminatedStudyFixture({ onBack }: { onBack: () => void }) {
   const [index, setIndex] = useState(0);
   const [saved, setSaved] = useState(false);
@@ -35,14 +42,17 @@ export function IlluminatedStudyFixture({ onBack }: { onBack: () => void }) {
   const [step, setStep] = useState(0);
   const [layer, setLayer] = useState<StudyLayer>('translation');
   const [word, setWord] = useState<{ index: number; word: string }>();
-  return <IlluminatedStudyReader surahId={67} surahName="Al-Mulk" surahArabic="الْمُلْك" revelationType="Meccan" ayahCount={30} ayah={passages[index]}
+  return <IlluminatedStudyReader surahId={67} surahName="Al-Mulk" surahArabic="الْمُلْك" ayahCount={30} ayah={passages[index]}
     page={page ? { number: 562 + step, ayahs: mushafSample, activeIndex: index } : undefined}
     audio={{ playing, progress: playing ? .36 : 0, reciter: 'Mishary Rashid Alafasy',
       activeKey: playing ? `67:${passages[index].numberInSurah}` : undefined,
       onToggle: () => setPlaying(value => !value) }}
     loading={false} error="" warning="" textScale={1} tajweed={false} saved={index === 0 && saved}
     layer={layer} onLayer={setLayer} word={word} onWord={(index, word) => setWord({ index, word })}
-    tafsir={{ text: index === 0 ? commentary : '', error: index === 0 ? '' : 'No commentary in this fixture.',
+    comparisons={index === 0 ? comparisons : []}
+    tafsir={{ text: index === 0 ? commentary : '', blocks: index === 0 ? [
+      { kind: 'heading', text: 'Allah’s Sovereignty' }, { kind: 'prose', text: commentary },
+    ] : undefined, error: index === 0 ? '' : 'No commentary in this fixture.',
       loading: false, onRetry: () => {} }}
     onBack={onBack} onBookmark={() => setSaved(value => !value)} onRetry={() => {}}
     onPrevious={page ? (step ? () => setStep(0) : undefined) :

@@ -31,8 +31,8 @@ Extracted from the CSS custom properties of the HTML references. The HTML is the
 
 | Role | Surah index | Reader · editorial | Reader · unified | Dhikr | Hadith | Home | **App** |
 |---|---|---|---|---|---|---|---|
-| canvas | #0B1214 | #0B1317 | #0B1317 | #0B120F | #0D1210 | — | #070D0B |
-| surface | — | — | — | #111915 | #121A16 | — | #12231E |
+| canvas | #0B1214 | #0B1317 | #0B1317 | #0B120F | #0D1210 | — | #080C0B |
+| surface | — | — | — | #111915 | #121A16 | — | #0F1816 |
 | ink | #F3EFE6 | #EDE7DB | #EDE7DB | #F2EDE4 | #F2ECE1 | — | #F2EFE9 |
 | ink soft | rgba(243,239,230,0.82) | rgba(237,231,219,0.80) | rgba(237,231,219,0.80) | rgba(242,237,228,0.80) | rgba(242,236,225,0.84) | — | #B8B4A8 |
 | muted | rgba(243,239,230,0.45) | rgba(237,231,219,0.50) | rgba(237,231,219,0.48) | rgba(242,237,228,0.48) | #9AA59E | — | #7D8882 |
@@ -66,6 +66,6 @@ Extracted from the CSS custom properties of the HTML references. The HTML is the
 
 ### Owner-locked implementation
 
-The owner selected the shared Obsidian-Forest and Parchment palette and spotlight on 2026-12-14. Outer canvas and glow center use the canvas and surface values in the App columns. The HTML columns retain their original values for visual comparison. Light `#795820` remains available for links and labeled controls requiring stronger contrast. The three-icon reader dock and translation label use the specified muted ink.
+The owner selected the shared Obsidian-Forest and Parchment palette and spotlight on 2026-12-14. Outer canvas and glow center use the canvas and surface values in the App columns. The HTML columns retain their original values for visual comparison. Light `#795820` remains available for links and labeled controls requiring stronger contrast. The three-icon dock and translation label retain the specified muted ink. The owner selected reader text gold `#B89652` in dark mode and `#9A7635` in light mode for the Bismillah, ayah medallions, expand arrows, and editorial ornament and mode labels.
 
-The native reader uses the same bundled Amiri Regular file as the Surah titles and Bismillah. Pure Mushaf retains source page boundaries and fits single-section pages within the measured viewport at default text scale, up to a 15-line budget when the font supports it. An exact printed Madani edition requires an authorized Madani font and verified line map.
+The native reader uses the same bundled Amiri Regular file as the Surah titles and Bismillah. Pure Mushaf retains source page boundaries and uses 2× Arabic leading with a scroll viewport that ends above the dock. An exact printed Madani edition requires an authorized Madani font and verified line map.

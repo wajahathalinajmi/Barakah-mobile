@@ -38,9 +38,10 @@ export function QuranText({ ayahs, colored, dark, mushaf, fitHeight=0, fitLines=
   const openingSurah = presentation?.openingSurah;
   const wash = !!presentation?.wash;
   const document = useMemo(() => readingDocument(ayahs, colored, rule => {
+    if (rule === defaultAyahMarkerColor) return tokens.goldText;
     const mapped = dark ? darkTajweedColor(rule) : rule;
-    return wash && rule !== defaultAyahMarkerColor ? softTajweed(mapped, color) : mapped;
-  }, { openingSurah, ornate }), [ayahs, colored, dark, color, wash, openingSurah, ornate]);
+    return wash ? softTajweed(mapped, color) : mapped;
+  }, { openingSurah, ornate }), [ayahs, colored, dark, color, tokens.goldText, wash, openingSurah, ornate]);
   const nativeDocument = useMemo(() => JSON.stringify(document), [document]);
   const textSize = (presentation?.textSize ?? (mushaf ? 25 : 23)) * textScale;
   const lineHeight = (presentation?.lineHeight ?? (mushaf ? 50 : 46)) * textScale;

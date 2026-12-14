@@ -4,12 +4,12 @@ const { readFileSync } = require('node:fs') as { readFileSync(path: string, enco
 
 it('retains the locked Sanctuary palette and grain values', () => {
   expect(sanctuaryTokens.dark).toMatchObject({
-    bgBase: '#070D0B', bgGlowCenter: '#12231E', inkPrimary: '#F2EFE9',
-    inkTranslation: '#B8B4A8', inkMuted: '#7D8882', goldPrimary: '#C9A45C', grainOpacity: 0.032,
+    bgBase: '#080C0B', bgGlowCenter: '#0F1816', inkPrimary: '#F2EFE9',
+    inkTranslation: '#B8B4A8', inkMuted: '#7D8882', goldPrimary: '#C9A45C', goldText: '#B89652', grainOpacity: 0.032,
   });
   expect(sanctuaryTokens.light).toMatchObject({
     bgBase: '#EFE6D5', bgGlowCenter: '#F5EFE2', inkPrimary: '#1C1915',
-    inkTranslation: '#4A463E', inkMuted: '#8C8272', goldPrimary: '#9A7635', grainOpacity: 0.028,
+    inkTranslation: '#4A463E', inkMuted: '#8C8272', goldPrimary: '#9A7635', goldText: '#9A7635', grainOpacity: 0.028,
   });
 });
 

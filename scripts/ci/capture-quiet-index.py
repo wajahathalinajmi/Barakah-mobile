@@ -78,16 +78,21 @@ def assert_immersive():
             raise RuntimeError(f"Immersive capture exposed reader chrome: {label}")
 
 
-def verify_mushaf_fit(theme):
+def verify_mushaf_clearance(theme):
     arabic = wait_for("mushaf-page-arabic")
     _, dock_top, _, _ = wait_for("Jump")
     if arabic[3] > dock_top - 12:
         raise RuntimeError(f"Page 562 Arabic reaches the dock in {theme}: {arabic[3]} vs {dock_top}.")
     adb("shell", "input", "swipe", "90", "1810", "90", "630", "350")
+    scrolled = wait_for("mushaf-page-arabic")
+    if scrolled == arabic or scrolled[3] > dock_top - 12:
+        raise RuntimeError(f"Page 562 did not scroll clear of the dock in {theme}: {arabic} -> {scrolled}.")
+    capture(f"mushaf-{theme}-scrolled")
+    adb("shell", "input", "swipe", "90", "360", "90", "1990", "220")
     if wait_for("mushaf-page-arabic") != arabic:
-        raise RuntimeError(f"Page 562 required vertical scrolling at the standard emulator size in {theme}.")
-    print(annotation("notice", f"Page 562 fit ({theme})",
-                     f"Arabic bounds {arabic}; dock starts at y={dock_top}px. Page stayed fixed during the vertical swipe."))
+        raise RuntimeError(f"Page 562 did not return to its opening in {theme}.")
+    print(annotation("notice", f"Page 562 clearance ({theme})",
+                     f"Arabic bounds {arabic} -> {scrolled}; dock starts at y={dock_top}px."))
 
 
 def capture(name):
@@ -149,7 +154,12 @@ def main():
             capture(f"reader-{theme}-saved")
             tap("Open full translation")
             wait_for("Full translation")
+            wait_for("Marmaduke Pickthall")
             capture(f"reader-{theme}-translation")
+            tap("Next Ayah")
+            wait_for("67 · Al-Mulk · Ayah 2")
+            tap("Previous Ayah")
+            wait_for("67 · Al-Mulk · Ayah 1")
             tap("Back to ayah")
             wait_for("1 / 30")
             tap("Reading layers")
@@ -185,8 +195,8 @@ def main():
             tap("Reading layers")
             tap("Pure Mushaf")
             wait_for("Page 562 / 604")
-            verify_mushaf_fit(theme)
             capture(f"mushaf-{theme}")
+            verify_mushaf_clearance(theme)
             tap_canvas("Hide reader controls")
             wait_for("Show reader controls")
             assert_immersive()
