@@ -9,7 +9,7 @@ const grainTiles = {
   84: require('../../../assets/sanctuary/grain-84.png'),
   85: require('../../../assets/sanctuary/grain-85.png'),
 };
-type PaperTreatment = { background: string; ambient: string[]; grainOpacity: number };
+type PaperTreatment = { background: string; ambient: readonly string[]; grainOpacity: number; stops?: readonly number[]; radius?: number; center?: number; blend?: 'multiply' | 'overlay' };
 type SurfaceProps = PropsWithChildren<{
   elevated?: boolean; grain?: keyof typeof grainTiles; paper?: PaperTreatment; ambientCenterY?: number;
 }>;
@@ -24,10 +24,10 @@ function Grain({ background, source, width, height, paper, ambientCenterY }: {
     <Rect x={0} y={0} width={width} height={height} color={background} />
     {paper && <Rect x={0} y={0} width={width} height={height}>
       {/* Ref: .ambient-light. The list-centered wash fades into the base paper. */}
-      <RadialGradient c={vec(width / 2, ambientCenterY)} r={Math.hypot(width / 2, height / 2)}
-        colors={paper.ambient} />
+      <RadialGradient c={vec(width / 2, ambientCenterY)} r={paper.radius ? Math.max(width, height) * paper.radius : Math.hypot(width / 2, height / 2)}
+        colors={[...paper.ambient]} positions={paper.stops ? [...paper.stops] : undefined} />
     </Rect>}
-    <Group layer={<Paint blendMode={paper ? 'multiply' : theme.grainBlend} opacity={paper?.grainOpacity ?? theme.grainOpacity} />}>
+    <Group layer={<Paint blendMode={paper?.blend ?? (paper ? 'multiply' : theme.grainBlend)} opacity={paper?.grainOpacity ?? theme.grainOpacity} />}>
       <Rect x={0} y={0} width={width} height={height}>
         <ImageShader image={tile} fit="none" tx="repeat" ty="repeat" x={0} y={0} width={128} height={128} />
       </Rect>
@@ -39,7 +39,7 @@ export function ArchivalSurface({ children, elevated, grain = 84, paper, ambient
   const theme = useSanctuaryTheme();
   const background = paper?.background ?? (elevated ? theme.elevated : theme.background);
   const [{ width, height }, setSize] = useState({ width: 0, height: 0 });
-  const centerY = ambientCenterY ?? height * 0.65;
+  const centerY = ambientCenterY ?? height * (paper?.center ?? 0.65);
 
   return <View
     style={{ flex: 1, backgroundColor: background }}
@@ -49,8 +49,8 @@ export function ArchivalSurface({ children, elevated, grain = 84, paper, ambient
       {Platform.OS === 'web'
         ? <View style={paper ? {
             flex: 1,
-            backgroundImage: `radial-gradient(circle ${Math.hypot(width / 2, height / 2)}px at 50% ${centerY}px, ${paper.ambient[0]}, ${paper.ambient[1]})`,
-          } : undefined}><Image source={grainTiles[grain]} resizeMode="repeat" style={{ width, height, opacity: paper?.grainOpacity ?? theme.grainOpacity }} /></View>
+            backgroundImage: `radial-gradient(circle ${paper.radius ? Math.max(width, height) * paper.radius : Math.hypot(width / 2, height / 2)}px at 50% ${centerY}px, ${paper.ambient.map((color, index) => paper.stops ? `${color} ${paper.stops[index] * 100}%` : color).join(', ')})`,
+          } : undefined}><Image source={grainTiles[grain]} resizeMode="repeat" style={{ width, height, opacity: paper?.grainOpacity ?? theme.grainOpacity, mixBlendMode: paper?.blend }} /></View>
         : <Grain background={background} source={grainTiles[grain]} width={width} height={height} paper={paper} ambientCenterY={centerY} />}
     </View>}
     {children}

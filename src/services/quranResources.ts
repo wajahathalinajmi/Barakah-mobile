@@ -33,3 +33,28 @@ export async function loadJuzStart(juz:number,signal:AbortSignal){
  const value=await quranJson<{number:number;edition?:{identifier?:string};ayahs:QuranAyah[]}>(`${API}/juz/${juz}/quran-uthmani?offset=0&limit=1`,signal);
  const first=value?.ayahs?.[0];if(value.number!==juz||value.edition?.identifier!=='quran-uthmani'||!first||first.juz!==juz||!Number.isInteger(first.page)||first.page<1||first.page>604||!first.surah||!Number.isInteger(first.surah.number)||first.surah.number<1||first.surah.number>114||!Number.isInteger(first.numberInSurah)||first.numberInSurah<1)throw Error('The source did not return valid Juz navigation metadata.');return first;
 }
+
+export const quranReciters = [
+  { id: 'ar.alafasy', name: 'Mishary Rashid Alafasy' },
+  { id: 'ar.husary', name: 'Mahmoud Khalil Al-Husary' },
+  { id: 'ar.abdurrahmaansudais', name: 'Abdurrahman Al-Sudais' },
+] as const;
+export type QuranReciter = typeof quranReciters[number]['id'];
+
+export async function loadAyahRecitation(surah: number, ayah: number, edition: QuranReciter, signal: AbortSignal) {
+  const result = await quranJson<QuranAyah & { edition?: { identifier?: string } }>(
+    `${API}/ayah/${surah}:${ayah}/${edition}`, signal,
+  );
+  if (result.surah?.number !== surah || result.numberInSurah !== ayah || result.edition?.identifier !== edition
+      || !result.audio || !/^https:\/\//i.test(result.audio)) {
+    throw Error('The source did not return the selected ayah and reciter.');
+  }
+  return result.audio;
+}
+
+export async function loadTransliteration(id: number, signal: AbortSignal) {
+  const edition = 'en.transliteration';
+  const value = chapter(await quranJson<Chapter>(`${API}/surah/${id}/${edition}`, signal), id, edition);
+  if (value.edition?.identifier !== edition) throw Error('The transliteration source could not be identified.');
+  return Object.fromEntries(value.ayahs.map(ayah => [ayah.numberInSurah, ayah.text]));
+}

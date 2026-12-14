@@ -46,7 +46,7 @@ export function BottomPanel({ state, emitter, navigateToTab, insets, readerOpen 
 export default function TabLayout() {
   const [readerCanvas, setReaderCanvas] = useState<ReaderCanvas>(null);
   return <IndexNavigation.Provider value={setReaderCanvas}><Tabs
-    tabBar={(props: BottomTabBarProps) => <BottomPanel {...props} readerOpen={readerCanvas !== null} fullBleedReader={readerCanvas === 'verse'} />}
+    tabBar={(props: BottomTabBarProps) => <BottomPanel {...props} readerOpen={readerCanvas !== null} fullBleedReader={readerCanvas !== null} />}
     backBehavior="history" screenOptions={{ headerShown: false }}
   >
     <Tabs.Screen name="index" options={{ title: 'Home' }} />

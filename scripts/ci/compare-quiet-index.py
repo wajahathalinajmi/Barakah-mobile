@@ -15,10 +15,10 @@ REFERENCE = ARTIFACT / "reference"
 REPORT = ARTIFACT / "comparison.md"
 
 
-def compare(theme):
+def compare(theme, reference=None):
     result = subprocess.run(
-        [sys.executable, "scripts/visual-qa.py", "compare", str(REFERENCE / f"{theme}.png"),
-         str(ARTIFACT / f"{theme}.png"), str(ARTIFACT / "comparison" / theme),
+        [sys.executable, "scripts/visual-qa.py", "compare", str(REFERENCE / f"{reference or theme}.png"),
+         str(ARTIFACT / f"{theme}.png"), str(ARTIFACT / "comparison" / (reference or theme)),
          "--ignore", "0", "0", "1116", "132", "--ignore", "0", "2406", "1116", "2478"],
         capture_output=True, text=True,
     )
@@ -83,7 +83,8 @@ def main():
               "Compared the CI fixture to the Illuminated Reader and Editorial Expand HTML.",
               "These are diagnostic differences. The HTML uses bundled Amiri and the Android view",
               "uses native Noto Naskh Arabic. The fixture uses sample content from the HTML.",
-              "The app's Mode / Jump / Audio & settings dock follows the unified reader reference.", ""]
+              "The dock follows the unified reader reference. Its immersive images use the same HTML with the reader chrome hidden.",
+              "The Mushaf fixture samples the opening page. It does not attest to exact Madani font or line mapping.", ""]
     for theme in ("dark", "light"):
         for suffix in ("", "-saved", "-translation", "-tafsir"):
             state = f"reader-{theme}{suffix}"
@@ -93,6 +94,20 @@ def main():
             result = compare(state)
             lines.append(f"- **{state}** — {result}")
             print(f"::notice title=Illuminated Study pixel diff ({state})::{result}")
+    lines += ["", "## Unified Reader and immersive states", ""]
+    for theme in ("dark", "light"):
+        for actual, reference in (
+            (f"reader-{theme}", f"study-{theme}"),
+            (f"study-{theme}-immersive", None),
+            (f"mushaf-{theme}", None),
+            (f"mushaf-{theme}-immersive", None),
+        ):
+            if not (ARTIFACT / f"{actual}.png").exists():
+                lines.append(f"- **{actual}** — Capture unavailable.")
+                continue
+            result = compare(actual, reference)
+            lines.append(f"- **{reference or actual}** — {result}")
+            print(f"::notice title=Unified Reader pixel diff ({reference or actual})::{result}")
     report = "\n".join(lines) + "\n"
     REPORT.write_text(report)
     if summary := os.environ.get("GITHUB_STEP_SUMMARY"):

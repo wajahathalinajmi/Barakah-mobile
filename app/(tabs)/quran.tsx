@@ -1,5 +1,5 @@
 import {stagingCurlEnabled} from '@/features/quran/immersive/stagingCurl';
-import { loadReading, loadRecitation, loadJuzStart, quranJson } from '@/services/quranResources';
+import { loadReading, loadRecitation, loadJuzStart, loadTransliteration, quranJson } from '@/services/quranResources';
 import { useFocusEffect } from 'expo-router';
 import { AppState, BackHandler } from 'react-native';
 import { useCallback } from 'react';
@@ -26,6 +26,8 @@ import { QuranTafsir } from '@/features/quran/QuranTafsir';
 import { BackToTop, usePageScroll } from '@/components/ScrollTools';
 import { IndexNavigation } from '@/features/quran/IndexNavigation';
 import { IlluminatedStudyReader, StudyAction, type StudyLayer } from '@/features/quran/IlluminatedStudyReader';
+import { ListeningSanctuary } from '@/features/quran/ListeningSanctuary';
+import { audioAyahKey, useReaderPlayback, type AudioAyah } from '@/features/quran/useReaderPlayback';
 import { QuietSurahIndex } from '@/features/quran/QuietSurahIndex';
 
 type Surah = { number: number; name: string; englishName: string; englishNameTranslation: string; numberOfAyahs: number; revelationType: string };
@@ -198,6 +200,14 @@ export function QuranReading({ listen = false, position, onIndex }: {
   const [retryKey, setRetryKey] = useState(0);
   const [mode, setMode] = useState<'verse' | 'mushaf'>(listen ? 'verse' : position?.mode ?? state.quran.mode ?? 'verse');
   const [studyLayer, setStudyLayer] = useState<StudyLayer>('translation');
+  const [editorialOpen, setEditorialOpen] = useState(false);
+  const [showTransliteration, setShowTransliteration] = useState(false);
+  const [transliteration, setTransliteration] = useState<{ surahId: number; rows: Record<number, string> }>();
+  const [transliterationError, setTransliterationError] = useState('');
+  const [pageSelection, setPageSelection] = useState<AudioAyah | null>(
+    position?.mode === 'mushaf' && position.ayah ? { surahId: position.surahId, ayah: position.ayah } : null,
+  );
+  const fidelityReader = !listen && !!onIndex;
   const setReaderCanvas = useContext(IndexNavigation);
   const illuminated = !listen && mode === 'verse';
   const theme = useSanctuaryTheme();
@@ -228,7 +238,49 @@ export function QuranReading({ listen = false, position, onIndex }: {
   const currentIndex = Math.max(0, selectedIndex);
   const currentAyah = verses[currentIndex];
   const passageKey = currentAyah ? `${surahId}:${currentAyah.numberInSurah}` : '';
-  const requestedTafsir = illuminated ? (studyLayer === 'tafsir' ? passageKey : '') : tafseerKey;
+  const selectedPageIndex = pageSelection ? pageAyahs.findIndex(item =>
+    item.surah?.number === pageSelection.surahId && item.numberInSurah === pageSelection.ayah) : -1;
+  const pageIndex = Math.max(0, selectedPageIndex);
+  const readerAyah = mode === 'mushaf' ? pageAyahs[pageIndex] : currentAyah;
+  const readerSurah = mode === 'mushaf' ? readerAyah?.surah : surah;
+  const requestedTafsir = illuminated ? (studyLayer === 'tafsir' || editorialOpen ? passageKey : '') : tafseerKey;
+  function audioTarget(item: Ayah | undefined): AudioAyah | undefined {
+    return item && { surahId: item.surah?.number ?? item.surahId ?? surahId, ayah: item.numberInSurah };
+  }
+  const readerTarget = fidelityReader && !loading && !error ? audioTarget(readerAyah) : undefined;
+  const playback = useReaderPlayback(readerTarget, from => {
+    const items = mode === 'mushaf' ? pageAyahs : verses;
+    const index = items.findIndex(item => {
+      const target = audioTarget(item);
+      return target?.surahId === from.surahId && target.ayah === from.ayah;
+    });
+    if (index < 0) return undefined;
+    const next = audioTarget(items[index + 1]);
+    if (next) {
+      if (mode === 'mushaf') setPageSelection(next);
+      else setSelectedAyah(next.ayah);
+      return next;
+    }
+    if (mode === 'mushaf' && page < 604) {
+      const count = items[index].surah?.numberOfAyahs;
+      const following = count && from.ayah < count
+        ? { surahId: from.surahId, ayah: from.ayah + 1 }
+        : from.surahId < 114 ? { surahId: from.surahId + 1, ayah: 1 } : undefined;
+      if (following) {
+        setPageSelection(following);
+        setPage(page + 1);
+      }
+      return following;
+    }
+    if (mode === 'verse' && from.surahId < 114) {
+      const following = { surahId: from.surahId + 1, ayah: 1 };
+      setSurahId(following.surahId);
+      setSelectedAyah(1);
+      return following;
+    }
+    return undefined;
+  });
+  const activeReaderKey = playback.target ? audioAyahKey(playback.target) : undefined;
   const currentTafsir = tafsirResult?.key === requestedTafsir ? tafsirResult : null;
   const turnVerses=(start:number)=>{setSelectedAyah(0);setVerseStart(start);listRef.current?.scrollToOffset({offset:0,animated:false});};
   const resumeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -268,15 +320,17 @@ export function QuranReading({ listen = false, position, onIndex }: {
     readJson<{ ayahs: Ayah[] }>(`${API}/page/${page}/${edition}`, controller.signal)
       .then((result) => {
         if (controller.signal.aborted || selection !== surahSelectionRef.current) return;
-        if (!result.ayahs.length || result.ayahs.some((ayah) => !ayah.numberInSurah || !ayah.surah?.number)) throw new Error('The Mushaf page did not include valid surah and ayah metadata.');
+        if (!result.ayahs.length || result.ayahs.some((ayah) => ayah.page !== page || !ayah.text || !ayah.numberInSurah || !ayah.surah?.number)) throw new Error('The Mushaf page did not include valid surah and ayah metadata.');
         setPageAyahs(result.ayahs);
         const first = result.ayahs[0];
+        const anchor = pageSelection && result.ayahs.find(item =>
+          item.surah?.number === pageSelection.surahId && item.numberInSurah === pageSelection.ayah) || first;
         setSurah(first.surah ?? null);
         setSurahId(first.surah!.number);
         updateState((draft) => {
           draft.quran.page = page;
-          draft.quran.lastSurah = first.surah?.number ?? draft.quran.lastSurah;
-          draft.quran.progress = { surahId: first.surah?.number ?? draft.quran.lastSurah, surahName: first.surah?.englishName ?? 'Qur’an', ayah: first.numberInSurah };
+          draft.quran.lastSurah = anchor.surah!.number;
+          draft.quran.progress = { surahId: anchor.surah!.number, surahName: anchor.surah!.englishName, ayah: anchor.numberInSurah };
         });
       })
       .catch((e: Error) => { if (!controller.signal.aborted && selection === surahSelectionRef.current) setError(e.message); })
@@ -290,9 +344,9 @@ export function QuranReading({ listen = false, position, onIndex }: {
 
   useEffect(()=>{
     const controller=new AbortController();setAudioUrls({});setAudioError('');player.pause();setActiveAudio('');
-    if(mode==='verse')void loadRecitation(surahId,controller.signal).then(value=>{if(!controller.signal.aborted)setAudioUrls(value);}).catch(()=>{if(!controller.signal.aborted)setAudioError('Recitation is unavailable. You can continue reading and retry the audio.');});
+    if(mode==='verse' && !fidelityReader)void loadRecitation(surahId,controller.signal).then(value=>{if(!controller.signal.aborted)setAudioUrls(value);}).catch(()=>{if(!controller.signal.aborted)setAudioError('Recitation is unavailable. You can continue reading and retry the audio.');});
     return()=>controller.abort();
-  },[mode,surahId,retryKey]);
+  },[mode,surahId,retryKey,fidelityReader]);
   useFocusEffect(useCallback(()=>()=>{player.pause();},[player]));
   useEffect(()=>{const sub=AppState.addEventListener('change',value=>{if(value!=='active')player.pause();});return()=>sub.remove();},[player]);
 
@@ -334,6 +388,18 @@ export function QuranReading({ listen = false, position, onIndex }: {
     return () => controller.abort();
   }, [requestedTafsir, tafsirRetry]);
 
+  useEffect(() => {
+    if (!illuminated || !showTransliteration) return;
+    const controller = new AbortController();
+    setTransliterationError('');
+    loadTransliteration(surahId, controller.signal).then(rows => {
+      if (!controller.signal.aborted) setTransliteration({ surahId, rows });
+    }).catch(() => {
+      if (!controller.signal.aborted) setTransliterationError('Transliteration could not load.');
+    });
+    return () => controller.abort();
+  }, [illuminated, showTransliteration, surahId, retryKey]);
+
   const suggestions = useMemo(() => rankSurahs(chapters, query), [query, chapters]);
 
   const playerPan = useRef(PanResponder.create({
@@ -345,26 +411,33 @@ export function QuranReading({ listen = false, position, onIndex }: {
     },
   })).current;
 
-  function changePage(delta: number) { juzAbort.current?.abort();surahSelectionRef.current++;setPage((previous) => Math.min(604, Math.max(1, previous + delta))); }
+  function changePage(delta: number) { playback.stop(); setPageSelection(null); juzAbort.current?.abort();surahSelectionRef.current++;setPage((previous) => Math.min(604, Math.max(1, previous + delta))); }
   function changeMode(next: 'verse' | 'mushaf') {
     if (next === mode) return;
+    playback.stop();
+    setEditorialOpen(false);
     juzAbort.current?.abort();
     surahSelectionRef.current++;
     if (next === 'verse') {
       setVerseStart(0);
-      setSelectedAyah(pageAyahs[0]?.numberInSurah ?? 0);
+      setSelectedAyah(readerAyah?.numberInSurah ?? 0);
+      if (readerSurah) setSurahId(readerSurah.number);
     } else if (currentAyah && currentAyah.page >= 1 && currentAyah.page <= 604) {
+      setPageSelection(audioTarget(currentAyah) ?? null);
       setPage(currentAyah.page);
     }
     setMode(next);
     updateState(draft => { draft.quran.mode = next; });
   }
 
-  function chooseSurah(item: Surah) {
+  function chooseSurah(item: Surah, ayah = 0) {
+    playback.stop();
+    setEditorialOpen(false);
+    setPageSelection(mode === 'mushaf' ? { surahId: item.number, ayah: 1 } : null);
     juzAbort.current?.abort();
     surahSelectionRef.current += 1;
     const selection = surahSelectionRef.current;
-    setSelectedAyah(0);setVerseStart(0);setSurahId(item.number); setSurah(item); setQuery('');
+    setSelectedAyah(ayah);setVerseStart(0);setSurahId(item.number); setSurah(item); setQuery('');
     setShowBookmarks(false);
     if (mode === 'mushaf') {
       setLoading(true); setError(''); setPageAyahs([]);
@@ -375,6 +448,8 @@ export function QuranReading({ listen = false, position, onIndex }: {
   }
 
   async function chooseJuz(juz:number){
+    playback.stop();
+    setPageSelection(null);
     juzAbort.current?.abort();const controller=new AbortController();juzAbort.current=controller;const selection=++surahSelectionRef.current;setLoading(true);setError('');
     try{const first=await loadJuzStart(juz,controller.signal);if(controller.signal.aborted||selection!==surahSelectionRef.current)return;
       if(mode==='mushaf'){if(first.page===page)setRetryKey(v=>v+1);else setPage(first.page);}
@@ -383,6 +458,7 @@ export function QuranReading({ listen = false, position, onIndex }: {
   }
 
   function openBookmark(item: TrackerState['quran']['bookmarks'][number]) {
+    playback.stop();
     juzAbort.current?.abort();surahSelectionRef.current++;
     const chapter = chapters.find((entry) => entry.number === item.surahId);
     if (!chapter) { Alert.alert('Surah list unavailable', 'Reload the Quran screen and try again.'); return; }
@@ -391,17 +467,22 @@ export function QuranReading({ listen = false, position, onIndex }: {
   }
 
   function toggleBookmark(ayah: Ayah) {
-    if (!surah) return;
-    const existing = state.quran.bookmarks.some((item) => item.surahId === surah.number && item.ayah === ayah.numberInSurah);
-    updateState((draft) => {
-      draft.quran.bookmarks = existing
-        ? draft.quran.bookmarks.filter((item) => !(item.surahId === surah.number && item.ayah === ayah.numberInSurah))
-        : [...draft.quran.bookmarks, { surahId: surah.number, surahName: surah.englishName, ayah: ayah.numberInSurah, text: ayah.text,
+    const owner = ayah.surah ?? surah;
+    if (!owner) return;
+    updateState(draft => {
+      const same = (item: TrackerState['quran']['bookmarks'][number]) =>
+        item.surahId === owner.number && item.ayah === ayah.numberInSurah;
+      draft.quran.bookmarks = draft.quran.bookmarks.some(same)
+        ? draft.quran.bookmarks.filter(item => !same(item))
+        : [...draft.quran.bookmarks, { surahId: owner.number, surahName: owner.englishName, ayah: ayah.numberInSurah, text: ayah.text,
           ...(Number.isInteger(ayah.page) && ayah.page >= 1 && ayah.page <= 604 ? { page: ayah.page } : {}) }];
     });
   }
 
-  function bookmark(ayah: Ayah) { return state.quran.bookmarks.some((item) => item.surahId === (ayah.surahId ?? surah?.number) && item.ayah === ayah.numberInSurah); }
+  function bookmark(ayah: Ayah) {
+    return state.quran.bookmarks.some(item => item.surahId === (ayah.surah?.number ?? ayah.surahId ?? surah?.number)
+      && item.ayah === ayah.numberInSurah);
+  }
 
   function play(ayah: Ayah) {
     const uri=audioUrls[ayah.numberInSurah]||ayah.audio;
@@ -420,21 +501,85 @@ export function QuranReading({ listen = false, position, onIndex }: {
     updateState(draft => { draft.quran.readerScale = value; });
   };
   const toggleTajweed = () => {
-    const next = !tajweed;
-    setTajweed(next);
-    updateState(draft => { draft.quran.tajweedEnabled = next; });
+    if (mode === 'mushaf') {
+      const next = script === 'tajweed' ? 'uthmani' : 'tajweed';
+      setScript(next);
+      updateState(draft => { draft.quran.mushafScript = next; });
+    } else {
+      const next = !tajweed;
+      setTajweed(next);
+      updateState(draft => { draft.quran.tajweedEnabled = next; });
+    }
   };
-  const lastRead = state.quran.progress?.surahId === surahId && state.quran.progress.ayah === currentAyah?.numberInSurah;
+  const colored = mode === 'mushaf' ? script === 'tajweed' : tajweed;
+  const lastRead = state.quran.progress?.surahId === readerSurah?.number
+    && state.quran.progress?.ayah === readerAyah?.numberInSurah;
   const audioControls = <QuranAudioControls buffering={audioStatus.isBuffering} error={audioStatus.error}
     playing={audioStatus.playing} currentTime={audioStatus.currentTime || 0} duration={audioStatus.duration || 0}
     enabled={!!activeAudio} onToggle={() => { if (audioStatus.playing) player.pause(); else player.play(); }}
     onSeek={seconds => { void player.seekTo(seconds); }} />;
-  const availableAyah = !loading && !error ? currentAyah : undefined;
+  const availableAyah = !loading && !error ? readerAyah : undefined;
+  const selectVerse = (next: number) => {
+    playback.stop();
+    setSelectedAyah(next);
+    setWordContext(null);
+  };
+  const previousSurah = chapters.find(item => item.number === surahId - 1);
+  const nextSurah = chapters.find(item => item.number === surahId + 1);
+  function turnStudy(delta: -1 | 1) {
+    const adjacent = verses[currentIndex + delta];
+    if (adjacent) selectVerse(adjacent.numberInSurah);
+    else if (delta < 0 && previousSurah) chooseSurah(previousSurah, previousSurah.numberOfAyahs);
+    else if (delta > 0 && nextSurah) chooseSurah(nextSurah, 1);
+  }
+  function selectPage(next: number) {
+    if (!Number.isInteger(next) || next < 1 || next > 604) return;
+    playback.stop();
+    juzAbort.current?.abort();
+    setPageSelection(null);
+    if (next !== page) {
+      surahSelectionRef.current++;
+      setPage(next);
+    }
+    if (mode !== 'mushaf') {
+      setMode('mushaf');
+      updateState(draft => { draft.quran.mode = 'mushaf'; });
+    }
+  }
+  function playReaderAyah(index?: number) {
+    if (mode === 'mushaf' && index !== undefined) {
+      const target = audioTarget(pageAyahs[index]);
+      if (target) {
+        setPageSelection(target);
+        playback.toggle(target);
+      }
+    } else {
+      playback.toggle(readerTarget);
+    }
+  }
+  function playNeighbor(delta: number) {
+    const items = mode === 'mushaf' ? pageAyahs : verses;
+    const next = audioTarget(items[(mode === 'mushaf' ? pageIndex : currentIndex) + delta]);
+    if (!next) return;
+    if (mode === 'mushaf') setPageSelection(next);
+    else setSelectedAyah(next.ayah);
+    playback.toggle(next);
+  }
 
-  if (illuminated && onIndex) return <IlluminatedStudyReader
-    surahId={surahId} surahName={surah?.englishName} ayahCount={surah?.numberOfAyahs}
+  if (fidelityReader && onIndex) return <IlluminatedStudyReader
+    surahId={readerSurah?.number ?? surahId} surahName={readerSurah?.englishName}
+    surahArabic={readerSurah?.name} ayahCount={readerSurah?.numberOfAyahs}
+    page={mode === 'mushaf' ? { number: page, ayahs: pageAyahs, activeIndex: pageIndex } : undefined}
+    transliteration={showTransliteration && transliteration?.surahId === surahId && availableAyah
+      ? transliteration.rows[availableAyah.numberInSurah] : undefined}
+    onEditorial={setEditorialOpen}
+    audio={{
+      playing: playback.status.playing, buffering: playback.pending || playback.status.isBuffering,
+      progress: playback.status.duration ? Math.min(1, playback.status.currentTime / playback.status.duration) : 0,
+      reciter: playback.reciterName, activeKey: activeReaderKey, error: playback.error, onToggle: playReaderAyah,
+    }}
     ayah={availableAyah} layer={studyLayer} onLayer={setStudyLayer} textScale={textScale}
-    loading={loading} error={error} warning={readingWarning} tajweed={tajweed}
+    loading={loading} error={error} warning={readingWarning} tajweed={colored}
     saved={!!availableAyah && bookmark(availableAyah)}
     word={wordContext?.key === passageKey ? wordContext ?? undefined : undefined}
     tafsir={{ text: currentTafsir?.text ?? '', error: currentTafsir?.error ?? '',
@@ -444,9 +589,16 @@ export function QuranReading({ listen = false, position, onIndex }: {
       setWordContext({ key: passageKey, word, index });
       updateState(draft => { draft.quran.focus = { key: passageKey, index }; });
     }}
-    onPrevious={availableAyah && currentIndex > 0 ? () => setSelectedAyah(verses[currentIndex - 1].numberInSurah) : undefined}
-    onNext={availableAyah && currentIndex < verses.length - 1 ? () => setSelectedAyah(verses[currentIndex + 1].numberInSurah) : undefined}
-    modeOptions={close => <StudyAction label="Open Mushaf" onPress={() => { changeMode('mushaf'); close(); }} />}
+    onPrevious={availableAyah && (mode === 'mushaf' ? page > 1 : currentIndex > 0 || previousSurah)
+      ? () => mode === 'mushaf' ? changePage(-1) : turnStudy(-1) : undefined}
+    onNext={availableAyah && (mode === 'mushaf' ? page < 604 : currentIndex < verses.length - 1 || nextSurah)
+      ? () => mode === 'mushaf' ? changePage(1) : turnStudy(1) : undefined}
+    modeOptions={close => <>
+      <StudyAction label="Illuminated Study" selected={mode === 'verse'} onPress={() => { changeMode('verse'); close(); }} />
+      <StudyAction label="Pure Mushaf" selected={mode === 'mushaf'} onPress={() => { changeMode('mushaf'); close(); }} />
+      {mode === 'mushaf' && stagingCurlEnabled() && <StudyAction label="Open page-curl reader"
+        onPress={() => { close(); router.push('../mushaf-reader'); }} />}
+    </>}
     jumpOptions={close => <>
       <TextInput accessibilityLabel="Search Surahs" placeholder="Search Surahs" value={query} onChangeText={setQuery}
         placeholderTextColor={theme.secondary} style={[typography.ui, {
@@ -456,9 +608,15 @@ export function QuranReading({ listen = false, position, onIndex }: {
         onPress={() => { chooseSurah(item); close(); }} />)}
       {!!query.trim() && !suggestions.length && <Text style={[typography.ui, { color: theme.secondary }]}>No matching Surahs.</Text>}
       {!!catalogFailure && <StudyAction label="Retry Surah list" onPress={retryReading} />}
-      {verses.length > 0 && <QuranSelect compact label="Jump to ayah" value={String(availableAyah?.numberInSurah ?? '')}
+      {mode === 'verse' && verses.length > 0 && <QuranSelect compact label="Jump to ayah" value={String(availableAyah?.numberInSurah ?? '')}
         options={verses.map(ayah => ({ value: String(ayah.numberInSurah), label: `Ayah ${ayah.numberInSurah}` }))}
-        onChange={value => { setSelectedAyah(Number(value)); close(); }} />}
+        onChange={value => { selectVerse(Number(value)); close(); }} />}
+      {mode === 'mushaf' && pageAyahs.length > 0 && <QuranSelect compact label="Ayah on this page" value={String(pageIndex)}
+        options={pageAyahs.map((item, index) => ({ value: String(index), label: `${item.surah?.englishName} · Ayah ${item.numberInSurah}` }))}
+        onChange={value => { playback.stop(); setPageSelection(audioTarget(pageAyahs[Number(value)]) ?? null); close(); }} />}
+      <QuranSelect compact label="Jump to Mushaf page" value={String(page)}
+        options={Array.from({ length: 604 }, (_, index) => ({ value: String(index + 1), label: `Page ${index + 1}` }))}
+        onChange={value => { selectPage(Number(value)); close(); }} />
       <QuranSelect label="Jump to Juz" value="" options={[
         { value: '', label: 'Jump to Juz' },
         ...Array.from({ length: 30 }, (_, index) => ({ value: String(index + 1), label: `Juz ${index + 1}` })),
@@ -468,12 +626,22 @@ export function QuranReading({ listen = false, position, onIndex }: {
         label={`${item.surahName} · Ayah ${item.ayah}`} onPress={() => { openBookmark(item); close(); }} />)
         : <Text style={[typography.ui, { color: theme.secondary }]}>No ayahs saved yet.</Text>}
     </>}
-    settings={<>
-      {availableAyah && <StudyAction label={audioStatus.playing && activeAudio === (audioUrls[availableAyah.numberInSurah] || availableAyah.audio)
-        ? 'Pause this ayah' : 'Play this ayah'} onPress={() => play(availableAyah)} />}
-      {audioControls}
-      {!!audioError && <><Text style={[typography.ui, { color: theme.secondary }]}>{audioError}</Text>
-        <StudyAction label="Retry audio" onPress={retryReading} /></>}
+    settings={<ListeningSanctuary playback={playback}
+      surah={chapters.find(item => item.number === playback.target?.surahId)?.englishName ?? readerSurah?.englishName ?? 'Quran'}
+      ayah={playback.target?.ayah ?? availableAyah?.numberInSurah}
+      onToggle={() => playback.toggle(playback.target ?? readerTarget)}
+      onPrevious={(mode === 'mushaf' ? pageIndex : currentIndex) > 0 ? () => playNeighbor(-1) : undefined}
+      onNext={(mode === 'mushaf' ? pageIndex < pageAyahs.length - 1 : currentIndex < verses.length - 1)
+        ? () => playNeighbor(1) : undefined} />}
+    readingOptions={<>
+      {mode === 'verse' && <>
+        <StudyAction label={showTransliteration ? 'Hide transliteration' : 'Show transliteration'}
+          selected={showTransliteration} onPress={() => setShowTransliteration(value => !value)} />
+        {showTransliteration && !!transliterationError && <>
+          <Text accessibilityLiveRegion="polite" style={[typography.ui, { color: theme.secondary }]}>{transliterationError}</Text>
+          <StudyAction label="Retry transliteration" onPress={retryReading} />
+        </>}
+      </>}
       <Text accessibilityRole="header" style={[typography.ui, { color: theme.secondary }]}>Arabic text size</Text>
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
         <StudyAction label="A−" accessibilityLabel="Decrease Arabic text size" disabled={textScale <= .8}
@@ -482,8 +650,8 @@ export function QuranReading({ listen = false, position, onIndex }: {
         <StudyAction label="A+" accessibilityLabel="Increase Arabic text size" disabled={textScale >= 1.4}
           onPress={() => setTextSize(Math.min(1.4, Math.round((textScale + .1) * 10) / 10))} />
       </View>
-      <StudyAction label={tajweed ? 'Turn off Tajweed colors' : 'Turn on Tajweed colors'} selected={tajweed} onPress={toggleTajweed} />
-      {tajweed && <View style={{ gap: 8 }}>
+      <StudyAction label={colored ? 'Turn off Tajweed wash' : 'Turn on Tajweed wash'} selected={colored} onPress={toggleTajweed} />
+      {colored && <View style={{ gap: 8 }}>
         <Text accessibilityRole="header" style={[typography.ui, { color: theme.secondary }]}>Tajweed color key</Text>
         {TAJWEED_KEY.map(([color, label]) => <View key={label} style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
           <View style={{ width: 8, height: 8, backgroundColor: c.dark ? darkTajweedColor(color) : color }} />
@@ -491,8 +659,9 @@ export function QuranReading({ listen = false, position, onIndex }: {
         </View>)}
       </View>}
       {availableAyah && <StudyAction label={lastRead ? 'Last read ayah' : 'Set as last read'} selected={lastRead} onPress={() => updateState(draft => {
-        draft.quran.lastSurah = surahId;
-        draft.quran.progress = { surahId, surahName: surah?.englishName ?? `Surah ${surahId}`, ayah: availableAyah.numberInSurah };
+        const id = readerSurah?.number ?? surahId;
+        draft.quran.lastSurah = id;
+        draft.quran.progress = { surahId: id, surahName: readerSurah?.englishName ?? `Surah ${id}`, ayah: availableAyah.numberInSurah };
       })} />}
       <Text style={[typography.ui, { color: theme.secondary }]}>Arabic text and Saheeh International meaning · Al Quran Cloud</Text>
     </>} />;

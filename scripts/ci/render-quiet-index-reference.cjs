@@ -51,6 +51,34 @@ async function renderReader(page) {
   }
 }
 
+async function renderUnifiedReader(page) {
+  const source = fs.readFileSync('docs/design/references/barakah_unified_quran_reader_pure_mushaf_illuminated_study.html', 'utf8')
+    .replace(/<link\b[^>]*https:\/\/fonts\.(?:googleapis|gstatic)\.com[^>]*>/g, '')
+    .replace('</head>', `<style>${fontCSS}
+      .device-frame { width: 390px; height: 844px; }
+      .device-screen { --font-arabic: 'Amiri', serif; }
+      .capture-immersive :is(.chrome-top,.chrome-bottom,.silk-ribbon-btn,.status-bar) {
+        visibility: hidden;
+      }
+    </style></head>`);
+  for (const [theme, selector] of [['dark', 'night'], ['light', 'day']]) {
+    await page.setContent(source, { waitUntil: 'load' });
+    const screen = page.locator('.device-screen');
+    const { width, height } = await screen.boundingBox();
+    assert.deepEqual([width, height], [372, 826]);
+    await page.locator(`#dockThemeBtns [data-theme=${selector}]`).click();
+    await page.evaluate(async () => { await document.fonts.ready; });
+    for (const [name, mode] of [['mushaf', 'mushaf'], ['study', 'study']]) {
+      await page.locator(`#dockReaderBtns [data-reader=${mode}]`).click();
+      await screen.evaluate(root => { root.classList.remove('capture-immersive'); });
+      await page.mouse.move(8, 8);
+      await screen.screenshot({ path: `${output}/${name}-${theme}.png`, scale: 'device', animations: 'disabled' });
+      await screen.evaluate(root => { root.classList.add('capture-immersive'); });
+      await screen.screenshot({ path: `${output}/${name}-${theme}-immersive.png`, scale: 'device', animations: 'disabled' });
+    }
+  }
+}
+
 async function run() {
   fs.mkdirSync(output, { recursive: true });
   const browser = await chromium.launch({
@@ -103,6 +131,7 @@ async function run() {
       await screen.screenshot({ path: `${output}/${theme}-saved.png`, scale: 'device' });
     }
     await renderReader(page);
+    await renderUnifiedReader(page);
   } finally {
     await browser.close();
   }

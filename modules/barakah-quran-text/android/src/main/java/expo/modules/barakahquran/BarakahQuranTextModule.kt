@@ -1,6 +1,12 @@
 package expo.modules.barakahquran
 
+import android.animation.ValueAnimator
 import android.content.Context
+import android.os.Bundle
+import android.graphics.Canvas
+import android.graphics.Paint
+import android.graphics.Path
+import android.graphics.RectF
 import android.graphics.Color
 import android.graphics.Typeface
 import android.text.Layout
@@ -8,11 +14,14 @@ import android.text.Spannable
 import android.text.SpannableString
 import android.text.style.BackgroundColorSpan
 import android.text.style.ForegroundColorSpan
+import android.text.style.ReplacementSpan
 import android.util.TypedValue
 import android.view.Gravity
 import android.view.HapticFeedbackConstants
 import android.view.MotionEvent
 import android.view.ViewConfiguration
+import android.view.View
+import android.view.accessibility.AccessibilityNodeInfo
 import android.widget.TextView
 import expo.modules.kotlin.AppContext
 import expo.modules.kotlin.modules.Module
@@ -66,8 +75,13 @@ class BarakahQuranTextModule : Module() {
       MilestonePosterRenderer.create(context, days, title, color, name)
     }
     View(BarakahQuranTextView::class) {
-      Events("onContentSize", "onWord")
+      Events("onContentSize", "onWord", "onMedallion", "onCanvasTap")
       Prop("fitHeight") { view: BarakahQuranTextView, value: Double -> view.fitHeightDp = value.toFloat() }
+      Prop("centered") { view: BarakahQuranTextView, value: Boolean -> view.centered = value }
+      Prop("canvasTapEnabled") { view: BarakahQuranTextView, value: Boolean -> view.canvasTapEnabled = value }
+      Prop("markerColor") { view: BarakahQuranTextView, value: String -> view.markerColor = Color.parseColor(value) }
+      Prop("activeMarker") { view: BarakahQuranTextView, value: Int -> view.activeMarker = value }
+      Prop("animateMarker") { view: BarakahQuranTextView, value: Boolean -> view.animateMarker = value }
       Prop("justify") { view: BarakahQuranTextView, value: Boolean -> view.justify = value }
       Prop("document") { view: BarakahQuranTextView, value: String -> view.document = JSONObject(value) }
       Prop("textColor") { view: BarakahQuranTextView, value: String -> view.ink = Color.parseColor(value) }
@@ -85,6 +99,17 @@ class BarakahQuranTextModule : Module() {
 class BarakahQuranTextView(context: Context, appContext: AppContext) : ExpoView(context, appContext) {
   private val onContentSize by EventDispatcher()
   private val onWord by EventDispatcher()
+  private val onMedallion by EventDispatcher()
+  private val markerActionBase = 0x321000
+  private val onCanvasTap by EventDispatcher()
+  private val medallions = mutableListOf<AyahMedallionSpan>()
+  private var shimmer = 0.55f
+  private var breathing: ValueAnimator? = null
+  var centered = false
+  var canvasTapEnabled = false
+  var markerColor = Color.rgb(201, 164, 92)
+  var activeMarker = -1
+  var animateMarker = false
   private val reader = TextView(context)
   var document = JSONObject("{\"text\":\"\",\"spans\":[],\"words\":[],\"id\":\"\"}")
   var fitHeightDp = 0f
@@ -118,8 +143,25 @@ class BarakahQuranTextView(context: Context, appContext: AppContext) : ExpoView(
     reader.letterSpacing = 0f
     reader.setHorizontallyScrolling(false)
     addView(reader, LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT))
+    reader.accessibilityDelegate = object : View.AccessibilityDelegate() {
+      override fun onInitializeAccessibilityNodeInfo(host: View, info: AccessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(host, info)
+        for (marker in medallions) {
+          val verb = if (marker.passageIndex == activeMarker) "Pause" else "Play"
+          info.addAction(AccessibilityNodeInfo.AccessibilityAction(markerActionBase + marker.passageIndex,
+            "$verb ayah ${marker.label}"))
+        }
+      }
+
+      override fun performAccessibilityAction(host: View, action: Int, args: Bundle?): Boolean {
+        val index = action - markerActionBase
+        if (!medallions.any { it.passageIndex == index }) return super.performAccessibilityAction(host, action, args)
+        onMedallion(mapOf("passageIndex" to index))
+        return true
+      }
+    }
     reader.setOnTouchListener { _, event ->
-      if (!wordPressEnabled) return@setOnTouchListener false
+      if (!wordPressEnabled && !canvasTapEnabled && medallions.isEmpty()) return@setOnTouchListener false
       when (event.actionMasked) {
         MotionEvent.ACTION_DOWN -> { downX = event.x; downY = event.y; moved = false; true }
         MotionEvent.ACTION_MOVE -> {
@@ -130,24 +172,13 @@ class BarakahQuranTextView(context: Context, appContext: AppContext) : ExpoView(
         MotionEvent.ACTION_UP -> {
           if (!moved) {
             reader.performClick()
-            val textLayout = reader.layout
-            if (textLayout != null) {
-              val y = event.y.toInt() - reader.totalPaddingTop
-              val x = event.x - reader.totalPaddingLeft
-              if (y in 0 until textLayout.height) {
-                val line = textLayout.getLineForVertical(y)
-                if (x >= textLayout.getLineLeft(line) && x <= textLayout.getLineRight(line)) {
-                  val offset = textLayout.getOffsetForHorizontal(line, x)
-                  val words = document.getJSONArray("words")
-                  for (index in 0 until words.length()) {
-                    val word = words.getJSONObject(index)
-                    if (offset >= word.getInt("start") && offset < word.getInt("end")) {
-                      onWord(mapOf("index" to word.getInt("index"), "word" to word.getString("text")))
-                      break
-                    }
-                  }
-                }
-              }
+            val y = event.y - reader.totalPaddingTop
+            val x = event.x - reader.totalPaddingLeft
+            val marker = medallions.filter { it.hit(x, y) }.minByOrNull { abs(x - it.centerX()) }
+            if (marker != null) {
+              onMedallion(mapOf("passageIndex" to marker.passageIndex))
+            } else if (!wordPressEnabled || !selectWordAt(x, y)) {
+              if (canvasTapEnabled) onCanvasTap(emptyMap<String, Any>())
             }
           }
           true
@@ -157,12 +188,127 @@ class BarakahQuranTextView(context: Context, appContext: AppContext) : ExpoView(
     }
   }
 
+  private fun selectWordAt(x: Float, y: Float): Boolean {
+    val layout = reader.layout ?: return false
+    if (y < 0 || y >= layout.height) return false
+    val line = layout.getLineForVertical(y.toInt())
+    if (x < layout.getLineLeft(line) || x > layout.getLineRight(line)) return false
+    val offset = layout.getOffsetForHorizontal(line, x)
+    val words = document.getJSONArray("words")
+    for (index in 0 until words.length()) {
+      val word = words.getJSONObject(index)
+      if (offset >= word.getInt("start") && offset < word.getInt("end")) {
+        onWord(mapOf("index" to word.getInt("index"), "word" to word.getString("text")))
+        return true
+      }
+    }
+    return false
+  }
+
+  override fun onDetachedFromWindow() {
+    breathing?.cancel()
+    breathing = null
+    super.onDetachedFromWindow()
+  }
+
+  override fun onAttachedToWindow() {
+    super.onAttachedToWindow()
+    updateMedallionMotion()
+  }
+
+  private fun updateMedallionMotion() {
+    val enabled = animateMarker && activeMarker >= 0 && isAttachedToWindow
+      && (android.os.Build.VERSION.SDK_INT < 26 || ValueAnimator.areAnimatorsEnabled())
+    if (enabled && breathing == null) {
+      breathing = ValueAnimator.ofFloat(0.2f, 0.74f).apply {
+        duration = 1600
+        repeatCount = ValueAnimator.INFINITE
+        repeatMode = ValueAnimator.REVERSE
+        addUpdateListener {
+          shimmer = it.animatedValue as Float
+          reader.invalidate()
+        }
+        start()
+      }
+    } else if (!enabled && breathing != null) {
+      breathing?.cancel()
+      breathing = null
+      shimmer = 0.55f
+    }
+  }
+
+  private inner class AyahMedallionSpan(val passageIndex: Int, val label: String) : ReplacementSpan() {
+    private val bounds = RectF()
+    private val outline = Path()
+    private val brush = Paint(Paint.ANTI_ALIAS_FLAG)
+
+    private fun width(paint: Paint) = (paint.textSize * if (label.length > 2) 1.08f else 0.91f)
+    override fun getSize(paint: Paint, text: CharSequence, start: Int, end: Int, fm: Paint.FontMetricsInt?): Int =
+      ceil(width(paint).toDouble()).toInt()
+
+    // Use the existing shaping context and replace only the app-added bracket marker.
+    override fun draw(canvas: Canvas, text: CharSequence, start: Int, end: Int, x: Float, top: Int,
+      y: Int, bottom: Int, paint: Paint) {
+      val size = width(paint)
+      val centerX = x + size / 2f
+      val centerY = y - paint.textSize * 0.27f
+      val radius = size * 0.35f
+      val shoulder = radius * 0.415f
+      bounds.set(x, top.toFloat(), x + size, bottom.toFloat())
+      outline.reset()
+      outline.moveTo(centerX - shoulder, centerY - radius)
+      outline.lineTo(centerX + shoulder, centerY - radius)
+      outline.lineTo(centerX + radius, centerY - shoulder)
+      outline.lineTo(centerX + radius, centerY + shoulder)
+      outline.lineTo(centerX + shoulder, centerY + radius)
+      outline.lineTo(centerX - shoulder, centerY + radius)
+      outline.lineTo(centerX - radius, centerY + shoulder)
+      outline.lineTo(centerX - radius, centerY - shoulder)
+      outline.close()
+      brush.set(paint)
+      brush.color = markerColor
+      brush.isAntiAlias = true
+      if (passageIndex == activeMarker) {
+        brush.style = Paint.Style.FILL
+        brush.alpha = (shimmer * 40f).toInt()
+        canvas.drawCircle(centerX, centerY, radius * 1.29f, brush)
+      }
+      brush.alpha = if (passageIndex == activeMarker) 255 else 216
+      brush.style = Paint.Style.STROKE
+      brush.strokeWidth = resources.displayMetrics.density * 0.75f
+      canvas.drawPath(outline, brush)
+      brush.style = Paint.Style.FILL
+      brush.textSize = paint.textSize * 0.48f
+      brush.textAlign = Paint.Align.CENTER
+      canvas.drawText(label, centerX, centerY - (brush.ascent() + brush.descent()) / 2f, brush)
+    }
+
+    fun centerX() = bounds.centerX()
+    fun hit(x: Float, y: Float): Boolean {
+      if (bounds.isEmpty) return false
+      val halfTarget = resources.displayMetrics.density * 24f
+      return abs(x - centerX()) <= maxOf(halfTarget, bounds.width() / 2f)
+        && abs(y - bounds.centerY()) <= maxOf(halfTarget, bounds.height() / 2f)
+    }
+  }
+
   fun renderDocument() {
     if (android.os.Build.VERSION.SDK_INT >= 26) {
       reader.justificationMode = if (justify) Layout.JUSTIFICATION_MODE_INTER_WORD else Layout.JUSTIFICATION_MODE_NONE
       reader.breakStrategy = if (justify) Layout.BREAK_STRATEGY_HIGH_QUALITY else Layout.BREAK_STRATEGY_SIMPLE
     }
+    reader.gravity = (if (centered) Gravity.CENTER_HORIZONTAL else Gravity.RIGHT) or Gravity.TOP
     val content = SpannableString(document.getString("text"))
+    medallions.clear()
+    document.optJSONArray("markers")?.let { markers ->
+      for (index in 0 until markers.length()) {
+        val marker = markers.getJSONObject(index)
+        val span = AyahMedallionSpan(marker.getInt("passageIndex"), marker.getString("label"))
+        content.setSpan(span, marker.getInt("start"), marker.getInt("end"), Spannable.SPAN_EXCLUSIVE_EXCLUSIVE)
+        medallions.add(span)
+      }
+    }
+    updateMedallionMotion()
     val spans = document.getJSONArray("spans")
     for (index in 0 until spans.length()) {
       val span = spans.getJSONObject(index)

@@ -43,9 +43,32 @@ def wait_for(label):
                        f"Visible labels: {[v for v in labels if v][:18]}. Last error: {last_error}")
 
 
-def tap(label):
+def tap(label, milliseconds=None):
     left, top, right, bottom = wait_for(label)
-    adb("shell", "input", "tap", str((left + right) // 2), str((top + bottom) // 2))
+    x, y = str((left + right) // 2), str((top + bottom) // 2)
+    if milliseconds:
+        adb("shell", "input", "swipe", x, y, x, y, str(milliseconds))
+    else:
+        adb("shell", "input", "tap", x, y)
+
+
+def tap_canvas(label):
+    wait_for(label)
+    # Blank side gutter, outside native glyph and medallion touch zones.
+    adb("shell", "input", "tap", "40", "1400")
+
+
+def swipe(next_page=True):
+    start, end = ("230", "880") if next_page else ("880", "230")
+    adb("shell", "input", "swipe", start, "1400", end, "1400", "320")
+
+
+def assert_immersive():
+    xml = ET.parse(OUTPUT / "window.xml")
+    labels = {node.get("text") or node.get("content-desc") for node in xml.iter("node")}
+    for label in ("Reading layers", "Back to Surah index", "Bookmark", "Remove bookmark"):
+        if label in labels:
+            raise RuntimeError(f"Immersive capture exposed reader chrome: {label}")
 
 
 def capture(name):
@@ -107,16 +130,49 @@ def main():
             capture(f"reader-{theme}-translation")
             tap("Back to ayah")
             wait_for("1 / 30")
-            tap("Mode")
+            tap("Reading layers")
             tap("Tafsir")
             tap("Open full tafsir")
             wait_for("Source on Quran.com ↗")
             capture(f"reader-{theme}-tafsir")
             tap("Back to ayah")
-            tap("Next ayah")
-            wait_for("2 / 30")
-            tap("Previous ayah")
+            tap("Reading layers")
+            tap("Translation")
+            tap("Play recitation")
+            wait_for("Pause recitation")
+            capture(f"reader-{theme}-playing")
+            tap("Open Listening Sanctuary")
+            wait_for("Listening Sanctuary")
+            tap("Back to ayah")
+            tap("Pause recitation")
+            tap("Play recitation", milliseconds=650)
+            wait_for("Listening Sanctuary")
+            tap("Back to ayah")
+            tap_canvas("Hide reader controls")
+            wait_for("Show reader controls")
+            assert_immersive()
+            capture(f"study-{theme}-immersive")
+            swipe()
+            wait_for("He who created death and life to test you as to which of you is best in deed — and He is the Exalted in Might, the Forgiving.")
+            assert_immersive()
+            swipe(next_page=False)
+            wait_for("Blessed is He in whose hand is dominion, and He is over all things competent.")
+            assert_immersive()
+            tap_canvas("Show reader controls")
             wait_for("1 / 30")
+            tap("Reading layers")
+            tap("Pure Mushaf")
+            wait_for("Page 562 / 604")
+            capture(f"mushaf-{theme}")
+            tap_canvas("Hide reader controls")
+            wait_for("Show reader controls")
+            assert_immersive()
+            capture(f"mushaf-{theme}-immersive")
+            swipe()
+            wait_for("Show reader controls")
+            assert_immersive()
+            tap_canvas("Show reader controls")
+            wait_for("Page 563 / 604")
             tap("Back to Surah index")
     except Exception:
         try:

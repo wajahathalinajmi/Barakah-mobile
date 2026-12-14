@@ -3,14 +3,23 @@ import { act, mount } from './mounted';
 import { IlluminatedStudyReader } from '../src/features/quran/IlluminatedStudyReader';
 
 jest.mock('react-native', () => ({
-  View: 'View', Text: 'Text', Pressable: 'Pressable', ScrollView: 'ScrollView', ActivityIndicator: 'ActivityIndicator',
+  Platform: { OS: 'web' }, View: 'View', Text: 'Text', Pressable: 'Pressable', ScrollView: 'ScrollView', ActivityIndicator: 'ActivityIndicator',
   Modal: ({ children, visible }: { children: React.ReactNode; visible: boolean }) => {
     const React = require('react') as typeof import('react');
     return visible ? React.createElement(React.Fragment, null, children) : null;
   },
   Linking: { openURL: jest.fn() }, PanResponder: { create: jest.fn(() => ({ panHandlers: {} })) },
-  StyleSheet: { hairlineWidth: .5, create: (styles: unknown) => styles },
+  StyleSheet: { hairlineWidth: .5, absoluteFill: {}, create: (styles: unknown) => styles },
 }));
+jest.mock('expo-status-bar', () => ({ StatusBar: 'StatusBar' }));
+jest.mock('expo', () => ({ requireOptionalNativeModule: () => null }));
+jest.mock('react-native-reanimated', () => ({
+  __esModule: true, default: { View: 'AnimatedView' },
+  useSharedValue: (value: number) => ({ value }),
+  useAnimatedStyle: (style: () => unknown) => style(),
+  withTiming: (value: number) => value,
+}));
+jest.mock('../src/features/sanctuary/VectorIcon', () => ({ VectorIcon: 'VectorIcon' }));
 jest.mock('react-native-safe-area-context', () => ({
   SafeAreaProvider: 'SafeAreaProvider', SafeAreaView: 'SafeAreaView',
   useSafeAreaInsets: () => ({ top: 24, bottom: 24, left: 0, right: 0 }),
@@ -36,7 +45,7 @@ function fixture(overrides: Partial<React.ComponentProps<typeof IlluminatedStudy
 }
 
 it('passes the original ayah, Tajweed and word focus to the native renderer', async () => {
-  const props = fixture();
+  const props = fixture({ layer: 'word' });
   const root = await mount(<IlluminatedStudyReader {...props} />);
   try {
     const [arabic] = root.container.queryAll(node => node.type === 'QuranText');
@@ -47,8 +56,7 @@ it('passes the original ayah, Tajweed and word focus to the native renderer', as
     expect(ribbon.props.saved).toBe(true);
     ribbon.props.onToggle();
     expect(props.onBookmark).toHaveBeenCalledTimes(1);
-    const [previous] = root.container.queryAll(node => node.type === 'Pressable' && node.props.accessibilityLabel === 'Previous ayah');
-    expect(previous.props.disabled).toBe(true);
+    expect(root.container.queryAll(node => node.type === 'Pressable' && node.props.accessibilityLabel === 'Previous ayah')).toHaveLength(0);
   } finally { await act(async () => root.unmount()); }
 });
 
@@ -70,7 +78,25 @@ it('opens full sourced commentary and returns to the same ayah', async () => {
     await tap('Back to ayah');
     expect(root.container.queryAll(node => node.type === 'QuranText')).toHaveLength(1);
     expect(props.onNext).not.toHaveBeenCalled();
-    await tap('Next ayah');
+    const [canvas] = root.container.queryAll(node => node.type === 'Pressable' && node.props.accessibilityLabel === 'Hide reader controls');
+    await act(async () => canvas.props.onAccessibilityAction({ nativeEvent: { actionName: 'increment' } }));
     expect(props.onNext).toHaveBeenCalledTimes(1);
+  } finally { await act(async () => root.unmount()); }
+});
+
+it('preserves immersive state on a page turn and routes medallion taps to the exact passage index', async () => {
+  const toggle = jest.fn();
+  const page = { number: 562, ayahs: [ayah, { numberInSurah: 15, text: 'Second passage' }], activeIndex: 0 };
+  const props = fixture({ page, audio: { playing: false, progress: 0, reciter: 'Reciter', onToggle: toggle } });
+  const root = await mount(<IlluminatedStudyReader {...props} />);
+  try {
+    const [arabic] = root.container.queryAll(node => node.type === 'QuranText');
+    act(() => arabic.props.medallions.onPress(1));
+    expect(toggle).toHaveBeenCalledWith(1);
+    const [canvas] = root.container.queryAll(node => node.type === 'Pressable' && node.props.accessibilityLabel === 'Hide reader controls');
+    await act(async () => canvas.props.onPress());
+    await act(async () => root.render(<IlluminatedStudyReader {...props} page={{ ...page, number: 563 }} />));
+    expect(root.container.queryAll(node => node.type === 'Pressable' && node.props.accessibilityLabel === 'Show reader controls')).toHaveLength(1);
+    expect(root.container.queryAll(node => node.type === 'AnimatedView' && node.props.importantForAccessibility === 'no-hide-descendants')).toHaveLength(2);
   } finally { await act(async () => root.unmount()); }
 });

@@ -9,6 +9,7 @@ on:
       - 'scripts/ci/*quiet-index*'
       - 'docs/design/references/barakah_quiet_surah_index_elevated_tactile_edition.html'
       - 'docs/design/references/barakah_quran_reader_illuminated_light_editorial_expand.html'
+      - 'docs/design/references/barakah_unified_quran_reader_pure_mushaf_illuminated_study.html'
   workflow_dispatch:
 permissions:
   contents: read
