@@ -160,7 +160,7 @@ export function IlluminatedStudyReader(props: Props) {
   const gold = dark ? '#C9A45C' : '#9A7635';
   // Muted variants retain 3:1 for dock glyphs and 4.5:1 for the small reading label.
   const mutedIcon = dark ? '#687871' : '#81867F';
-  const mutedLabel = dark ? '#89968F' : '#6B7069';
+  const mutedLabel = dark ? '#89968F' : '#656A63';
   const opening = !page && !!surahArabic && ayah?.numberInSurah === 1 && surahId !== 9;
   const active = audio?.activeKey === verseKey && audio?.playing;
   const sections = useMemo(() => page ? mushafSections(page.ayahs, surahId) : [], [page?.ayahs, surahId]);
