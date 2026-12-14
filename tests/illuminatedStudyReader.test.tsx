@@ -1,0 +1,76 @@
+import React from 'react';
+import { act, mount } from './mounted';
+import { IlluminatedStudyReader } from '../src/features/quran/IlluminatedStudyReader';
+
+jest.mock('react-native', () => ({
+  View: 'View', Text: 'Text', Pressable: 'Pressable', ScrollView: 'ScrollView', ActivityIndicator: 'ActivityIndicator',
+  Modal: ({ children, visible }: { children: React.ReactNode; visible: boolean }) => {
+    const React = require('react') as typeof import('react');
+    return visible ? React.createElement(React.Fragment, null, children) : null;
+  },
+  Linking: { openURL: jest.fn() }, PanResponder: { create: jest.fn(() => ({ panHandlers: {} })) },
+  StyleSheet: { hairlineWidth: .5, create: (styles: unknown) => styles },
+}));
+jest.mock('react-native-safe-area-context', () => ({
+  SafeAreaProvider: 'SafeAreaProvider', SafeAreaView: 'SafeAreaView',
+  useSafeAreaInsets: () => ({ top: 24, bottom: 24, left: 0, right: 0 }),
+}));
+jest.mock('../src/state/AppProvider', () => ({ useApp: () => ({ state: { appearance: 'light' } }) }));
+jest.mock('../src/components/ScrollTools', () => ({ useReducedMotion: () => true }));
+jest.mock('../src/features/sanctuary/ArchivalSurface', () => ({ ArchivalSurface: 'ArchivalSurface' }));
+jest.mock('../src/features/sanctuary/SilkBookmarkRibbon', () => ({ SilkBookmarkRibbon: 'SilkBookmarkRibbon' }));
+jest.mock('../src/features/quran/QuranText', () => ({ QuranText: 'QuranText' }));
+
+const ayah = { numberInSurah: 14, text: 'Synthetic Arabic source fixture', translation: 'Fixture English meaning.' };
+
+function fixture(overrides: Partial<React.ComponentProps<typeof IlluminatedStudyReader>> = {}) {
+  return {
+    surahId: 67, surahName: 'Al-Mulk', ayahCount: 30, ayah,
+    layer: 'translation' as const, loading: false, error: '', warning: '', textScale: 1.1,
+    tajweed: true, saved: true, word: { word: 'fixture', index: 2 },
+    tafsir: { text: 'First source paragraph.\n\nSecond source paragraph.', loading: false, error: '', onRetry: jest.fn() },
+    onWord: jest.fn(), onLayer: jest.fn(), onBack: jest.fn(), onBookmark: jest.fn(), onRetry: jest.fn(), onNext: jest.fn(),
+    modeOptions: () => null, jumpOptions: () => null, settings: null,
+    ...overrides,
+  };
+}
+
+it('passes the original ayah, Tajweed and word focus to the native renderer', async () => {
+  const props = fixture();
+  const root = await mount(<IlluminatedStudyReader {...props} />);
+  try {
+    const [arabic] = root.container.queryAll(node => node.type === 'QuranText');
+    expect(arabic.props).toMatchObject({ ayahs: [ayah], colored: true, focusedWord: 2, scale: 1.1 });
+    arabic.props.onWord(3, 'selected');
+    expect(props.onWord).toHaveBeenCalledWith(3, 'selected');
+    const [ribbon] = root.container.queryAll(node => node.type === 'SilkBookmarkRibbon');
+    expect(ribbon.props.saved).toBe(true);
+    ribbon.props.onToggle();
+    expect(props.onBookmark).toHaveBeenCalledTimes(1);
+    const [previous] = root.container.queryAll(node => node.type === 'Pressable' && node.props.accessibilityLabel === 'Previous ayah');
+    expect(previous.props.disabled).toBe(true);
+  } finally { await act(async () => root.unmount()); }
+});
+
+it('opens full sourced commentary and returns to the same ayah', async () => {
+  const props = fixture({ layer: 'tafsir' });
+  const root = await mount(<IlluminatedStudyReader {...props} />);
+  const tap = async (label: string) => {
+    const [button] = root.container.queryAll(node => node.type === 'Pressable' && node.props.accessibilityLabel === label);
+    expect(button).toBeDefined();
+    await act(async () => button.props.onPress());
+  };
+  try {
+    await tap('Open full tafsir');
+    const open = JSON.stringify(root.container.toJSON());
+    expect(open).toContain('First source paragraph.');
+    expect(open).toContain('Second source paragraph.');
+    expect(open).toContain('Source on Quran.com');
+    expect(root.container.queryAll(node => node.type === 'QuranText').map(node => node.props.ayahs)).toEqual([[ayah], [ayah]]);
+    await tap('Back to ayah');
+    expect(root.container.queryAll(node => node.type === 'QuranText')).toHaveLength(1);
+    expect(props.onNext).not.toHaveBeenCalled();
+    await tap('Next ayah');
+    expect(props.onNext).toHaveBeenCalledTimes(1);
+  } finally { await act(async () => root.unmount()); }
+});

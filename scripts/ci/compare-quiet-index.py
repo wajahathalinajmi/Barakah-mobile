@@ -79,6 +79,20 @@ def main():
         rows = geometry(theme)
         lines.extend(rows)
         print(f"::notice title=Quiet Index geometry ({theme})::{'%0A'.join(rows)}")
+    lines += ["", "## Illuminated Study visual comparison", "",
+              "Compared the CI fixture to the Illuminated Reader and Editorial Expand HTML.",
+              "These are diagnostic differences. The HTML uses bundled Amiri and the Android view",
+              "uses native Noto Naskh Arabic. The fixture uses sample content from the HTML.",
+              "The app's Mode / Jump / Audio & settings dock follows the unified reader reference.", ""]
+    for theme in ("dark", "light"):
+        for suffix in ("", "-saved", "-translation", "-tafsir"):
+            state = f"reader-{theme}{suffix}"
+            if not (ARTIFACT / f"{state}.png").exists():
+                lines.append(f"- **{state}** — Capture unavailable.")
+                continue
+            result = compare(state)
+            lines.append(f"- **{state}** — {result}")
+            print(f"::notice title=Illuminated Study pixel diff ({state})::{result}")
     report = "\n".join(lines) + "\n"
     REPORT.write_text(report)
     if summary := os.environ.get("GITHUB_STEP_SUMMARY"):

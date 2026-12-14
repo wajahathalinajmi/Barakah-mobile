@@ -19,6 +19,38 @@ const fontCSS = fonts.map(([name, file, style, weight]) => {
   return `@font-face {font-family:"${name}";font-style:${style};font-weight:${weight};src:url(data:font/ttf;base64,${source}) format("truetype");font-display:block}`;
 }).join('\n');
 
+async function renderReader(page) {
+  const source = fs.readFileSync('docs/design/references/barakah_quran_reader_illuminated_light_editorial_expand.html', 'utf8')
+    .replace(/<link\b[^>]*https:\/\/fonts\.(?:googleapis|gstatic)\.com[^>]*>/g, '')
+    .replace('</head>', `<style>${fontCSS}
+      .device-frame { width: 390px; height: 844px; }
+      .device-screen { --font-arabic: 'Amiri', serif; }
+    </style></head>`);
+  const screen = page.locator('.device-screen');
+  async function capture(name) {
+    await page.mouse.move(8, 8);
+    await screen.screenshot({ path: `${output}/${name}.png`, scale: 'device', animations: 'disabled' });
+  }
+  for (const [theme, selector] of [['dark', 'night'], ['light', 'day']]) {
+    await page.setContent(source, { waitUntil: 'load' });
+    const { width, height } = await screen.boundingBox();
+    assert.deepEqual([width, height], [372, 826]);
+    await page.locator(`#dockThemeBtns [data-theme=${selector}]`).click();
+    await page.locator('#dockModeBtns [data-mode=trans]').click();
+    await page.evaluate(async () => { await document.fonts.ready; });
+    await capture(`reader-${theme}`);
+    await page.locator('#silkRibbonBtn').click();
+    await page.locator('#bookmarkToast').evaluate(toast => { toast.style.visibility = 'hidden'; });
+    await capture(`reader-${theme}-saved`);
+    await screen.locator('.ayah-slide[data-ayah="0"] [data-expand=trans]').click();
+    await capture(`reader-${theme}-translation`);
+    await page.locator('#closeEditorialBtn').click();
+    await page.locator('#dockModeBtns [data-mode=tafsir]').click();
+    await screen.locator('.ayah-slide[data-ayah="0"] [data-expand=tafsir]').click();
+    await capture(`reader-${theme}-tafsir`);
+  }
+}
+
 async function run() {
   fs.mkdirSync(output, { recursive: true });
   const browser = await chromium.launch({
@@ -70,6 +102,7 @@ async function run() {
       await page.waitForTimeout(600);
       await screen.screenshot({ path: `${output}/${theme}-saved.png`, scale: 'device' });
     }
+    await renderReader(page);
   } finally {
     await browser.close();
   }

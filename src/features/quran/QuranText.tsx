@@ -11,6 +11,7 @@ export function darkTajweedColor(lightColor: string) {
 type Props = {
   ayahs: { numberInSurah: number; text: string }[];
   colored: boolean; dark: boolean; mushaf?: boolean;
+  presentation?: { color: string; textSize: number; lineHeight: number };
   fitHeight?:number; justify?:boolean; scale?:number; focusedWord?: number; onWord?: (index: number, word: string) => void; style?: ViewStyle;
 };
 type NativeEvent<T> = T | { nativeEvent: T };
@@ -22,19 +23,21 @@ const NativeArabic = Platform.OS === 'android' ? requireNativeView<{
   onWord: (event: NativeEvent<{ index: number; word: string }>) => void;
 }>('BarakahQuranText') : null;
 
-export function QuranText({ ayahs, colored, dark, mushaf, fitHeight=0, justify=false, scale=1, focusedWord, onWord, style }: Props) {
+export function QuranText({ ayahs, colored, dark, mushaf, fitHeight=0, justify=false, scale=1, focusedWord, onWord, style, presentation }: Props) {
   const textScale=Number.isFinite(scale)?Math.max(.8,Math.min(1.4,scale)):1;
   const document = useMemo(() => readingDocument(ayahs, colored, dark ? darkTajweedColor : undefined), [ayahs, colored, dark]);
   const [measurement, setMeasurement] = useState({ id: '', height: 60 });
-  const color = dark ? '#EEE9D9' : '#293D31';
+  const color = presentation?.color ?? (dark ? '#EEE9D9' : '#293D31');
+  const textSize = (presentation?.textSize ?? (mushaf ? 25 : 23)) * textScale;
+  const lineHeight = (presentation?.lineHeight ?? (mushaf ? 50 : 46)) * textScale;
   return <View style={style}>
     {NativeArabic ? <NativeArabic
       fitHeight={fitHeight} justify={justify} document={JSON.stringify(document)} textColor={color} highlightColor={dark ? '#354333' : '#EDF2DF'}
-      textSize={(mushaf ? 25 : 23)*textScale} lineHeight={(mushaf ? 50 : 46)*textScale}
+      textSize={textSize} lineHeight={lineHeight}
       focusedWord={focusedWord ?? -1} wordPressEnabled={!!onWord}
       style={{ width: '100%', height: measurement.id === document.id ? measurement.height : 60 }}
       onContentSize={(event: NativeEvent<{ height: number; id: string }>) => { const size = payload(event); if (size.id === document.id && size.height > 0) setMeasurement(size); }}
       onWord={(event: NativeEvent<{ index: number; word: string }>) => { const word = payload(event); onWord?.(word.index, word.word); }}
-    /> : <Text accessibilityLanguage="ar" style={{ fontFamily: 'QuranArabic', fontSize: (mushaf ? 25 : 23)*textScale, lineHeight: (mushaf ? 50 : 46)*textScale, color, textAlign: justify?'justify':'right', writingDirection: 'rtl' }}>{document.text}</Text>}
+    /> : <Text accessibilityLanguage="ar" style={{ fontFamily: 'QuranArabic', fontSize: textSize, lineHeight, color, textAlign: justify?'justify':'right', writingDirection: 'rtl' }}>{document.text}</Text>}
   </View>;
 }
