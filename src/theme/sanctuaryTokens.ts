@@ -67,7 +67,7 @@ export const sanctuaryTypography = {
 } satisfies Record<string, TextStyle>;
 
 export const sanctuaryFonts = {
-  [arabicTypography.fontFamily]: require('../../assets/fonts/Amiri-Regular.ttf'),
+  [arabicTypography.fontFamily]: require('../../modules/barakah-quran-text/android/src/main/assets/barakah-quran/Amiri-Regular.ttf'),
   AmiriBold: require('../../assets/fonts/Amiri-Bold.ttf'),
   AmiriItalic: require('../../assets/fonts/Amiri-Italic.ttf'),
   [sanctuaryTypography.ui.fontFamily]: require('../../assets/fonts/DMSans.ttf'),

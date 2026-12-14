@@ -7,13 +7,3 @@ version = '1.0.0'
 android {
   namespace 'expo.modules.barakahquran'
 }
-// Bundle the same font file used by the React Native typography helper.
-def quranAssets = layout.buildDirectory.dir('generated/quran-font/assets')
-def syncQuranTypeface = tasks.register('syncQuranTypeface', Sync) {
-  from('../../../assets/fonts') {
-    include 'Amiri-Regular.ttf', 'Amiri-OFL.txt'
-  }
-  into(quranAssets.map { it.dir('barakah-quran') })
-}
-android.sourceSets.main.assets.srcDir(quranAssets)
-tasks.named('preBuild').configure { dependsOn(syncQuranTypeface) }

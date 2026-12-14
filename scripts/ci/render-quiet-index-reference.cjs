@@ -15,7 +15,8 @@ const fonts = [
   ['Amiri', 'Amiri-Italic', 'italic', '400'],
 ];
 const fontCSS = fonts.map(([name, file, style, weight]) => {
-  const source = fs.readFileSync(path.join('assets/fonts', file + '.ttf')).toString('base64');
+  const folder = file === 'Amiri-Regular' ? 'modules/barakah-quran-text/android/src/main/assets/barakah-quran' : 'assets/fonts';
+  const source = fs.readFileSync(path.join(folder, file + '.ttf')).toString('base64');
   return `@font-face {font-family:"${name}";font-style:${style};font-weight:${weight};src:url(data:font/ttf;base64,${source}) format("truetype");font-display:block}`;
 }).join('\n');
 

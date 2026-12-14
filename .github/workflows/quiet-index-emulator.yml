@@ -77,9 +77,21 @@ jobs:
           set -o pipefail
           chmod +x gradlew
           ./gradlew :app:assembleRelease -PreactNativeArchitectures=x86_64 --max-workers=1 --no-daemon --console=plain --stacktrace 2>&1 | tee index-build.log
+      - name: Report Gradle failure details
+        if: failure()
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          log = Path('android/index-build.log')
+          if log.exists():
+              for section in log.read_text(errors='replace').split('* What went wrong:')[1:]:
+                  details = section.split('* Try:')[0].strip().splitlines()[:12]
+                  for line in details:
+                      print('::error title=Gradle build::' + line.replace('%', '%25'))
+          PY
       - name: Verify the packaged Amiri font matches the shared asset
         run: |
-          cmp assets/fonts/Amiri-Regular.ttf <(unzip -p android/app/build/outputs/apk/release/app-release.apk assets/barakah-quran/Amiri-Regular.ttf)
+          cmp modules/barakah-quran-text/android/src/main/assets/barakah-quran/Amiri-Regular.ttf <(unzip -p android/app/build/outputs/apk/release/app-release.apk assets/barakah-quran/Amiri-Regular.ttf)
       - name: Store the internal emulator APK
         uses: actions/upload-artifact@v4
         with:
