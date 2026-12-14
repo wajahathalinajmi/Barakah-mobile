@@ -33,6 +33,13 @@ def wait_for(label):
             nodes = list(ET.fromstring(xml).iter("node"))
             labels = [node.get("text") or node.get("content-desc") for node in nodes]
             packages = {node.get("package") for node in nodes if node.get("package")}
+            if label == "Show reader controls" and "Viewing full screen" in labels:
+                confirm = next((node for node in nodes if node.get("package") == "android"
+                                and node.get("text") == "Got it"), None)
+                if confirm is not None:
+                    left, top, right, bottom = map(int, re.findall(r"\d+", confirm.get("bounds", "")))
+                    adb("shell", "input", "tap", str((left + right) // 2), str((top + bottom) // 2))
+                    continue
             for node in nodes:
                 if node.get("package") == PACKAGE and label in (node.get("text"), node.get("content-desc")):
                     return [int(n) for n in re.findall(r"\d+", node.get("bounds", ""))]
@@ -92,6 +99,9 @@ def main():
         adb("shell", "wm", "size", "1116x2478")
         adb("shell", "wm", "density", "480")
         adb("shell", "settings", "put", "system", "font_scale", "1.0")
+        # This fresh emulator has no paper-mode history. Keep Android's one-time
+        # full-screen tutorial from covering the first immersive screenshot.
+        adb("shell", "settings", "put", "secure", "immersive_mode_confirmations", "confirmed")
         adb("shell", "settings", "put", "secure", "show_ime_with_hard_keyboard", "1")
         adb("shell", "input", "keyevent", "82")
         for theme, night in [("dark", "yes"), ("light", "no")]:
