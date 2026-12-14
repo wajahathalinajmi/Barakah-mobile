@@ -28,6 +28,10 @@ it('exposes the five reference tabs and hides the bar on the immersive route', a
   expect(bar()[0].props.tabs.map((tab: { label: string }) => tab.label)).toEqual(['Home', 'Quran', 'Listen', 'Dhikr', 'More']);
   expect(bar()[0].props.selected).toBe('learn');
   expect(bar()[0].props.refined).toBe(true);
+  await act(async () => root.render(<BottomPanel {...props('quran')} />));
+  expect(bar()[0].props.quietIndex).toBe(true);
+  await act(async () => root.render(<BottomPanel {...props('quran')} readerOpen />));
+  expect(bar()[0].props.quietIndex).toBe(false);
   await act(async () => root.render(<BottomPanel {...props('profile')} />));
   expect(bar()[0].props.selected).toBe('more');
   await act(async () => root.render(<BottomPanel {...props('listen')} />));

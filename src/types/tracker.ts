@@ -16,7 +16,7 @@ export type TrackerState = {
     page: number;
     lastSurah: number;
     progress?: { surahId: number; surahName: string; ayah: number };
-    bookmarks: { surahId: number; surahName: string; ayah: number; text?: string }[];
+    bookmarks: { surahId: number; surahName: string; ayah: number; text?: string; page?: number }[];
     bookmarkArchive?: { version: 1; records: unknown[]; [key: string]: unknown };
     mushafScript?: 'uthmani' | 'tajweed';
     tajweedEnabled?: boolean;
