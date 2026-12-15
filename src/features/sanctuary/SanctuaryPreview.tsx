@@ -4,7 +4,7 @@ import {
   StatusBar, Text, useWindowDimensions, View,
 } from 'react-native';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
-import { ArchivalSurface } from './ArchivalSurface';
+import { SanctuarySurface } from './SanctuarySurface';
 import { EditorialExpandSheet } from './EditorialExpandSheet';
 import { HairlineCradle } from './HairlineCradle';
 import { InlineSearch } from './InlineSearch';
@@ -126,7 +126,7 @@ function Evidence({ paper, start, changePaper, onExit }: {
 
   const isSaved = !!passage && saved.has(passage.entry.order);
 
-  return <ArchivalSurface>
+  return <SanctuarySurface>
     <StatusBar barStyle={paper === 'light' ? 'dark-content' : 'light-content'} />
     <SafeAreaView edges={['top', 'left', 'right']} style={{ flex: 1 }}>
       <View style={{ flex: 1, display: passage ? 'none' : 'flex' }} importantForAccessibility={passage ? 'no-hide-descendants' : 'auto'}>
@@ -221,7 +221,7 @@ function Evidence({ paper, start, changePaper, onExit }: {
         </EditorialExpandSheet>
       </View>}
     </SafeAreaView>
-  </ArchivalSurface>;
+  </SanctuarySurface>;
 }
 
 function refsTitle(id: string) {

@@ -5,6 +5,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { HairlineCradle, type CradleTab } from '@/features/sanctuary/HairlineCradle';
 import { PreviewAppearance } from '@/features/sanctuary/material';
 import type { QuranChapter } from '@/services/quranChapters';
+import { IlluminatedStudyFixture } from './IlluminatedStudyFixture';
 import { QuietSurahIndex } from './QuietSurahIndex';
 
 // Metadata transcribed from the approved HTML for deterministic, offline review.
@@ -40,13 +41,17 @@ export function QuietIndexFixture() {
   const paper = useColorScheme() === 'light' ? 'light' : 'dark';
   const insets = useSafeAreaInsets();
   const [selection, setSelection] = useState('');
+  const [reader, setReader] = useState(false);
   return <PreviewAppearance.Provider value={paper}>
     <StatusBar style={paper === 'dark' ? 'light' : 'dark'} />
     <View style={{ flex: 1 }}>
-      {selection ? <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
+      {reader ? <IlluminatedStudyFixture onBack={() => setReader(false)} /> : selection ? <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
         <Text accessibilityRole="header">{selection}</Text>
         <Pressable accessibilityRole="button" accessibilityLabel="Back to index" onPress={() => setSelection('')}>
           <Text>Back to index</Text>
+        </Pressable>
+        <Pressable accessibilityRole="button" onPress={() => setReader(true)} style={{ minHeight: 48, justifyContent: 'center' }}>
+          <Text>Open Illuminated Study fixture</Text>
         </Pressable>
       </View> : <>
         <QuietSurahIndex chapters={chapters} bookmarks={bookmarks} progress={progress}

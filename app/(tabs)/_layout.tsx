@@ -3,7 +3,7 @@ import { Tabs, useRouter } from 'expo-router';
 import type { BottomTabBarProps } from 'expo-router/js-tabs';
 import { Keyboard } from 'react-native';
 import { HairlineCradle } from '@/features/sanctuary/HairlineCradle';
-import { IndexNavigation } from '@/features/quran/IndexNavigation';
+import { IndexNavigation, type ReaderCanvas } from '@/features/quran/IndexNavigation';
 import { sanctuaryHaptic } from '@/features/sanctuary/haptics';
 
 const destinations = [
@@ -14,13 +14,13 @@ const destinations = [
   { id: 'more', icon: 'more', label: 'More' },
 ] as const;
 
-export function BottomPanel({ state, emitter, navigateToTab, insets, readerOpen = false }: BottomTabBarProps & { readerOpen?: boolean }) {
+export function BottomPanel({ state, emitter, navigateToTab, insets, readerOpen = false, fullBleedReader = false }: BottomTabBarProps & { readerOpen?: boolean; fullBleedReader?: boolean }) {
   const router = useRouter();
   const route = state.routes[state.index];
   const section = (route?.params as { section?: string } | undefined)?.section;
   const selected = route?.name === 'learn' && section !== 'dhikr'
     ? 'more' : destinations.some(tab => tab.id === route?.name) ? route.name : 'more';
-  if (route?.name === 'listen') return null;
+  if (route?.name === 'listen' || (route?.name === 'quran' && fullBleedReader)) return null;
 
   return <HairlineCradle refined quietIndex={selected === 'quran' && !readerOpen} selected={selected} insets={insets} tabs={destinations.map(tab => {
     const key = state.routes.find(candidate => candidate.name === tab.id)?.key;
@@ -44,9 +44,9 @@ export function BottomPanel({ state, emitter, navigateToTab, insets, readerOpen 
 }
 
 export default function TabLayout() {
-  const [readerOpen, setReaderOpen] = useState(false);
-  return <IndexNavigation.Provider value={setReaderOpen}><Tabs
-    tabBar={(props: BottomTabBarProps) => <BottomPanel {...props} readerOpen={readerOpen} />}
+  const [readerCanvas, setReaderCanvas] = useState<ReaderCanvas>(null);
+  return <IndexNavigation.Provider value={setReaderCanvas}><Tabs
+    tabBar={(props: BottomTabBarProps) => <BottomPanel {...props} readerOpen={readerCanvas !== null} fullBleedReader={readerCanvas !== null} />}
     backBehavior="history" screenOptions={{ headerShown: false }}
   >
     <Tabs.Screen name="index" options={{ title: 'Home' }} />

@@ -15,10 +15,10 @@ REFERENCE = ARTIFACT / "reference"
 REPORT = ARTIFACT / "comparison.md"
 
 
-def compare(theme):
+def compare(theme, reference=None):
     result = subprocess.run(
-        [sys.executable, "scripts/visual-qa.py", "compare", str(REFERENCE / f"{theme}.png"),
-         str(ARTIFACT / f"{theme}.png"), str(ARTIFACT / "comparison" / theme),
+        [sys.executable, "scripts/visual-qa.py", "compare", str(REFERENCE / f"{reference or theme}.png"),
+         str(ARTIFACT / f"{theme}.png"), str(ARTIFACT / "comparison" / (reference or theme)),
          "--ignore", "0", "0", "1116", "132", "--ignore", "0", "2406", "1116", "2478"],
         capture_output=True, text=True,
     )
@@ -29,7 +29,11 @@ def compare(theme):
 
 def paper_samples(theme):
     # Empty gutter and inter-column paper, sampled in 5dp squares at three list heights.
-    base = (11, 18, 16) if theme == "dark" else (246, 242, 233)
+    tokens = Path("src/theme/sanctuaryTokens.ts").read_text()
+    base_hex = re.search(rf"const {theme} = \{{\s+bgBase: '#([0-9A-Fa-f]{{6}})'", tokens)
+    if base_hex is None:
+        raise RuntimeError(f"Missing {theme} bgBase in Sanctuary tokens")
+    base = tuple(bytes.fromhex(base_hex.group(1)))
     regions = []
     with Image.open(ARTIFACT / f"{theme}.png") as screenshot:
         image = screenshot.convert("RGB")
@@ -79,6 +83,35 @@ def main():
         rows = geometry(theme)
         lines.extend(rows)
         print(f"::notice title=Quiet Index geometry ({theme})::{'%0A'.join(rows)}")
+    lines += ["", "## Illuminated Study visual comparison", "",
+              "Compared the CI fixture to the Illuminated Reader and Editorial Expand HTML.",
+              "These are diagnostic differences against the original HTML. Both captures use the bundled Amiri font.",
+              "Android uses native text shaping and the locked Sanctuary palette. The fixture uses sample content from the HTML.",
+              "The dock follows the unified reader reference. Its immersive images use the same HTML with the reader chrome hidden.",
+              "The Mushaf fixture samples the opening page. It does not attest to exact Madani font or line mapping.", ""]
+    for theme in ("dark", "light"):
+        for suffix in ("", "-saved", "-translation", "-tafsir"):
+            state = f"reader-{theme}{suffix}"
+            if not (ARTIFACT / f"{state}.png").exists():
+                lines.append(f"- **{state}** — Capture unavailable.")
+                continue
+            result = compare(state)
+            lines.append(f"- **{state}** — {result}")
+            print(f"::notice title=Illuminated Study pixel diff ({state})::{result}")
+    lines += ["", "## Unified Reader and immersive states", ""]
+    for theme in ("dark", "light"):
+        for actual, reference in (
+            (f"reader-{theme}", f"study-{theme}"),
+            (f"study-{theme}-immersive", None),
+            (f"mushaf-{theme}", None),
+            (f"mushaf-{theme}-immersive", None),
+        ):
+            if not (ARTIFACT / f"{actual}.png").exists():
+                lines.append(f"- **{actual}** — Capture unavailable.")
+                continue
+            result = compare(actual, reference)
+            lines.append(f"- **{reference or actual}** — {result}")
+            print(f"::notice title=Unified Reader pixel diff ({reference or actual})::{result}")
     report = "\n".join(lines) + "\n"
     REPORT.write_text(report)
     if summary := os.environ.get("GITHUB_STEP_SUMMARY"):

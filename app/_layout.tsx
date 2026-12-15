@@ -28,7 +28,7 @@ export function AppShell() {
 }
 
 function FontGate() {
-  const [fontsReady,fontError]=useFonts({AppBody:require('../assets/fonts/DMSans.ttf'),AppHeading:require('../assets/fonts/Manrope.ttf'),...sanctuaryFonts});
+  const [fontsReady,fontError]=useFonts({AppHeading:require('../assets/fonts/Manrope.ttf'),...sanctuaryFonts});
   const theme = useSanctuaryTheme();
   if(!fontsReady&&!fontError)return <View style={{flex:1,backgroundColor:theme.background,justifyContent:'center'}}><ActivityIndicator accessibilityLabel="Preparing Barakah" color={theme.gold}/></View>;
   if (process.env.EXPO_PUBLIC_INDEX_EMULATOR === '1'

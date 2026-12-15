@@ -33,3 +33,16 @@ describe('continuous Arabic shaping document', () => {
     expect(result.id).not.toBe(readingDocument(ayahs, true, () => '#FFFFFF').id);
   });
 });
+it('relocates a sourced prefatory Bismillah only for the ceremonial opening and records marker offsets', () => {
+  const source = 'بِسْمِ [h:1[ٱ]للَّهِ ٱلرَّحْمَـٰنِ الرَّحِيمِ تَبَارَكَ';
+  const ayahs = [{ numberInSurah: 1, text: source }];
+  const open = readingDocument(ayahs, true, undefined, { ornate: true, openingSurah: 67 });
+  expect(open.text).toBe('تَبَارَكَ ﴿١﴾ ');
+  const [marker] = open.markers;
+  expect(marker).toMatchObject({ passageIndex: 0, label: '١' });
+  expect(open.text.slice(marker.start, marker.end)).toBe('﴿١﴾');
+  for (const openingSurah of [1, 9]) {
+    expect(readingDocument(ayahs, false, undefined, { ornate: true, openingSurah }).text).toContain('بِسْمِ');
+  }
+  expect(ayahs[0].text).toBe(source);
+});

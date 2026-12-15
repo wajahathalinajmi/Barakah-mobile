@@ -1,3 +1,4 @@
+import { sanctuaryTokens } from '../src/theme/sanctuaryTokens';
 import React from 'react';
 import { act, mount } from './mounted';
 import { defaultTrackerState, normalizeTrackerState } from '../src/types/tracker';
@@ -9,7 +10,7 @@ jest.mock('react-native-safe-area-context', () => ({
   useSafeAreaInsets: () => ({ top: 24, bottom: 24, left: 0, right: 0 }),
 }));
 jest.mock('../src/state/AppProvider', () => ({ useApp: () => ({ state: { appearance: 'light' } }) }));
-jest.mock('../src/features/sanctuary/ArchivalSurface', () => ({ ArchivalSurface: 'ArchivalSurface' }));
+jest.mock('../src/features/sanctuary/SanctuarySurface', () => ({ SanctuarySurface: 'SanctuarySurface' }));
 jest.mock('../src/features/sanctuary/SilkBookmarkRibbon', () => ({ SilkBookmarkTick: 'SilkBookmarkTick' }));
 jest.mock('../src/features/sanctuary/VectorIcon', () => ({ VectorIcon: 'VectorIcon' }));
 jest.mock('react-native', () => {
@@ -38,7 +39,7 @@ it('finds Arabic titles and opens the selected saved ayah, Continue and Juz thro
     await act(async () => search.props.onChangeText('الملك'));
     await act(async () => nodes('Al-Mulk, bookmarked')[0].props.onPress());
     expect(onSurah).toHaveBeenCalledWith(chapter);
-    expect(root.container.queryAll(node => node.type === 'SilkBookmarkTick')[0].props.color).toBe('#A67C37');
+    expect(root.container.queryAll(node => node.type === 'SilkBookmarkTick')[0].props.color).toBe(sanctuaryTokens.light.goldPrimary);
 
     await act(async () => nodes('Continue Al-Mulk, ayah 14')[0].props.onPress());
     expect(onContinue).toHaveBeenCalledTimes(1);

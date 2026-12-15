@@ -3,9 +3,8 @@ import { Platform, Pressable, StyleSheet, Text, View, type Insets } from 'react-
 import { Canvas, Circle, Group, Path, RadialGradient, Rect, vec } from '@shopify/react-native-skia';
 import Animated, { useAnimatedStyle, useDerivedValue, useSharedValue, withSpring, withTiming } from 'react-native-reanimated';
 import { useReducedMotion } from '@/components/ScrollTools';
-import { sanctuaryStroke, sanctuaryThemes, typography, useSanctuaryTheme } from './material';
+import { sanctuaryStroke, typography, useSanctuaryTheme } from './material';
 import { cradleSpring, editorialEase } from './motion';
-import { quietIndexTokens } from '@/features/quran/quietIndexTokens';
 import { VectorIcon, type SanctuaryIcon } from './VectorIcon';
 
 export type CradleTab = {
@@ -82,9 +81,8 @@ export function HairlineCradle({ tabs, selected, insets, quietIndex = false }: {
   const target = left + (width - left - right) * ((activeIndex + 0.5) / tabs.length);
   const bottomPadding = Math.max(4, insets.bottom);
   const barHeight = 64 + bottomPadding;
-  const paper = quietIndex ? quietIndexTokens[theme === sanctuaryThemes.light ? 'light' : 'dark'] : null;
-  const railColor = paper?.hairline ?? theme.hairline;
-  const gold = paper?.gold ?? theme.gold;
+  const railColor = theme.hairline;
+  const gold = theme.goldPrimary;
   const activeCradle = quietIndex && selected === 'quran';
   const dotY = quietIndex ? 69 : 16.5;
 
@@ -98,7 +96,7 @@ export function HairlineCradle({ tabs, selected, insets, quietIndex = false }: {
   const glowPosition = useDerivedValue(() => [{ translateX: x.value - 33 }]);
 
   return <View onLayout={event => setWidth(event.nativeEvent.layout.width)}
-    style={{ minHeight: quietIndex ? Math.max(82, barHeight) : barHeight, backgroundColor: paper?.background ?? theme.background }}>
+    style={{ minHeight: quietIndex ? Math.max(82, barHeight) : barHeight, backgroundColor: theme.bgBase }}>
     {hasLayout && <View pointerEvents="none" style={StyleSheet.absoluteFill}>
       {Platform.OS === 'web' ? React.createElement('svg', {
         width, height: '100%', 'aria-hidden': true,
@@ -127,7 +125,7 @@ export function HairlineCradle({ tabs, selected, insets, quietIndex = false }: {
     <View accessibilityRole="tablist" style={{ flexDirection: 'row', alignItems: 'stretch',
       paddingTop: 16, paddingBottom: bottomPadding, paddingLeft: left, paddingRight: right }}>
       {tabs.map(tab => <Tab key={tab.id} tab={tab} active={tab.id === selected} reduced={reduced} quiet={quietIndex}
-        mutedIcon={paper?.inkMuted} iconGlow={activeCradle && tab.id === selected ? paper?.tabGlow : undefined} />)}
+        mutedIcon={theme.inkMuted} iconGlow={activeCradle && tab.id === selected ? [theme.goldGlow, 'transparent'] : undefined} />)}
     </View>
   </View>;
 }

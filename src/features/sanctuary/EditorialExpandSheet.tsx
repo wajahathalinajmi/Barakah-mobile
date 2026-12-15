@@ -3,7 +3,7 @@ import { AccessibilityInfo, Modal, Pressable, ScrollView, Text, View, findNodeHa
 import { SafeAreaView } from 'react-native-safe-area-context';
 import Animated, { runOnJS, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
 import { useReducedMotion } from '@/components/ScrollTools';
-import { ArchivalSurface } from './ArchivalSurface';
+import { SanctuarySurface } from './SanctuarySurface';
 import { sanctuaryStroke, typography, useSanctuaryTheme } from './material';
 import { editorialEase } from './motion';
 
@@ -47,7 +47,7 @@ export function EditorialExpandSheet({ children, open, onClose, onClosed, title 
       if (typeof handle === 'number') AccessibilityInfo.setAccessibilityFocus(handle);
     }}>
     <Animated.View style={[{ flex: 1 }, transition]} accessibilityViewIsModal>
-      <ArchivalSurface elevated>
+      <SanctuarySurface>
         <SafeAreaView style={{ flex: 1 }}>
           <View style={{ paddingHorizontal: 16, paddingVertical: 8, gap: 8, flexDirection: 'row',
             alignItems: 'center', borderBottomColor: theme.hairline, borderBottomWidth: sanctuaryStroke }}>
@@ -63,7 +63,7 @@ export function EditorialExpandSheet({ children, open, onClose, onClosed, title 
             width: '100%', maxWidth: 624, alignSelf: 'center', paddingHorizontal: 24, paddingTop: 24, paddingBottom: 36,
           }}>{children}</ScrollView>
         </SafeAreaView>
-      </ArchivalSurface>
+      </SanctuarySurface>
     </Animated.View>
   </Modal>;
 }
