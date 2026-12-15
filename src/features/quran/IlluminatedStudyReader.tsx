@@ -69,6 +69,8 @@ export function StudyAction({ label, onPress, selected, accessibilityLabel, disa
   </Pressable>;
 }
 
+const pageFadeHeight = 24;
+
 const layerOptions: readonly { id: StudyLayer; title: string }[] = [
   { id: 'translation', title: 'Translation' }, { id: 'tafsir', title: 'Tafsir' },
   { id: 'arabic', title: 'Arabic only' }, { id: 'word', title: 'Word focus' },
@@ -158,7 +160,7 @@ export function IlluminatedStudyReader(props: Props) {
   const mutedIcon = theme.inkMuted;
   const dockBottom = steadyInsets.current.bottom;
   const pageTop = steadyInsets.current.top + 75;
-  const pageFooterGap = 10;
+  const pageFooterGap = pageFadeHeight + 10;
   const opening = !page && !!surahArabic && ayah?.numberInSurah === 1 && surahId !== 9;
   const active = audio?.activeKey === verseKey && audio?.playing;
   const sections = useMemo(() => page ? mushafSections(page.ayahs, surahId) : [], [page?.ayahs, surahId]);
@@ -181,12 +183,12 @@ export function IlluminatedStudyReader(props: Props) {
         </Text>
         {ayah && !loading && !error && <SilkBookmarkRibbon metallic saved={saved} onToggle={onBookmark} />}
       </Animated.View>
-      <View style={[styles.fill, page && { marginBottom: dockBottom + dockHeight + 14 }]}
+      <View style={[styles.fill, page && { marginBottom: dockBottom + dockHeight }]}
         {...pager.panHandlers}>
         <ScrollView key={page ? `page:${page.number}` : verseKey} showsVerticalScrollIndicator={false}
           contentContainerStyle={styles.fillScroll} style={styles.fill}>
           <View style={[styles.canvas, page ? {
-            paddingHorizontal: 22, paddingTop: pageTop, paddingBottom: pageFooterGap, justifyContent: 'flex-start',
+            paddingHorizontal: 14, paddingTop: pageTop, paddingBottom: pageFooterGap, justifyContent: 'flex-start',
           } : {
             paddingTop: steadyInsets.current.top + 62, paddingBottom: dockBottom + 75,
           }]} pointerEvents="box-none">
@@ -200,7 +202,7 @@ export function IlluminatedStudyReader(props: Props) {
             </View> : error || !ayah ? <View style={styles.center} accessibilityLiveRegion="polite" pointerEvents="box-none">
               <ReaderProse centered>{error || 'The passage is unavailable.'}</ReaderProse>
               <StudyAction label="Try again" onPress={onRetry} />
-            </View> : <View style={styles.verse} pointerEvents="box-none">
+            </View> : <View style={[styles.verse, page && styles.mushafVerse]} pointerEvents="box-none">
               {page ? sections.map(section => {
                 const openSurah = section.ayahs[0].numberInSurah === 1 && !!section.arabic && section.id !== 9;
                 const oneSection = sections.length === 1;
@@ -256,8 +258,8 @@ export function IlluminatedStudyReader(props: Props) {
       </View>}
       <Animated.View {...a11y} style={[styles.footer, { bottom: dockBottom }, chromeStyle]}
         onLayout={page ? ({ nativeEvent }) => setDockHeight(nativeEvent.layout.height) : undefined}>
-        {page && <View pointerEvents="none" style={[StyleSheet.absoluteFill, { top: -14, bottom: -dockBottom }]}>
-          <SanctuarySurfaceFade />
+        {page && <View pointerEvents="none" style={[StyleSheet.absoluteFill, { top: -pageFadeHeight, bottom: -dockBottom }]}>
+          <SanctuarySurfaceFade height={pageFadeHeight} />
         </View>}
         {!!audio?.error && <Text accessibilityLiveRegion="polite" style={[meta, { color: theme.error }]}>{audio.error}</Text>}
         {(audio?.playing || audio?.buffering) && <StudyAction label={audio.reciter}
@@ -335,6 +337,7 @@ const styles = StyleSheet.create({
   meta: { fontSize: 12, lineHeight: 18, textAlign: 'center' },
   canvas: { flexGrow: 1, justifyContent: 'center', paddingHorizontal: 26 },
   verse: { width: '100%', maxWidth: 460, alignSelf: 'center' },
+  mushafVerse: { maxWidth: '100%' },
   study: { marginTop: 18, alignItems: 'center', alignSelf: 'center', width: '100%', maxWidth: 326 },
   preview: { fontSize: 15.5, lineHeight: 25, textAlign: 'center' },
   center: { alignItems: 'center', gap: 8 },

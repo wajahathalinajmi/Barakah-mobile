@@ -52,14 +52,14 @@ export function SanctuarySurface({ children }: PropsWithChildren) {
 }
 
 /** Fades the viewport edge into the paper beneath overlay controls. */
-export function SanctuarySurfaceFade() {
+export function SanctuarySurfaceFade({ height }: { height: number }) {
   const { bgBase } = useSanctuaryTheme();
   if (Platform.OS === 'web') return <View pointerEvents="none"
-    style={[StyleSheet.absoluteFill, { backgroundImage: `linear-gradient(${bgBase}00, ${bgBase})` }]} />;
+    style={[StyleSheet.absoluteFill, { backgroundImage: `linear-gradient(${bgBase}00, ${bgBase} ${height}px)` }]} />;
   return <View pointerEvents="none" style={StyleSheet.absoluteFill}>
     <Canvas style={StyleSheet.absoluteFill}>
       <Fill>
-        <LinearGradient start={vec(0, 0)} end={vec(0, 24)} colors={[`${bgBase}00`, bgBase]} />
+        <LinearGradient start={vec(0, 0)} end={vec(0, height)} colors={[`${bgBase}00`, bgBase]} />
       </Fill>
     </Canvas>
   </View>;

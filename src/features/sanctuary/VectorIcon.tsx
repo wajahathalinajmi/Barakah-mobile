@@ -3,6 +3,7 @@ import { Platform } from 'react-native';
 import { Canvas, Circle, DashPathEffect, Group, Path, RoundedRect } from '@shopify/react-native-skia';
 
 const paths = {
+  back: ['M15 6l-6 6 6 6'],
   home: ['M12 2.5C8.5 6.3 5 10 5 15c0 3.5 1.8 5.8 3.8 7 .7-3.4 3-5.8 6.4-5.8 1.6 0 2.9.6 3.8 1.5V15c0-5-3.5-8.7-7-12.5z'],
   quran: ['M12 6.5C10 5 7 4.5 4 5.2v13c3-.7 6-.2 8 1.3m0-13c2-1.5 5-2 8-1.3v13c-3-.7-6-.2-8 1.3m0-13v13'],
   layers: ['M3 9l9-5 9 5-9 5z', 'M3 13l9 5 9-5', 'M3 17l9 5 9-5'],

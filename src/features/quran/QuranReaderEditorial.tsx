@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { ActivityIndicator, Linking, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { sanctuaryStroke, sanctuaryThemes, typography, useSanctuaryTheme } from '@/features/sanctuary/material';
+import { VectorIcon } from '@/features/sanctuary/VectorIcon';
 import { loadEditorialTranslations, type EditorialTranslation, type TafsirBlock } from '@/services/quranEditorial';
 import { QuranText } from './QuranText';
 import type { Passage } from './IlluminatedStudyReader';
@@ -104,7 +105,9 @@ export function QuranReaderEditorial({
   return <>
     <View style={styles.header}>
       <View style={styles.headerRail}>
-        <EditorialButton label="‹" accessibilityLabel="Back to ayah" onPress={onClose} />
+        <Pressable accessibilityRole="button" accessibilityLabel="Back to ayah" onPress={onClose} style={styles.backButton}>
+          <VectorIcon name="back" size={20} color={theme.action} />
+        </Pressable>
       </View>
       <View style={styles.heading}>
         <Text accessibilityRole="header" style={[typography.ui, styles.headingLabel, { color: theme.inkPrimary }]}>
@@ -168,6 +171,7 @@ const styles = StyleSheet.create({
   headingLabel: { fontSize: 13, lineHeight: 17, textAlign: 'center' },
   kicker: { fontSize: 10, lineHeight: 16, textTransform: 'uppercase', letterSpacing: 1.3 },
   mode: { textAlign: 'center' },
+  backButton: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
   button: { minWidth: 48, minHeight: 48, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 6 },
   buttonLabel: { fontSize: 13, lineHeight: 20 },
   body: { width: '100%', maxWidth: 520, alignSelf: 'center', paddingHorizontal: 25, paddingVertical: 24, gap: 13 },
