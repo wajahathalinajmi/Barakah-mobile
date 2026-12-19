@@ -121,6 +121,10 @@ async function run() {
   try {
     const page = await browser.newPage({ viewport: { width: 1400, height: 1000 }, deviceScaleFactor: 3 });
     await page.route('https://**/*', route => route.abort());
+    if (process.env.DHIKR_HALO_SPOT_CHECK === '1') {
+      await renderReader(page);
+      return;
+    }
     const source = fs.readFileSync(reference, 'utf8')
       .replace(/<link\b[^>]*https:\/\/fonts\.(?:googleapis|gstatic)\.com[^>]*>/g, '')
       .replace('</head>', `<style>${fontCSS}</style></head>`);

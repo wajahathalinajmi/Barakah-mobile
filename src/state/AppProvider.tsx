@@ -19,7 +19,7 @@ type ContextValue = {
   updatePassword: (password: string) => Promise<void>;
   signOut: () => Promise<void>; saveDisplayName: (name: string) => Promise<void>;
 };
-const AppContext = createContext<ContextValue | null>(null);
+export const AppContext = createContext<ContextValue | null>(null);
 export function AppProvider({ children }: React.PropsWithChildren) {
   const [session, setSession] = useState<Session | null>(null);
   const [authReady, setAuthReady] = useState(false);
