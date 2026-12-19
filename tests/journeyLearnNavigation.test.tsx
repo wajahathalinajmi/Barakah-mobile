@@ -9,13 +9,13 @@ jest.mock('../src/components/ui',()=>({Screen:'Screen'}));
 jest.mock('../src/components/ScrollTools',()=>({BackToTop:'BackToTop',usePageScroll:()=>({onScroll:jest.fn(),showTop:false,top:jest.fn()})}));
 jest.mock('../src/features/learn/LearnUI',()=>({Action:'Action',Copy:'Copy',Heading:'Heading',useLearnColors:()=>({})}));
 jest.mock('../src/features/learn/LearnHub',()=>({LearnHub:'LearnHub',HadithSection:'HadithSection'}));
-jest.mock('../src/features/learn/DhikrSection',()=>({DhikrSection:'DhikrSection'}));
+jest.mock('../src/features/learn/DhikrScreen',()=>({DhikrScreen:'DhikrScreen'}));
 jest.mock('../src/features/learn/DuaSection',()=>({DuaSection:'DuaSection'}));
 jest.mock('../src/features/learn/NotesSection',()=>({NotesSection:'NotesSection'}));
 jest.mock('../src/features/learn/LearnAudio',()=>({LearnAudioProvider:({children}:{children:React.ReactNode})=>children}));
 let root:Root;const nodes=()=>root.container.queryAll(()=>true);
 beforeEach(async()=>{mockParams={section:'dhikr',mode:'morning',entry:'1'};root=await mount(<LearnScreen/>);});
 afterEach(async()=>{await act(async()=>root.unmount());});
-test('mounted Learn routes morning then evening reentry into correct routine',async()=>{expect(nodes().find(n=>n.type==='DhikrSection')?.props.initialMode).toBe('morning');mockParams={section:'dhikr',mode:'evening',entry:'2'};await act(async()=>root.render(<LearnScreen/>));expect(nodes().find(n=>n.type==='DhikrSection')?.props.initialMode).toBe('evening');});
-test('normal hub navigation clears journey-specific mode',async()=>{await act(async()=>nodes().find(n=>n.props.label==='← Learn & Remember')!.props.onPress());await act(async()=>nodes().find(n=>n.type==='LearnHub')!.props.onSelect('dhikr'));expect(nodes().find(n=>n.type==='DhikrSection')?.props.initialMode).toBeUndefined();});
+test('mounted Learn routes morning then evening reentry into correct routine',async()=>{expect(nodes().find(n=>n.type==='DhikrScreen')?.props.initialMode).toBe('morning');mockParams={section:'dhikr',mode:'evening',entry:'2'};await act(async()=>root.render(<LearnScreen/>));expect(nodes().find(n=>n.type==='DhikrScreen')?.props.initialMode).toBe('evening');});
+test('normal hub navigation clears journey-specific mode',async()=>{await act(async()=>nodes().find(n=>n.type==='DhikrScreen')!.props.onLibrary());await act(async()=>nodes().find(n=>n.type==='LearnHub')!.props.onSelect('dhikr'));expect(nodes().find(n=>n.type==='DhikrScreen')?.props.initialMode).toBeUndefined();});
 
