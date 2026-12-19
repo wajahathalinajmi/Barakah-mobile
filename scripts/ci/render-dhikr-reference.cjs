@@ -37,7 +37,9 @@ const html = fs.readFileSync('docs/design/references/barakah_dhikr_adhkar_visual
       await page.locator('#counterPill').click();
       await page.locator('#canvasBackBtn').click();
       await take('index', theme);
-      await page.locator('#timeOpener').click();
+      const androidDump = path.join('dhikr-visual', 'emulator', `dhikr-reader-${theme}.xml`);
+      const morning = fs.existsSync(androidDump) && fs.readFileSync(androidDump, 'utf8').includes('← Morning Adhkar');
+      await page.locator(morning ? '[data-col=morning]' : '#timeOpener').click();
       await page.locator('.quick-pill-btn[data-anchor=perimeter]').click();
       await take('reader', theme);
       await page.locator('#tactilePaper').click({ position: { x: 100, y: 100 } });
