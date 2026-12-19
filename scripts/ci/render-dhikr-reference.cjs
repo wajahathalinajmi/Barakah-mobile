@@ -34,6 +34,7 @@ const html = fs.readFileSync('docs/design/references/barakah_dhikr_adhkar_visual
       const { width, height } = await screen.boundingBox();
       assert.deepEqual([width, height], [372, 826]);
       await page.locator(`#dockThemeBtns [data-theme="${token}"]`).click();
+      await page.locator('#counterPill').click();
       await page.locator('#canvasBackBtn').click();
       await take('index', theme);
       await page.locator('#timeOpener').click();
@@ -51,6 +52,8 @@ const html = fs.readFileSync('docs/design/references/barakah_dhikr_adhkar_visual
       await page.locator('[data-tab=daily]').click();
       await page.locator('[data-col=free_tasbih]').click();
       await page.locator('.quick-pill-btn[data-anchor=thread]').click();
+      await page.locator('#tasbihTargetBtn').click();
+      await page.locator('#tasbihTargetBtn').click();
       await page.locator('#tactilePaper').click({ position: { x: 100, y: 100 } });
       await take('free', theme);
     }
