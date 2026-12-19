@@ -49,7 +49,7 @@ export default function TabLayout() {
   const [readerCanvas, setReaderCanvas] = useState<ReaderCanvas>(null);
   const theme = useTheme();
   const transparentTheme = { ...theme, colors: { ...theme.colors, background: 'transparent' } };
-  return <IndexNavigation.Provider value={setReaderCanvas}><SanctuarySurface lighting="index">
+  return <IndexNavigation.Provider value={setReaderCanvas}><SanctuarySurface>
     <ThemeProvider value={transparentTheme}><Tabs
     tabBar={(props: BottomTabBarProps) => <BottomPanel {...props} readerOpen={readerCanvas !== null} fullBleedReader={readerCanvas !== null} />}
     backBehavior="history" screenOptions={{ headerShown: false, sceneStyle: { backgroundColor: theme.colors.background } }}

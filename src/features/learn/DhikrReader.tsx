@@ -252,8 +252,8 @@ export function DhikrReader({ selection, date, onClose }: { selection: DhikrSele
             </View>
             <Pressable accessibilityRole="button" accessibilityLabel="Options" onPress={() => setPanel('options')}
               style={[styles.circle, { borderColor: theme.hairline }]}>
-              <Svg width={18} height={18} viewBox="0 0 18 18" pointerEvents="none">
-                {[4.5, 9, 13.5].map(x => <Circle key={x} cx={x} cy={9} r={1.2} fill={theme.inkPrimary} opacity={0.75} />)}
+              <Svg width={20} height={20} viewBox="0 0 20 20" pointerEvents="none">
+                {[5, 10, 15].map(x => <Circle key={x} cx={x} cy={10} r={1.8} fill={theme.inkPrimary} opacity={0.8} />)}
               </Svg>
             </Pressable>
           </View>
