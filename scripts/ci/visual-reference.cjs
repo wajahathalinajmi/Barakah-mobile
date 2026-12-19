@@ -6,7 +6,7 @@ async function captureReference(page, screen, file, elements, tokenNames, chrome
     const frame = root.getBoundingClientRect();
     const entries = Object.entries(elements).map(([role, { selector, android }]) => {
       const node = root.querySelector(selector);
-      if (!node || !node.getClientRects().length) return [role, { android }];
+      if (!node || !node.getClientRects().length || getComputedStyle(node).visibility === 'hidden') return [role, { android }];
       const box = node.getBoundingClientRect();
       const computed = getComputedStyle(node);
       const range = document.createRange();

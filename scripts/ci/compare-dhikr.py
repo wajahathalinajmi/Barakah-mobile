@@ -25,5 +25,5 @@ for theme in ("dark", "light"):
             if state == "saved" else {},
         })
 manifest = root / "review-inputs.json"
-manifest.write_text(json.dumps({"density": 3, "androidChrome": [24, 24], "htmlChrome": [54, 0], "screens": screens}))
+manifest.write_text(json.dumps({"requirePairs": True, "density": 3, "androidChrome": [24, 24], "htmlChrome": [54, 0], "screens": screens}))
 subprocess.run([sys.executable, "scripts/ci/visual-review.py", str(manifest), str(root / "review")], check=True)

@@ -58,15 +58,16 @@ def token_rows(theme, html_tokens, files):
     rows = ["| Token | HTML computed value | Android theme value from source |", "|---|---|---|"]
     rows.extend(f"| `{name}` | {html_tokens.get(name) or 'Unavailable'} | {colors.get(name, 'Unavailable')} |"
                 for name in TOKEN_NAMES)
+    approved = {value.lower() for value in re.findall(r"'(#[\da-fA-F]{3,8})'", text)}
     findings = []
     for path in map(Path, files):
         for number, line in enumerate(path.read_text().splitlines(), 1):
             for value in re.findall(r"(?<!\w)#[a-fA-F0-9]{3,8}(?!\w)", line):
-                if value.lower() not in {color.lower() for color in colors.values()}:
+                if value.lower() not in approved:
                     findings.append(f"`{path.name}:{number}` (`{value}`)")
     audit = ("Off-palette literal candidates: " + ", ".join(findings)) if findings else (
         "Zero off-palette hex literals in the listed screen source files." if files else "Hex audit unavailable.")
-    return rows + ["", audit]
+    return rows + ["", audit, "Audit scope: " + ", ".join(f"`{file}`" for file in files)] if files else rows + ["", audit]
 
 
 def main():
@@ -88,6 +89,8 @@ def main():
         metadata = json.loads(screen_metadata.read_text()) if screen_metadata.exists() else {}
         lines.extend([f"## {name}", ""])
         if not all(Path(screen[key]).exists() for key in ("html", "android")):
+            if manifest.get("requirePairs"):
+                raise FileNotFoundError(f"Missing screenshot pair for {name}")
             lines.extend(["Screenshot pair unavailable.", ""])
             continue
         with Image.open(screen["html"]) as left_file, Image.open(screen["android"]) as right_file:
@@ -106,7 +109,8 @@ def main():
         diff = ImageChops.difference(left.crop((0, top, width, height - bottom)),
                                     right.crop((0, top, width, height - bottom)))
         mean = sum(ImageStat.Stat(diff).mean) / 765
-        unchanged = ImageChops.lighter(ImageChops.lighter(*diff.split()[:2]), diff.split()[2]).histogram()[0]
+        red, green, blue = diff.split()
+        unchanged = ImageChops.lighter(ImageChops.lighter(red, green), blue).histogram()[0]
         changed = 1 - unchanged / (diff.width * diff.height)
         lines.extend([f"Mean RGB delta **{mean:.2%}** · Changed pixels **{changed:.2%}** "
                       f"· excluded top {top / density:g}dp and bottom {bottom / density:g}dp.", "",
