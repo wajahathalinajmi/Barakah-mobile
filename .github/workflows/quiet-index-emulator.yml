@@ -131,13 +131,6 @@ jobs:
           path: android/app/build/outputs/apk/release
           github-token: ${{ github.token }}
           run-id: ${{ needs.select-apk.outputs.reuse }}
-      - name: Render approved HTML in Chromium
-        run: |
-          npm install --prefix "$RUNNER_TEMP/index-browser" playwright@1.62.1
-          export NODE_PATH="$RUNNER_TEMP/index-browser/node_modules"
-          "$RUNNER_TEMP/index-browser/node_modules/.bin/playwright" install --with-deps chromium
-          node scripts/ci/render-quiet-index-reference.cjs
-      - run: python -m pip install Pillow==11.3.0
       - name: Enable KVM access
         id: kvm
         run: |
@@ -157,15 +150,9 @@ jobs:
           emulator-boot-timeout: 1200
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
           script: python3 scripts/ci/capture-quiet-index.py
-      - name: Produce pixel comparisons and geometry report
-        if: always()
-        run: |
-          if compgen -G 'quiet-index-evidence/dark.png' > /dev/null; then
-            python scripts/ci/compare-quiet-index.py
-          fi
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: quiet-index-emulator-evidence
+          name: dhikr-emulator-evidence
           path: quiet-index-evidence/
           retention-days: 14

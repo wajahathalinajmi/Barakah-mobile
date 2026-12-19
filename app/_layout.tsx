@@ -33,8 +33,7 @@ function FontGate() {
   if(!fontsReady&&!fontError)return <View style={{flex:1,backgroundColor:theme.background,justifyContent:'center'}}><ActivityIndicator accessibilityLabel="Preparing Barakah" color={theme.gold}/></View>;
   if (process.env.EXPO_PUBLIC_INDEX_EMULATOR === '1'
     && Constants.expoConfig?.android?.package === 'com.barakah.spiritualtracker.indexqa') {
-    const { QuietIndexFixture } = require('@/features/quran/QuietIndexFixture') as typeof import('@/features/quran/QuietIndexFixture');
-    return <QuietIndexFixture />;
+    return <Stack screenOptions={{ headerShown: false }} />;
   }
   return <AppShell />;
 }
