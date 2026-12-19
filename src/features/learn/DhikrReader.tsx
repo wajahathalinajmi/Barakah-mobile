@@ -1,10 +1,11 @@
-import React, { useEffect, useState } from 'react';
-import { Modal, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { Modal, PanResponder, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import Animated, { FadeOut } from 'react-native-reanimated';
 import { useReducedMotion } from '@/components/ScrollTools';
 import { SanctuarySurface } from '@/features/sanctuary/SanctuarySurface';
 import { SilkBookmarkRibbon } from '@/features/sanctuary/SilkBookmarkRibbon';
+import { DhikrMihrab } from './DhikrMihrab';
 import { VectorIcon } from '@/features/sanctuary/VectorIcon';
 import { DhikrDayHistory } from './DhikrDayHistory';
 import { sanctuaryHaptic } from '@/features/sanctuary/haptics';
@@ -111,6 +112,20 @@ export function DhikrReader({ selection, date, onClose }: { selection: DhikrSele
     sanctuaryHaptic('selection');
   }
 
+  const next = index + 1 < selection.passages.length;
+  const turns = useRef({ next: () => {}, previous: () => {} });
+  turns.current = {
+    next: () => { if (next) goTo(index + 1); },
+    previous: () => { if (index > 0) goTo(index - 1); },
+  };
+  const pager = useMemo(() => PanResponder.create({
+    onMoveShouldSetPanResponderCapture: (_, { dx, dy }) => Math.abs(dx) > 24 && Math.abs(dx) > 2 * Math.abs(dy),
+    onPanResponderRelease: (_, { dx }) => {
+      if (dx < -54) turns.current.next();
+      if (dx > 54) turns.current.previous();
+    },
+  }), []);
+
   const prose = [typography.editorial, styles.prose, { color: theme.inkTranslation }];
   const reflection = [typography.editorialItalic, styles.translation, { color: theme.inkTranslation }];
   const meta = [typography.ui, styles.meta, { color: theme.inkMuted }];
@@ -177,7 +192,7 @@ export function DhikrReader({ selection, date, onClose }: { selection: DhikrSele
             {panel === 'history' && <DhikrDayHistory />}
           </ScrollView>
         </> : <>
-          <View pointerEvents="none" style={[styles.perimeter, { borderColor: theme.goldPrimary }]} />
+          <DhikrMihrab key={index} progress={target ? Math.min(1, count / target) : 0} />
           <View style={styles.header}>
             <Pressable accessibilityRole="button" style={styles.button} onPress={close}>
               <Text style={[typography.ui, { color: theme.inkPrimary, fontSize: 13 }]}>{`← ${selection.title}`}</Text>
@@ -185,6 +200,7 @@ export function DhikrReader({ selection, date, onClose }: { selection: DhikrSele
             <Text style={meta}>{free ? 'Unguided' : `${index + 1} / ${selection.passages.length}`}</Text>
             <SilkBookmarkRibbon saved={saved} onToggle={toggleSave} metallic />
           </View>
+          <View style={styles.fill} {...pager.panHandlers}>
           <ScrollView key={index} style={styles.fill} contentContainerStyle={styles.canvas} showsVerticalScrollIndicator={false}>
             <Pressable accessible={false} onPress={increment} disabled={!countable || completed} style={[styles.countSurface, free && styles.freeCenter]}>
               {!!arabic && layer !== 1 && <Text selectable={free} accessibilityLanguage="ar"
@@ -195,7 +211,7 @@ export function DhikrReader({ selection, date, onClose }: { selection: DhikrSele
                 <Text style={meta}>{category}</Text>
                 <Pressable accessibilityRole="button" accessibilityLabel="Virtue & Context"
                   style={styles.button} onPress={event => { event.stopPropagation(); setPanel('source'); }}>
-                  <Text style={meta}>Virtue & Context <Text style={{ color: theme.goldPrimary }}>↗</Text></Text>
+                  <Text style={[meta, { color: theme.goldPrimary }]}>Virtue & Context ↗</Text>
                 </Pressable>
               </View>
               {free && <BeadedThread count={count} />}
@@ -204,6 +220,10 @@ export function DhikrReader({ selection, date, onClose }: { selection: DhikrSele
             {displayedVerse?.error && <DhikrTextButton label="Ayah unavailable · Try again"
               onPress={() => { setVerse(undefined); setAttempt(value => value + 1); }} />}
           </ScrollView>
+          {next && <Pressable accessibilityRole="button" accessibilityLabel="Next dhikr" onPress={turns.current.next} style={styles.swipeCue}>
+            <Text style={[typography.ui, { fontSize: 14, color: theme.inkMuted, opacity: 0.35 }]}>&gt;</Text>
+          </Pressable>}
+          </View>
           {countable && <View pointerEvents="none" style={styles.whisperSlot}>
             {count === 0 && <Animated.Text exiting={reducedMotion ? undefined : FadeOut.duration(200)} style={[meta, styles.whisper]}>
               TAP ANYWHERE ON THE PAGE TO COUNT
@@ -245,8 +265,8 @@ const styles = StyleSheet.create({
   sheetHeader: { minHeight: 54, justifyContent: 'center', alignItems: 'flex-start', borderBottomWidth: sanctuaryStroke, paddingHorizontal: 17 },
   sheetHeading: { ...StyleSheet.absoluteFill, alignItems: 'center', justifyContent: 'center' },
   canvas: { flexGrow: 1, paddingHorizontal: 23, paddingVertical: 18 },
-  perimeter: { position: 'absolute', top: 1, bottom: 1, left: 8, right: 8, borderRadius: 24,
-    borderWidth: StyleSheet.hairlineWidth, opacity: 0.10 },
+  swipeCue: { position: 'absolute', right: 12, top: '50%', transform: [{ translateY: -22 }],
+    minHeight: 44, minWidth: 24, alignItems: 'flex-end', justifyContent: 'center' },
   freeCenter: { paddingTop: 40 },
   optionsGlyph: { opacity: 0.7 },
   countSurface: { flexGrow: 1, alignItems: 'center', justifyContent: 'center', gap: 7 },

@@ -27,11 +27,11 @@ function matches(passage: DhikrPassage, query: string) {
     .some(value => value?.toLocaleLowerCase().includes(query));
 }
 
-export function DhikrScreen({ initialMode }: { initialMode?: DailyMode }) {
-  return <LearnAudioProvider><DhikrIndex initialMode={initialMode} /></LearnAudioProvider>;
+export function DhikrScreen({ initialMode, sharedSurface }: { initialMode?: DailyMode; sharedSurface?: boolean }) {
+  return <LearnAudioProvider><DhikrIndex initialMode={initialMode} sharedSurface={sharedSurface} /></LearnAudioProvider>;
 }
 
-function DhikrIndex({ initialMode }: { initialMode?: DailyMode }) {
+function DhikrIndex({ initialMode, sharedSurface }: { initialMode?: DailyMode; sharedSurface?: boolean }) {
   const { state } = useApp();
   const theme = useSanctuaryTheme();
   const [propheticText, setPropheticText] = useState<Record<string, DhikrPassage>>({});
@@ -102,7 +102,7 @@ function DhikrIndex({ initialMode }: { initialMode?: DailyMode }) {
       onPress={onPress} style={styles.row}>
       <View style={styles.rowLine}>
         {saved && <SilkBookmarkTick />}
-        <Text style={[typography.ui, styles.rowTitle, saved && styles.savedTitle, { color: theme.ink }]} numberOfLines={1}>{title}</Text>
+        <Text style={[typography.ui, styles.rowTitle, saved && styles.savedTitle, { color: key === 'free' ? theme.goldPrimary : theme.ink }]} numberOfLines={1}>{title}</Text>
         {!!(saved ? detail : trailing) && <Text numberOfLines={1}
           style={[typography.ui, styles.trailing, trailing === '∞' && styles.glyph, { color: theme.inkMuted }]}>{saved ? detail : trailing}</Text>}
       </View>
@@ -154,7 +154,8 @@ function DhikrIndex({ initialMode }: { initialMode?: DailyMode }) {
     : query ? [...dailyRows, ...dailyExtras, ...hisnRows, ...propheticRows]
       : tab === 'hisn' ? hisnRows : tab === 'prophetic' ? propheticRows : [...dailyRows, ...dailyExtras];
 
-  return <SanctuarySurface>
+  const Surface = sharedSurface ? React.Fragment : SanctuarySurface;
+  return <Surface>
     <SafeAreaView edges={['top', 'left', 'right']} style={styles.fill}>
       <SyncNotice archival />
       <View style={styles.header}>
@@ -188,7 +189,7 @@ function DhikrIndex({ initialMode }: { initialMode?: DailyMode }) {
       </ScrollView>
       {!!selection && <DhikrReader selection={selection} date={readerDate} onClose={() => setSelection(undefined)} />}
     </SafeAreaView>
-  </SanctuarySurface>;
+  </Surface>;
 }
 
 const styles = StyleSheet.create({

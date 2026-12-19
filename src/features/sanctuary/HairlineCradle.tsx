@@ -69,10 +69,10 @@ function Tab({ tab, active, reduced, quiet, mutedIcon, iconGlow }: {
   </Pressable>;
 }
 
-export function HairlineCradle({ tabs, selected, insets, quietIndex = false }: {
+export function HairlineCradle({ tabs, selected, insets, quietIndex = false, transparent = false }: {
   tabs: readonly CradleTab[]; selected: string; insets: Required<Insets>;
   /** Compatibility marker for callers that opted into the now-default layout. */
-  refined?: boolean; quietIndex?: boolean;
+  refined?: boolean; quietIndex?: boolean; transparent?: boolean;
 }) {
   const theme = useSanctuaryTheme();
   const reduced = useReducedMotion();
@@ -99,7 +99,7 @@ export function HairlineCradle({ tabs, selected, insets, quietIndex = false }: {
   const glowPosition = useDerivedValue(() => [{ translateX: x.value - 33 }]);
 
   return <View onLayout={event => setWidth(event.nativeEvent.layout.width)}
-    style={{ minHeight: quietIndex ? Math.max(82, barHeight) : barHeight, backgroundColor: theme.bgBase }}>
+    style={{ minHeight: quietIndex ? Math.max(82, barHeight) : barHeight, backgroundColor: transparent ? 'transparent' : theme.bgBase }}>
     {hasLayout && <View pointerEvents="none" style={StyleSheet.absoluteFill}>
       {Platform.OS === 'web' ? React.createElement('svg', {
         width, height: '100%', 'aria-hidden': true,

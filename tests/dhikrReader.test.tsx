@@ -9,6 +9,7 @@ let mockState = defaultTrackerState();
 jest.mock('react-native-reanimated', () => ({ __esModule: true, default: { Text: 'Text' } }));
 jest.mock('expo-router', () => ({ useFocusEffect: jest.fn() }));
 jest.mock('react-native', () => ({
+  PanResponder: { create: () => ({ panHandlers: {} }) },
   View: 'View', Text: 'Text', Pressable: 'Pressable', ScrollView: 'ScrollView', Modal: 'Modal',
   StyleSheet: { absoluteFill: {}, hairlineWidth: 1, create: (styles: unknown) => styles },
 }));
@@ -26,6 +27,7 @@ jest.mock('../src/features/sanctuary/SanctuarySurface', () => ({ SanctuarySurfac
 jest.mock('../src/features/sanctuary/SilkBookmarkRibbon', () => ({ SilkBookmarkRibbon: 'Ribbon', SilkBookmarkTick: 'Tick' }));
 jest.mock('../src/features/sanctuary/VectorIcon', () => ({ VectorIcon: 'VectorIcon' }));
 jest.mock('../src/features/sanctuary/haptics', () => ({ sanctuaryHaptic: jest.fn() }));
+jest.mock('../src/features/learn/DhikrMihrab', () => ({ DhikrMihrab: 'DhikrMihrab' }));
 jest.mock('../src/features/learn/DhikrProgress', () => ({ BeadedThread: 'BeadedThread' }));
 jest.mock('../src/features/learn/DhikrDayHistory', () => ({ DhikrDayHistory: 'DhikrDayHistory' }));
 jest.mock('../src/features/learn/LearnAudio', () => ({
