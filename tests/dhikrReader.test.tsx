@@ -6,6 +6,7 @@ import { duaLibrary } from '../src/features/learn/library';
 import { defaultTrackerState } from '../src/types/tracker';
 
 let mockState = defaultTrackerState();
+jest.mock('react-native-reanimated', () => ({ __esModule: true, default: { Text: 'Text' } }));
 jest.mock('expo-router', () => ({ useFocusEffect: jest.fn() }));
 jest.mock('react-native', () => ({
   View: 'View', Text: 'Text', Pressable: 'Pressable', ScrollView: 'ScrollView', Modal: 'Modal',
@@ -47,7 +48,7 @@ test('the guided reader uses existing daily count keys and shares bookmarks with
     const context = nodes('Pressable').find(node => node.props.accessibilityLabel === 'Virtue & Context');
     await act(async () => context!.props.onPress({ stopPropagation: jest.fn() }));
     const editorial = JSON.stringify(root.container.toJSON());
-    expect(editorial).toContain(passage.source[0]);
+    expect(nodes('Text').some(node => node.props.children === passage.source[0])).toBe(true);
     expect(editorial).not.toContain('MIT license');
     await act(async () => nodes('Modal')[0].props.onRequestClose());
     await act(async () => nodes('Ribbon')[0].props.onToggle());

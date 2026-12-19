@@ -29,7 +29,7 @@ const html = fs.readFileSync('docs/design/references/barakah_dhikr_adhkar_visual
       await page.mouse.move(5, 5);
       await page.evaluate(async () => { await document.fonts.ready; });
       const element = (selector, ...android) => ({ selector, android });
-      const dock = element('.canvas-dock', '^Contents$', '^Source$', '^Save supplication$|^Remove bookmark$');
+      const dock = element('.canvas-dock', '^Contents$', '^Count recitation:', '^Options$');
       const elements = name === 'index' || name === 'saved' ? {
         Header: element('.editorial-header', '^Dhikr$', '^Search adhkar and duas$', '^Saved$'),
         Title: element('.page-title', '^Dhikr$'),
@@ -37,18 +37,18 @@ const html = fs.readFileSync('docs/design/references/barakah_dhikr_adhkar_visual
         'First row': element('.index-row .row-title', '^All praise is due to Allah alone|^(Morning|Evening) Adhkar,'),
         'Bottom dock': element('.bottom-nav', '^Home$', '^More$'),
       } : name === 'source' ? {
-        Header: element('.ed-top', '^← Back$', '^Source & Context$'),
-        Title: element('.ed-top > :nth-child(2)', '^Source & Context$'),
+        Header: element('.ed-top', '^← Back$', '^Virtue & Context$'),
+        Title: element('.ed-top > :nth-child(2)', '^Virtue & Context$'),
         Arabic: element('#edArabic'),
         Translation: element('#edReflection'),
-        Attribution: element('#edSource', 'Seen-Arabic Adhkar database'),
+        Attribution: element('#edSource', 'Abu Dawud|Sahih Muslim'),
       } : {
         Header: element('.canvas-top', '^← (Morning Adhkar|Evening Adhkar|Free Tasbih)$', '^1 / '),
         Title: element('#canvasCollectionTitle', '^← (Morning Adhkar|Evening Adhkar|Free Tasbih)$'),
         Arabic: element('#dhikrArabic', '^[\u0600-\u06ff]'),
         Translation: element('#dhikrTranslation', '^All praise is due to Allah alone'),
         Counter: element('#counterPill', '^Count recitation:'),
-        'Bottom dock': name === 'free' ? element('.canvas-dock') : dock,
+        'Bottom dock': name === 'free' ? element('.canvas-dock', '^Cycle text layers$', '^Count recitation:', '^Options$') : dock,
         Ribbon: element('#silkRibbonBtn', '^Bookmark$'),
       };
       await captureReference(page, screen, path.join('dhikr-visual', 'reference', `dhikr-${name}-${theme}.png`),
