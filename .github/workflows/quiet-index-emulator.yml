@@ -2,7 +2,7 @@ name: Dhikr HTML and Android comparison
 on:
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
   actions: read
 jobs:
   compare:
@@ -42,3 +42,10 @@ jobs:
             dhikr-visual/comparison/
           retention-days: 14
           if-no-files-found: error
+      - name: Make comparison sheets available on the QA branch
+        run: |
+          mkdir -p comparison-evidence
+          cp dhikr-visual/comparison/* comparison-evidence/
+          git add comparison-evidence
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Record both Dhikr comparison sheets'
+          git push origin HEAD:qa/dhikr-comparison
