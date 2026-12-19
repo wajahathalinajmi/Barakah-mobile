@@ -153,6 +153,7 @@ def main():
             adb("shell", "input", "keyevent", "4")
             wait_for("Search adhkar and duas")
             tap("Saved")
+            wait_matching("All praise is due to Allah alone")
             capture(f"dhikr-saved-{theme}")
             tap("Daily")
             tap("Free Tasbih, Unguided counting")

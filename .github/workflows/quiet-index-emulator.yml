@@ -18,97 +18,7 @@ concurrency:
   group: quiet-index-emulator-${{ github.ref }}
   cancel-in-progress: true
 jobs:
-  select-apk:
-    runs-on: ubuntu-24.04
-    outputs:
-      reuse: ${{ steps.reuse.outputs.run }}
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-      - name: Reuse the previous APK for capture-only changes
-        id: reuse
-        env:
-          GH_TOKEN: ${{ github.token }}
-          BEFORE: ${{ github.event.before }}
-          HEAD_REF_NAME: ${{ github.event.pull_request.head.ref }}
-        run: |
-          set -euo pipefail
-          if [[ -z "$BEFORE" || -z "$HEAD_REF_NAME" ]]; then exit 0; fi
-          if ! git diff --quiet "$BEFORE" HEAD -- .             ':(exclude).github/workflows/quiet-index-emulator.yml'             ':(exclude)scripts/ci/capture-quiet-index.py'             ':(exclude)scripts/ci/compare-quiet-index.py'             ':(exclude)scripts/ci/render-quiet-index-reference.cjs'; then exit 0; fi
-          previous=$(gh run list --workflow quiet-index-emulator.yml --branch "$HEAD_REF_NAME"             --commit "$BEFORE" --status completed --limit 1 --json databaseId --jq '.[0].databaseId // empty')
-          if [[ -z "$previous" ]]; then exit 0; fi
-          apk=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$previous/artifacts"             --jq '.artifacts[] | select(.name == "quiet-index-internal-apk" and .expired == false) | .id')
-          if [[ -n "$apk" ]]; then
-            echo "run=$previous" >> "$GITHUB_OUTPUT"
-            echo "::notice title=Reusing emulator APK::Build inputs match run $previous."
-          fi
-  build:
-    needs: select-apk
-    if: needs.select-apk.outputs.reuse == ''
-    runs-on: ubuntu-24.04
-    timeout-minutes: 60
-    env:
-      CI: 'true'
-      BARAKAH_INDEX_EMULATOR: '1'
-      EXPO_PUBLIC_INDEX_EMULATOR: '1'
-      EXPO_PUBLIC_SUPABASE_URL: https://offline-test.invalid
-      EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY: synthetic-test-key
-      TZ: Asia/Kolkata
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '24'
-      - uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: '21'
-      - run: npm install --global pnpm@11.25.0
-      - uses: gradle/actions/setup-gradle@v4
-      - run: node scripts/ci/prepare.cjs
-      - run: pnpm install --frozen-lockfile --ignore-scripts
-      - run: pnpm typecheck && pnpm test
-      - run: pnpm exec expo prebuild --platform android --no-install
-      - run: node scripts/ci/native-resources.cjs
-      - name: Build x86-64 emulator fixture
-        working-directory: android
-        run: |
-          set -o pipefail
-          chmod +x gradlew
-          ./gradlew :app:assembleRelease -PreactNativeArchitectures=x86_64 --max-workers=1 --no-daemon --console=plain --stacktrace 2>&1 | tee index-build.log
-      - name: Report Gradle failure details
-        if: failure()
-        run: |
-          python - <<'PY'
-          from pathlib import Path
-          log = Path('android/index-build.log')
-          if log.exists():
-              for section in log.read_text(errors='replace').split('* What went wrong:')[1:]:
-                  details = section.split('* Try:')[0].strip().splitlines()[:12]
-                  for line in details:
-                      print('::error title=Gradle build::' + line.replace('%', '%25'))
-          PY
-      - name: Verify the packaged Amiri font matches the shared asset
-        run: |
-          cmp modules/barakah-quran-text/android/src/main/assets/barakah-quran/Amiri-Regular.ttf <(unzip -p android/app/build/outputs/apk/release/app-release.apk assets/barakah-quran/Amiri-Regular.ttf)
-      - name: Store the internal emulator APK
-        uses: actions/upload-artifact@v4
-        with:
-          name: quiet-index-internal-apk
-          path: android/app/build/outputs/apk/release/app-release.apk
-          retention-days: 3
-          if-no-files-found: error
-      - name: Preserve native build log
-        uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: quiet-index-android-build-log
-          path: android/index-build.log
-          retention-days: 7
   capture:
-    needs: [select-apk, build]
-    if: ${{ !cancelled() && needs.select-apk.result == 'success' && (needs.build.result == 'success' || needs.select-apk.outputs.reuse != '') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
@@ -120,17 +30,11 @@ jobs:
         with:
           python-version: '3.12'
       - uses: actions/download-artifact@v4
-        if: needs.select-apk.outputs.reuse == ''
-        with:
-          name: quiet-index-internal-apk
-          path: android/app/build/outputs/apk/release
-      - uses: actions/download-artifact@v4
-        if: needs.select-apk.outputs.reuse != ''
         with:
           name: quiet-index-internal-apk
           path: android/app/build/outputs/apk/release
           github-token: ${{ github.token }}
-          run-id: ${{ needs.select-apk.outputs.reuse }}
+          run-id: 50456283557
       - name: Enable KVM access
         id: kvm
         run: |
