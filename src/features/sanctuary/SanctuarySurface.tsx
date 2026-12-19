@@ -7,22 +7,25 @@ import { sanctuaryThemes, useSanctuaryTheme } from './material';
 
 const archivalGrain = require('../../../assets/sanctuary/grain-82.png');
 
-export function SanctuarySurface({ children, lighting = 'canvas' }: PropsWithChildren<{ lighting?: 'index' | 'canvas' }>) {
+export function SanctuarySurface({ children }: PropsWithChildren) {
   const theme = useSanctuaryTheme();
-  const { center, ry, offsets, colors } = sanctuaryLighting[theme === sanctuaryThemes.light ? 'light' : 'dark'][lighting];
+  const blooms = sanctuaryLighting[theme === sanctuaryThemes.light ? 'light' : 'dark'];
   const id = useId().replace(/[^\w-]/g, '');
-  const baseId = `paper-${id}`;
 
   return <View style={{ flex: 1, backgroundColor: theme.bgBase }}>
     <View pointerEvents="none" style={StyleSheet.absoluteFill}
       accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
       <Svg width="100%" height="100%" pointerEvents="none" style={StyleSheet.absoluteFill}>
         <Defs>
-          <RadialGradient id={baseId} cx="50%" cy={center} rx="88%" ry={ry}>
-            {colors.map((color, index) => <Stop key={color} offset={offsets[index]} stopColor={color} />)}
-          </RadialGradient>
+          {blooms.map(({ color, opacity }, index) => <RadialGradient key={color} id={`paper-${id}-${index}`}
+            cx="50%" cy="46%" rx="68%" ry="48%">
+            <Stop offset="0%" stopColor={color} stopOpacity={opacity} />
+            <Stop offset="100%" stopColor={color} stopOpacity={0} />
+          </RadialGradient>)}
         </Defs>
-        <Rect width="100%" height="100%" fill={`url(#${baseId})`} />
+        <Rect width="100%" height="100%" fill={theme.bgBase} />
+        {blooms.map(({ color }, index) =>
+          <Rect key={color} width="100%" height="100%" fill={`url(#paper-${id}-${index})`} />)}
       </Svg>
       <Image source={archivalGrain} resizeMode="repeat" style={[
         StyleSheet.absoluteFill, { width: '100%', height: '100%', opacity: theme.grainOpacity },

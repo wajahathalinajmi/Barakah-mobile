@@ -40,20 +40,12 @@ const light = {
 
 export const sanctuaryTokens = { dark, light } as const;
 
-// Ellipse geometry and falloff from the Dhikr HTML ambient-light variables.
 export const sanctuaryLighting = {
-  light: {
-    index: { center: '14%', ry: '46%', offsets: ['0%', '48%', '78%'],
-      colors: ['rgba(154, 123, 62, 0.11)', 'rgba(235, 224, 200, 0.46)', 'transparent'] },
-    canvas: { center: '46%', ry: '44%', offsets: ['0%', '50%', '80%'],
-      colors: ['#EFE8DA', 'rgba(235, 216, 176, 0.36)', 'transparent'] },
-  },
-  dark: {
-    index: { center: '14%', ry: '46%', offsets: ['0%', '48%', '78%'],
-      colors: ['rgba(200, 169, 106, 0.10)', 'rgba(20, 46, 38, 0.42)', 'transparent'] },
-    canvas: { center: '46%', ry: '44%', offsets: ['0%', '48%', '80%'],
-      colors: ['#111915', 'rgba(18, 42, 34, 0.46)', 'transparent'] },
-  },
+  light: [
+    { color: '#EFE8DA', opacity: 0.85 },
+    { color: '#D4AF6A', opacity: 0.08 },
+  ],
+  dark: [{ color: '#12201B', opacity: 0.65 }],
 } as const;
 
 export const silkAccent = {
