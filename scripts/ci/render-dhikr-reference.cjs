@@ -15,7 +15,8 @@ const css = fontFiles.map(([family, file, style, weight]) =>
 ).join('\n');
 const html = fs.readFileSync('docs/design/references/barakah_dhikr_adhkar_visual_anchor_comparison.html', 'utf8')
   .replace(/<link\b[^>]*https:\/\/fonts\.(?:googleapis|gstatic)\.com[^>]*>/g, '')
-  .replace('</head>', `<style>${css}.device-frame { width:390px; height:844px }</style></head>`);
+  .replace("bookmarkedIds: new Set(['subhan_azim', 'long_dua'])", "bookmarkedIds: new Set()")
+  .replace('</head>', `<style>${css}.device-frame { width:390px; height:844px } .canvas-toast { visibility: hidden }</style></head>`);
 (async () => {
   fs.mkdirSync(path.join('dhikr-visual', 'reference'), { recursive: true });
   const browser = await chromium.launch({ args: ['--no-sandbox'] });
