@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Modal, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import Animated, { FadeOut } from 'react-native-reanimated';
 import { useReducedMotion } from '@/components/ScrollTools';
 import { SanctuarySurface } from '@/features/sanctuary/SanctuarySurface';
 import { SilkBookmarkRibbon } from '@/features/sanctuary/SilkBookmarkRibbon';
@@ -202,9 +203,11 @@ export function DhikrReader({ selection, date, onClose }: { selection: DhikrSele
             {displayedVerse?.error && <DhikrTextButton label="Ayah unavailable · Try again"
               onPress={() => { setVerse(undefined); setAttempt(value => value + 1); }} />}
           </ScrollView>
-          {countable && <Text pointerEvents="none" style={[meta, styles.whisper, count > 0 && { opacity: 0 }]}>
-            TAP ANYWHERE ON THE PAGE TO COUNT
-          </Text>}
+          {countable && <View pointerEvents="none" style={styles.whisperSlot}>
+            {count === 0 && <Animated.Text exiting={reducedMotion ? undefined : FadeOut.duration(200)} style={[meta, styles.whisper]}>
+              TAP ANYWHERE ON THE PAGE TO COUNT
+            </Animated.Text>}
+          </View>}
           <View style={styles.dock}>
             <Pressable accessibilityRole="button" accessibilityLabel={free ? 'Cycle text layers' : 'Contents'}
               onPress={free ? cycleLayer : () => setPanel('contents')} style={[styles.circle, { borderColor: theme.hairline }]}>
@@ -252,6 +255,7 @@ const styles = StyleSheet.create({
   ornament: { flexDirection: 'row', alignItems: 'center', gap: 10 },
   rule: { flex: 1, height: sanctuaryStroke },
   section: { gap: 5 },
+  whisperSlot: { minHeight: 25 },
   whisper: { textAlign: 'center', fontSize: 9, letterSpacing: 1.4, paddingVertical: 5 },
   dock: { minHeight: 60, paddingHorizontal: 29, paddingBottom: 8, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start' },
   dockCenter: { alignItems: 'center' },

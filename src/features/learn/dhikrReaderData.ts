@@ -81,4 +81,3 @@ export const freePassage: DhikrPassage = {
   transliteration: 'SubhanAllah', translation: 'Glory be to Allah.',
   source: ['Sahih Muslim 2137'], url: 'https://sunnah.com/muslim:2137',
 };
-

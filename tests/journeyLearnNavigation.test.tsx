@@ -16,7 +16,7 @@ jest.mock('../src/features/learn/NotesSection',()=>({NotesSection:'NotesSection'
 jest.mock('../src/features/learn/LearnAudio',()=>({LearnAudioProvider:({children}:{children:React.ReactNode})=>children}));
 let mockBack:()=>boolean;
 let root:Root;const nodes=()=>root.container.queryAll(()=>true);
-beforeEach(async()=>{jest.spyOn(BackHandler,'addEventListener').mockImplementation((_event,handler)=>{mockBack=()=>!!handler();return {remove:jest.fn()};});mockParams={section:'dhikr',mode:'morning',entry:'1'};root=await mount(<LearnScreen/>);});
+beforeEach(async()=>{jest.spyOn(BackHandler,'addEventListener').mockImplementation((_event,handler)=>{mockBack=()=>!!handler({} as Parameters<typeof handler>[0]);return {remove:jest.fn()};});mockParams={section:'dhikr',mode:'morning',entry:'1'};root=await mount(<LearnScreen/>);});
 afterEach(async()=>{await act(async()=>root.unmount());jest.restoreAllMocks();});
 test('mounted Learn routes morning then evening reentry into correct routine',async()=>{expect(nodes().find(n=>n.type==='DhikrScreen')?.props.initialMode).toBe('morning');mockParams={section:'dhikr',mode:'evening',entry:'2'};await act(async()=>root.render(<LearnScreen/>));expect(nodes().find(n=>n.type==='DhikrScreen')?.props.initialMode).toBe('evening');});
 test('normal hub navigation clears journey-specific mode',async()=>{await act(async()=>mockBack());await act(async()=>nodes().find(n=>n.type==='LearnHub')!.props.onSelect('dhikr'));expect(nodes().find(n=>n.type==='DhikrScreen')?.props.initialMode).toBeUndefined();});

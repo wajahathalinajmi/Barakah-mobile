@@ -6,11 +6,11 @@ import sys
 
 root = Path("dhikr-visual")
 roles = {
-    "index": {"Title": "Newsreader / 40dp / 52dp", "First row": "Newsreader / 20dp / 25dp"},
-    "reader": {"Arabic": "Amiri Regular / 29dp / 58dp", "Translation": "Newsreader / 17dp / 27dp",
+    "index": {"Title": "Newsreader / 29dp / 34dp", "First row": "DM Sans / 15.5dp / 21dp"},
+    "reader": {"Arabic": "Amiri Regular / 34dp / 63dp", "Translation": "Newsreader Italic / 15.5dp / 24.5dp",
                "Title": "AppBody (DM Sans) / inherited / inherited"},
-    "source": {"Title": "Newsreader / 22dp / inherited", "Attribution": "Newsreader / 17dp / 27dp"},
-    "free": {"Counter": "Newsreader / 38dp / inherited"},
+    "source": {"Title": "DM Sans / 10.5dp / 16dp", "Attribution": "Newsreader Italic / 16dp / 25dp"},
+    "free": {"Counter": "DM Sans / 14dp / inherited"},
 }
 files = [f"src/features/learn/{name}.tsx" for name in ("DhikrScreen", "DhikrReader", "DhikrProgress")]
 screens = []
@@ -21,7 +21,7 @@ for theme in ("dark", "light"):
             "name": name, "theme": theme, "html": str(root / "reference" / f"{name}.png"),
             "android": str(root / "emulator" / f"{name}.png"), "auditFiles": files,
             "typography": roles.get({"counted": "reader", "saved": "index"}.get(state, state), {}),
-            "textChecks": {"First row": "Android row titles are limited to three lines; Saved truncation is visible in both Android captures."}
+            "textChecks": {"First row": "Android row titles are limited to one line; Saved truncation is visible in both Android captures."}
             if state == "saved" else {},
         })
 manifest = root / "review-inputs.json"
