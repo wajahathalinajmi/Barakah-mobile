@@ -25,7 +25,7 @@ The HTML files below are the visual baseline. Preserve their composition, hierar
 
 ## Token reference
 
-Extracted from the CSS custom properties of the HTML references. The HTML is the baseline. The App column is the owner-locked palette in `src/theme/sanctuaryTokens.ts`. Sanctuary screens use `SanctuarySurface` for the shared elliptical atmospheric base, five-stop gold halo, and the 2.8% light and 3.2% dark grain. The original HTML retains its reference colors. A dash means the reference does not define that role under the extracted property names. Regenerate this section when a reference changes.
+Extracted from the CSS custom properties of the HTML references. The HTML is the baseline. The App column is the owner-locked palette in `src/theme/sanctuaryTokens.ts`. Sanctuary screens use `SanctuarySurface` for the shared elliptical atmospheric base, soft gold halo, and the 2.8% light and 3.2% dark grain. The original HTML retains its reference colors. A dash means the reference does not define that role under the extracted property names. Regenerate this section when a reference changes.
 
 ### Dark
 
