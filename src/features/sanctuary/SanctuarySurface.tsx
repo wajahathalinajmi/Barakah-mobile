@@ -7,28 +7,22 @@ import { sanctuaryThemes, useSanctuaryTheme } from './material';
 
 const archivalGrain = require('../../../assets/sanctuary/grain-82.png');
 
-export function SanctuarySurface({ children, haloCenterY = '40%' }: PropsWithChildren<{ haloCenterY?: string }>) {
+export function SanctuarySurface({ children, lighting = 'canvas' }: PropsWithChildren<{ lighting?: 'index' | 'canvas' }>) {
   const theme = useSanctuaryTheme();
-  const { base, baseOffsets, halo } = sanctuaryLighting[theme === sanctuaryThemes.light ? 'light' : 'dark'];
+  const { center, ry, offsets, colors } = sanctuaryLighting[theme === sanctuaryThemes.light ? 'light' : 'dark'][lighting];
   const id = useId().replace(/[^\w-]/g, '');
   const baseId = `paper-${id}`;
-  const haloId = `halo-${id}`;
 
   return <View style={{ flex: 1, backgroundColor: theme.bgBase }}>
     <View pointerEvents="none" style={StyleSheet.absoluteFill}
       accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
       <Svg width="100%" height="100%" pointerEvents="none" style={StyleSheet.absoluteFill}>
         <Defs>
-          <RadialGradient id={baseId} cx="50%" cy="42%" rx="88%" ry="68%">
-            {base.map((color, index) => <Stop key={color} offset={baseOffsets[index]} stopColor={color} />)}
-          </RadialGradient>
-          <RadialGradient id={haloId} cx="50%" cy={haloCenterY} rx={halo.rx} ry={halo.ry}>
-            {halo.opacity.map((opacity, index) => <Stop key={index} offset={halo.offsets[index]}
-              stopColor={halo.color} stopOpacity={opacity} />)}
+          <RadialGradient id={baseId} cx="50%" cy={center} rx="88%" ry={ry}>
+            {colors.map((color, index) => <Stop key={color} offset={offsets[index]} stopColor={color} />)}
           </RadialGradient>
         </Defs>
         <Rect width="100%" height="100%" fill={`url(#${baseId})`} />
-        <Rect width="100%" height="100%" fill={`url(#${haloId})`} />
       </Svg>
       <Image source={archivalGrain} resizeMode="repeat" style={[
         StyleSheet.absoluteFill, { width: '100%', height: '100%', opacity: theme.grainOpacity },

@@ -170,7 +170,7 @@ function DhikrIndex({ initialMode, sharedSurface }: { initialMode?: DailyMode; s
           <View style={[styles.dot, { backgroundColor: theme.gold }]} />
           <Text style={[typography.editorial, styles.openerTitle, { color: theme.inkPrimary }]}>{dailyTitles[current]}</Text>
           <Text style={[typography.ui, styles.detail, { color: theme.secondary }]}>· {done(current)} / {dailyPassages[current].length}</Text>
-          <Text accessible={false} style={[styles.glyph, { color: theme.inkMuted, marginLeft: 'auto' }]}>→</Text>
+          <Text accessible={false} style={[typography.ui, styles.glyph, { color: theme.inkMuted, marginLeft: 'auto' }]}>→</Text>
         </Pressable>}
         <View accessibilityRole="tablist" style={styles.tabs}>
           {tabs.map(item => <Pressable key={item.id} accessibilityRole="tab" accessibilityState={{ selected: tab === item.id }}

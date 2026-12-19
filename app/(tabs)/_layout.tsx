@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Tabs, useRouter } from 'expo-router';
 import type { BottomTabBarProps } from 'expo-router/js-tabs';
 import { Keyboard } from 'react-native';
+import { ThemeProvider, useTheme } from 'expo-router/react-navigation';
 import { SanctuarySurface } from '@/features/sanctuary/SanctuarySurface';
 import { HairlineCradle } from '@/features/sanctuary/HairlineCradle';
 import { IndexNavigation, type ReaderCanvas } from '@/features/quran/IndexNavigation';
@@ -46,9 +47,12 @@ export function BottomPanel({ state, emitter, navigateToTab, insets, readerOpen 
 
 export default function TabLayout() {
   const [readerCanvas, setReaderCanvas] = useState<ReaderCanvas>(null);
-  return <IndexNavigation.Provider value={setReaderCanvas}><SanctuarySurface><Tabs
+  const theme = useTheme();
+  const transparentTheme = { ...theme, colors: { ...theme.colors, background: 'transparent' } };
+  return <IndexNavigation.Provider value={setReaderCanvas}><SanctuarySurface lighting="index">
+    <ThemeProvider value={transparentTheme}><Tabs
     tabBar={(props: BottomTabBarProps) => <BottomPanel {...props} readerOpen={readerCanvas !== null} fullBleedReader={readerCanvas !== null} />}
-    backBehavior="history" screenOptions={{ headerShown: false }}
+    backBehavior="history" screenOptions={{ headerShown: false, sceneStyle: { backgroundColor: theme.colors.background } }}
   >
     <Tabs.Screen name="index" options={{ title: 'Home' }} />
     <Tabs.Screen name="quran" options={{ title: 'Quran' }} />
@@ -57,5 +61,5 @@ export default function TabLayout() {
     <Tabs.Screen name="more" options={{ title: 'More' }} />
     <Tabs.Screen name="rewards" options={{ href: null }} />
     <Tabs.Screen name="profile" options={{ href: null }} />
-  </Tabs></SanctuarySurface></IndexNavigation.Provider>;
+  </Tabs></ThemeProvider></SanctuarySurface></IndexNavigation.Provider>;
 }

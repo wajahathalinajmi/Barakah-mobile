@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { Modal, PanResponder, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Modal, PanResponder, Pressable, ScrollView, StyleSheet, Text, View, type LayoutRectangle } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import Svg, { Circle } from 'react-native-svg';
 import Animated, { FadeOut } from 'react-native-reanimated';
 import { useReducedMotion } from '@/components/ScrollTools';
 import { SanctuarySurface } from '@/features/sanctuary/SanctuarySurface';
@@ -40,6 +41,7 @@ export function DhikrReader({ selection, date, onClose }: { selection: DhikrSele
   const reducedMotion = useReducedMotion();
   const { state, updateState } = useApp();
   const audio = useLearnAudio();
+  const [headerButton, setHeaderButton] = useState<LayoutRectangle>();
   const [index, setIndex] = useState(selection.index);
   const [panel, setPanel] = useState<'contents' | 'source' | 'options' | 'history'>();
   const [freeTarget, setFreeTarget] = useState<number>();
@@ -192,9 +194,10 @@ export function DhikrReader({ selection, date, onClose }: { selection: DhikrSele
             {panel === 'history' && <DhikrDayHistory />}
           </ScrollView>
         </> : <>
-          <DhikrMihrab key={index} progress={target ? Math.min(1, count / target) : 0} />
+          {!free && <DhikrMihrab key={index} headerButton={headerButton} progress={target ? Math.min(1, count / target) : 0} />}
           <View style={styles.header}>
-            <Pressable accessibilityRole="button" style={styles.button} onPress={close}>
+            <Pressable accessibilityRole="button" style={styles.button} onPress={close}
+              onLayout={event => setHeaderButton(event.nativeEvent.layout)}>
               <Text style={[typography.ui, { color: theme.inkPrimary, fontSize: 13 }]}>{`← ${selection.title}`}</Text>
             </Pressable>
             <Text style={meta}>{free ? 'Unguided' : `${index + 1} / ${selection.passages.length}`}</Text>
@@ -249,7 +252,9 @@ export function DhikrReader({ selection, date, onClose }: { selection: DhikrSele
             </View>
             <Pressable accessibilityRole="button" accessibilityLabel="Options" onPress={() => setPanel('options')}
               style={[styles.circle, { borderColor: theme.hairline }]}>
-              <View style={styles.optionsGlyph}><VectorIcon name="more" color={theme.inkPrimary} size={18} /></View>
+              <Svg width={18} height={18} viewBox="0 0 18 18" pointerEvents="none">
+                {[4.5, 9, 13.5].map(x => <Circle key={x} cx={x} cy={9} r={1.2} fill={theme.inkPrimary} opacity={0.75} />)}
+              </Svg>
             </Pressable>
           </View>
         </>}
@@ -268,7 +273,6 @@ const styles = StyleSheet.create({
   swipeCue: { position: 'absolute', right: 12, top: '50%', transform: [{ translateY: -22 }],
     minHeight: 44, minWidth: 24, alignItems: 'flex-end', justifyContent: 'center' },
   freeCenter: { paddingTop: 40 },
-  optionsGlyph: { opacity: 0.7 },
   countSurface: { flexGrow: 1, alignItems: 'center', justifyContent: 'center', gap: 7 },
   arabic: { fontSize: 34, lineHeight: 63, textAlign: 'center', writingDirection: 'rtl' },
   sourceArabic: { fontSize: 27, lineHeight: 51, textAlign: 'center', writingDirection: 'rtl' },
