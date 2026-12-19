@@ -6,11 +6,12 @@ import { sanctuaryStroke, typography, useSanctuaryTheme } from './material';
 import { editorialEase } from './motion';
 import { VectorIcon } from './VectorIcon';
 
-export function InlineSearch({ value, onChangeText, placeholder, label = 'Search', onFocusChange, onSubmit }: {
+export function InlineSearch({ value, onChangeText, placeholder, label = 'Search', onFocusChange, onSubmit, muted = false }: {
   value: string; onChangeText: (text: string) => void; placeholder: string; label?: string;
-  onFocusChange?: (focused: boolean) => void; onSubmit?: () => void;
+  onFocusChange?: (focused: boolean) => void; onSubmit?: () => void; muted?: boolean;
 }) {
   const theme = useSanctuaryTheme();
+  const idleColor = muted ? theme.inkMuted : theme.secondary;
   const reduceMotion = useReducedMotion();
   const [focused, setFocused] = useState(false);
   const input = useRef<React.ComponentRef<typeof TextInput>>(null);
@@ -26,13 +27,13 @@ export function InlineSearch({ value, onChangeText, placeholder, label = 'Search
 
   return <View style={{ marginTop: 14, flexDirection: 'row', alignItems: 'center', gap: 9, minHeight: 48 }}>
     <View pointerEvents="none">
-      <VectorIcon name="search" size={16} color={theme.secondary} />
+      <VectorIcon name="search" size={16} color={idleColor} />
       <Animated.View style={[{ position: 'absolute' }, light]}>
         <VectorIcon name="search" size={16} color={theme.action} />
       </Animated.View>
     </View>
     <TextInput
-      ref={input} accessibilityLabel={label} placeholder={placeholder} placeholderTextColor={theme.secondary}
+      ref={input} accessibilityLabel={label} placeholder={placeholder} placeholderTextColor={idleColor}
       value={value} onChangeText={onChangeText} onFocus={() => { setFocused(true); onFocusChange?.(true); }}
       onBlur={() => { setFocused(false); onFocusChange?.(false); }}
       onSubmitEditing={onSubmit}

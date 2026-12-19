@@ -39,12 +39,12 @@ function Tab({ tab, active, reduced, quiet, mutedIcon, iconGlow }: {
     lift.value = withTiming(active ? -3.5 : 0, { duration: reduced ? 0 : 240, easing: editorialEase });
   }, [active, lift, reduced]);
   const motion = useAnimatedStyle(() => ({ transform: [{ translateY: lift.value }] }));
-  const color = active ? theme.action : theme.secondary;
+  const color = active ? theme.action : theme.inkMuted;
   return <Pressable accessibilityRole="tab" accessibilityLabel={tab.label}
     accessibilityState={{ selected: active }} onPress={tab.press} onLongPress={tab.longPress}
     style={{ flex: 1, minWidth: 48, minHeight: 48, alignItems: 'center', justifyContent: 'center', gap: 4,
       paddingHorizontal: 2 }}>
-    <Animated.View style={motion}>
+    <Animated.View style={[motion, !active && { opacity: 0.48 }]}>
       {iconGlow && <View pointerEvents="none" importantForAccessibility="no-hide-descendants" style={styles.iconGlow}>
         {/* Ref: .nav-cradle-glow. Center the falloff on the Quran glyph and follow its existing lift. */}
         {Platform.OS === 'web'
@@ -61,7 +61,7 @@ function Tab({ tab, active, reduced, quiet, mutedIcon, iconGlow }: {
     </Animated.View>
     <View style={!quiet && styles.label}>
     <Text style={[
-      typography.ui, { color, fontSize: quiet ? 10 : 13, lineHeight: quiet ? 13 : 18, letterSpacing: quiet ? 0.2 : 0,
+      typography.ui, { color, opacity: active ? 1 : 0.48, fontSize: quiet ? 10 : 13, lineHeight: quiet ? 13 : 18, letterSpacing: quiet ? 0.2 : 0,
         textAlign: 'center', fontWeight: active ? '500' : '400' },
     ]}>{tab.label}</Text>
     {active && !quiet && <View pointerEvents="none" style={[styles.dot, { backgroundColor: theme.goldPrimary }]} />}

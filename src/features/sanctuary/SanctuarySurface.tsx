@@ -6,12 +6,10 @@ import { sanctuaryLighting } from '@/theme/sanctuaryTokens';
 import { sanctuaryThemes, useSanctuaryTheme } from './material';
 
 const archivalGrain = require('../../../assets/sanctuary/grain-82.png');
-const baseOffsets = ['0%', '35%', '70%', '100%'];
-const haloOffsets = ['0%', '25%', '50%', '75%', '100%'];
 
 export function SanctuarySurface({ children, haloCenterY = '40%' }: PropsWithChildren<{ haloCenterY?: string }>) {
   const theme = useSanctuaryTheme();
-  const { base, halo } = sanctuaryLighting[theme === sanctuaryThemes.light ? 'light' : 'dark'];
+  const { base, baseOffsets, halo } = sanctuaryLighting[theme === sanctuaryThemes.light ? 'light' : 'dark'];
   const id = useId().replace(/[^\w-]/g, '');
   const baseId = `paper-${id}`;
   const haloId = `halo-${id}`;
@@ -25,7 +23,7 @@ export function SanctuarySurface({ children, haloCenterY = '40%' }: PropsWithChi
             {base.map((color, index) => <Stop key={color} offset={baseOffsets[index]} stopColor={color} />)}
           </RadialGradient>
           <RadialGradient id={haloId} cx="50%" cy={haloCenterY} rx={halo.rx} ry={halo.ry}>
-            {halo.opacity.map((opacity, index) => <Stop key={index} offset={haloOffsets[index]}
+            {halo.opacity.map((opacity, index) => <Stop key={index} offset={halo.offsets[index]}
               stopColor={halo.color} stopOpacity={opacity} />)}
           </RadialGradient>
         </Defs>
