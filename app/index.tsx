@@ -39,11 +39,11 @@ function DhikrFixture() {
     <PreviewAppearance.Provider value={paper}>
       <StatusBar style={paper === 'dark' ? 'light' : 'dark'} />
       <View style={{ flex: 1 }}>
-        {quran ? <IlluminatedStudyFixture onBack={() => setQuran(false)} /> : <SanctuarySurface lighting="index">
+        {quran ? <IlluminatedStudyFixture onBack={() => setQuran(false)} /> : <SanctuarySurface>
           <DhikrScreen sharedSurface />
-          <HairlineCradle refined transparent selected="dhikr" insets={insets} tabs={tabs.map(tab => ({
+          <View testID="dhikr-tab-bar" collapsable={false}><HairlineCradle refined transparent selected="dhikr" insets={insets} tabs={tabs.map(tab => ({
             ...tab, press: () => { if (tab.id === 'quran') setQuran(true); },
-          }))} />
+          }))} /></View>
         </SanctuarySurface>}
       </View>
     </PreviewAppearance.Provider>
