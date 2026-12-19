@@ -2,6 +2,8 @@ import React, { useState } from 'react';
 import { Tabs, useRouter } from 'expo-router';
 import type { BottomTabBarProps } from 'expo-router/js-tabs';
 import { Keyboard } from 'react-native';
+import { ThemeProvider, useTheme } from 'expo-router/react-navigation';
+import { SanctuarySurface } from '@/features/sanctuary/SanctuarySurface';
 import { HairlineCradle } from '@/features/sanctuary/HairlineCradle';
 import { IndexNavigation, type ReaderCanvas } from '@/features/quran/IndexNavigation';
 import { sanctuaryHaptic } from '@/features/sanctuary/haptics';
@@ -22,7 +24,7 @@ export function BottomPanel({ state, emitter, navigateToTab, insets, readerOpen 
     ? 'more' : destinations.some(tab => tab.id === route?.name) ? route.name : 'more';
   if (route?.name === 'listen' || (route?.name === 'quran' && fullBleedReader)) return null;
 
-  return <HairlineCradle refined quietIndex={selected === 'quran' && !readerOpen} selected={selected} insets={insets} tabs={destinations.map(tab => {
+  return <HairlineCradle refined transparent={selected === 'learn'} quietIndex={selected === 'quran' && !readerOpen} selected={selected} insets={insets} tabs={destinations.map(tab => {
     const key = state.routes.find(candidate => candidate.name === tab.id)?.key;
     return {
       ...tab,
@@ -45,16 +47,19 @@ export function BottomPanel({ state, emitter, navigateToTab, insets, readerOpen 
 
 export default function TabLayout() {
   const [readerCanvas, setReaderCanvas] = useState<ReaderCanvas>(null);
-  return <IndexNavigation.Provider value={setReaderCanvas}><Tabs
+  const theme = useTheme();
+  const transparentTheme = { ...theme, colors: { ...theme.colors, background: 'transparent' } };
+  return <IndexNavigation.Provider value={setReaderCanvas}><SanctuarySurface>
+    <ThemeProvider value={transparentTheme}><Tabs
     tabBar={(props: BottomTabBarProps) => <BottomPanel {...props} readerOpen={readerCanvas !== null} fullBleedReader={readerCanvas !== null} />}
-    backBehavior="history" screenOptions={{ headerShown: false }}
+    backBehavior="history" screenOptions={{ headerShown: false, sceneStyle: { backgroundColor: theme.colors.background } }}
   >
     <Tabs.Screen name="index" options={{ title: 'Home' }} />
     <Tabs.Screen name="quran" options={{ title: 'Quran' }} />
     <Tabs.Screen name="listen" options={{ title: 'Listen' }} />
-    <Tabs.Screen name="learn" options={{ title: 'Dhikr' }} />
+    <Tabs.Screen name="learn" options={{ title: 'Dhikr', sceneStyle: { backgroundColor: 'transparent' } }} />
     <Tabs.Screen name="more" options={{ title: 'More' }} />
     <Tabs.Screen name="rewards" options={{ href: null }} />
     <Tabs.Screen name="profile" options={{ href: null }} />
-  </Tabs></IndexNavigation.Provider>;
+  </Tabs></ThemeProvider></SanctuarySurface></IndexNavigation.Provider>;
 }

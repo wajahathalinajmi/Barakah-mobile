@@ -8,7 +8,7 @@ it('retains the locked Sanctuary palette and grain values', () => {
     inkTranslation: '#B8B4A8', inkMuted: '#7D8882', goldPrimary: '#C9A45C', goldText: '#B89652', grainOpacity: 0.032,
   });
   expect(sanctuaryTokens.light).toMatchObject({
-    bgBase: '#EFE6D5', bgGlowCenter: '#F5EFE2', inkPrimary: '#1C1915',
+    bgBase: '#F6F1E7', bgGlowCenter: '#FBF8F1', inkPrimary: '#1C1915',
     inkTranslation: '#4A463E', inkMuted: '#8C8272', goldPrimary: '#9A7635', goldText: '#9A7635', grainOpacity: 0.028,
   });
 });

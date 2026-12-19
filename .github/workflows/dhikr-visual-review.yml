@@ -1,0 +1,45 @@
+name: Dhikr visual review
+on:
+  workflow_dispatch:
+    inputs:
+      capture_run:
+        description: GitHub Actions run containing the Dhikr emulator captures
+        required: true
+        type: string
+permissions:
+  contents: read
+  actions: read
+jobs:
+  review:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: dhikr-emulator-evidence
+          path: dhikr-visual/emulator
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.capture_run }}
+      - name: Capture reference screens
+        run: |
+          npm install --prefix "$RUNNER_TEMP/dhikr-browser" playwright@1.62.1
+          export NODE_PATH="$RUNNER_TEMP/dhikr-browser/node_modules"
+          "$RUNNER_TEMP/dhikr-browser/node_modules/.bin/playwright" install chromium
+          node scripts/ci/render-dhikr-reference.cjs
+      - name: Generate the primary review bundle
+        run: |
+          python -m pip install Pillow==11.3.0
+          python scripts/ci/compare-dhikr.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: android-visual-review
+          path: dhikr-visual/review/
+          retention-days: 14
+          if-no-files-found: error

@@ -20,12 +20,12 @@ The HTML files below are the visual baseline. Preserve their composition, hierar
 - Paper and ink use the forest and parchment surfaces, restrained gold ornament, fine grain and hairlines. Match each HTML layout. Use Amiri for applicable Arabic, Newsreader for editorial prose and DM Sans for controls. Use the bundled Amiri Regular for Quranic Arabic in both the React Native and Android native renderers. Preserve the source text, shaping, and Tajweed spans. Reserve the five-tab hairline cradle for primary navigation. Reading and listening canvases are full-bleed with quiet, unboxed controls.
 - Use accessible action gold for controls and links, light `#795820` and dark `#C9A45C` on the intended flat surfaces. Use readable secondary ink, light `#565E58` and dark `#9AA6A0`. Keep decorative gold separate. Verify text at 4.5:1, or 3:1 for qualifying large text, and essential controls at 3:1. Give controls at least 48 × 48dp effective touch areas. Support larger text, right-to-left layout, visible focus and reduced motion without obscuring a passage or action.
 - Use the HTML reader’s typography and composition as the starting point. Center short passages slightly above the visual midpoint and let long passages scroll. Keep the header and controls reachable through resizing. Keep an honorific with the preceding name in translated commentary through layout. Preserve canonical text.
-- Keep Editorial Expand full-page. Show source attribution even when virtue or commentary is present. The guided Adhkar dock reads **Contents / Source / Save**. Source opens the attribution directly. Save and the ribbon reflect one bookmark state. The ribbon settles after a toggle. Respect system haptics and sound preferences, and provide stable reduced-motion states.
+- Keep Editorial Expand full-page. Show source attribution even when virtue or commentary is present. The guided Adhkar dock uses **Contents / Count / Options**. Free Tasbih uses **Layers / Count / Options**, with its target below the count. Virtue & Context opens the sourced editorial sheet from the reading canvas. The ribbon toggles the bookmark. The ribbon settles after a toggle. Respect system haptics and sound preferences, and provide stable reduced-motion states.
 - Transition the Home atmosphere across pre-Fajr indigo, Fajr lavender, sunrise peach, Dhuhr blue, Asr amber, Maghrib rose, Isha green-black and late-night forest. Use verified local prayer timing. Keep sunrise informational and make the next prayer legible without color alone. Use a neutral surface when timing is unavailable. Preserve the existing foreground audio behavior wherever the full Listening Sanctuary is unavailable.
 
 ## Token reference
 
-Extracted from the CSS custom properties of the HTML references. The HTML is the baseline. The App column is the owner-locked palette in `src/theme/sanctuaryTokens.ts`. Sanctuary screens use `SanctuarySurface` for the shared radial lighting and the 2.8% light and 3.2% dark grain. The original HTML retains its reference colors. A dash means the reference does not define that role under the extracted property names. Regenerate this section when a reference changes.
+Extracted from the CSS custom properties of the HTML references. The HTML is the baseline. The App column is the owner-locked palette in `src/theme/sanctuaryTokens.ts`. Sanctuary screens use `SanctuarySurface` for the shared elliptical atmospheric base, soft gold halo, and the 2.8% light and 3.2% dark grain. The original HTML retains its reference colors. A dash means the reference does not define that role under the extracted property names. Regenerate this section when a reference changes.
 
 ### Dark
 
@@ -44,8 +44,8 @@ Extracted from the CSS custom properties of the HTML references. The HTML is the
 
 | Role | Surah index | Reader · editorial | Reader · unified | Dhikr | Hadith | Home | **App** |
 |---|---|---|---|---|---|---|---|
-| canvas | #F6F1E6 | #F6F2E9 | #F6F2E9 | #F6F1E7 | #F5F1E8 | — | #EFE6D5 |
-| surface | — | — | — | #EFE8DA | #EDE6D8 | — | #F5EFE2 |
+| canvas | #F6F1E6 | #F6F2E9 | #F6F2E9 | #F6F1E7 | #F5F1E8 | — | #F6F1E7 |
+| surface | — | — | — | #EFE8DA | #EDE6D8 | — | #FBF8F1 |
 | ink | #1C1915 | #1A1815 | #1C1B18 | #1C1915 | #1C1A17 | #1C1B18 | #1C1915 |
 | ink soft | rgba(28,25,21,0.82) | rgba(26,24,21,0.80) | rgba(28,27,24,0.80) | rgba(28,25,21,0.80) | rgba(28,26,23,0.84) | rgba(28,27,24,0.72) | #4A463E |
 | muted | rgba(28,25,21,0.45) | rgba(26,24,21,0.52) | rgba(28,27,24,0.50) | rgba(28,25,21,0.48) | #6E685F | rgba(28,27,24,0.48) | #8C8272 |
@@ -66,6 +66,6 @@ Extracted from the CSS custom properties of the HTML references. The HTML is the
 
 ### Owner-locked implementation
 
-The owner selected the shared Obsidian-Forest and Parchment palette and spotlight on 2026-12-14. Outer canvas and glow center use the canvas and surface values in the App columns. The HTML columns retain their original values for visual comparison. Light `#795820` remains available for links and labeled controls requiring stronger contrast. The three-icon dock and translation label retain the specified muted ink. The owner selected reader text gold `#B89652` in dark mode and `#9A7635` in light mode for the Bismillah, ayah medallions, expand arrows, and editorial ornament and mode labels.
+The owner selected the shared Obsidian-Forest and Parchment palette and spotlight on 2026-12-14. The owner subsequently selected the illuminated parchment base and the two elliptical lighting layers. The base and halo stops live in `sanctuaryLighting`. The default halo center is 40% from the top. The HTML columns retain their original values for visual comparison. Light `#795820` remains available for links and labeled controls requiring stronger contrast. The three-icon dock and translation label retain the specified muted ink. The owner selected reader text gold `#B89652` in dark mode and `#9A7635` in light mode for the Bismillah, ayah medallions, expand arrows, and editorial ornament and mode labels.
 
 The native reader uses the same bundled Amiri Regular file as the Surah titles and Bismillah. Pure Mushaf retains source page boundaries and uses 2× Arabic leading with a scroll viewport that ends above the dock. An exact printed Madani edition requires an authorized Madani font and verified line map.

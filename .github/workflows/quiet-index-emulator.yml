@@ -7,6 +7,8 @@ on:
       - 'src/features/quran/**'
       - 'src/features/sanctuary/**'
       - 'scripts/ci/*quiet-index*'
+      - 'scripts/ci/visual-review.py'
+      - 'scripts/ci/visual-reference.cjs'
       - 'docs/design/references/barakah_quiet_surah_index_elevated_tactile_edition.html'
       - 'docs/design/references/barakah_quran_reader_illuminated_light_editorial_expand.html'
       - 'docs/design/references/barakah_unified_quran_reader_pure_mushaf_illuminated_study.html'
@@ -157,7 +159,7 @@ jobs:
           emulator-boot-timeout: 1200
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
           script: python3 scripts/ci/capture-quiet-index.py
-      - name: Produce pixel comparisons and geometry report
+      - name: Produce full-resolution visual review
         if: always()
         run: |
           if compgen -G 'quiet-index-evidence/dark.png' > /dev/null; then
@@ -166,6 +168,6 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: quiet-index-emulator-evidence
-          path: quiet-index-evidence/
+          name: android-visual-review
+          path: quiet-index-evidence/review/
           retention-days: 14
