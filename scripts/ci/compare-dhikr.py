@@ -7,9 +7,9 @@ reference, emulator, output = (root / name for name in ("reference", "emulator",
 output.mkdir(parents=True, exist_ok=True)
 states = ("index", "reader", "counted", "source", "saved", "free")
 for theme in ("dark", "light"):
-    report = Image.new("RGB", (1284, 412 * len(states) + 40), "#1b211f")
+    report = Image.new("RGB", (922, 566 * len(states) + 40), "#1b211f")
     draw = ImageDraw.Draw(report)
-    for label, x in [("HTML reference", 10), ("Android emulator", 430), ("Pixel difference", 850)]:
+    for label, x in [("HTML reference", 10), ("Android emulator", 310), ("Pixel difference", 610)]:
         draw.text((x, 12), label, fill="white")
     for index, state in enumerate(states):
         filename = f"dhikr-{state}-{theme}.png"
@@ -19,10 +19,9 @@ for theme in ("dark", "light"):
         diff = ImageChops.difference(left, right)
         average = sum(ImageStat.Stat(diff).mean) / (255 * 3)
         print(f"{theme:5} {state:8} mean RGB difference {average:.2%}")
-        y = 40 + index * 412
-        for item, x in [(left, 10), (right, 430), (diff, 850)]:
-            report.paste(item.resize((182, 404), Image.Resampling.LANCZOS), (x, y))
-        draw.text((1048, y + 10), state, fill="white")
-        draw.text((1048, y + 28), f"{average:.2%} mean RGB difference", fill="white")
-    report = report.crop((0, 0, 1240, report.height))
+        y = 40 + index * 566
+        for item, x in [(left, 10), (right, 310), (diff, 610)]:
+            report.paste(item.resize((240, 533), Image.Resampling.LANCZOS), (x, y))
+        draw.text((10, y + 539), state.capitalize(), fill="white")
+        draw.text((610, y + 539), f"{average:.2%} mean RGB difference", fill="white")
     report.save(output / f"dhikr-comparison-{theme}.png")
