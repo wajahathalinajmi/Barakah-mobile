@@ -4,7 +4,8 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { useReducedMotion } from '@/components/ScrollTools';
 import { SanctuarySurface } from '@/features/sanctuary/SanctuarySurface';
 import { SilkBookmarkRibbon } from '@/features/sanctuary/SilkBookmarkRibbon';
-import { UnifiedBookDock } from '@/features/sanctuary/UnifiedBookDock';
+import { VectorIcon } from '@/features/sanctuary/VectorIcon';
+import { DhikrDayHistory } from './DhikrDayHistory';
 import { sanctuaryHaptic } from '@/features/sanctuary/haptics';
 import { sanctuaryStroke, typography, useSanctuaryTheme } from '@/features/sanctuary/material';
 import { arabicTypography } from '@/theme/sanctuaryTokens';
@@ -13,8 +14,8 @@ import { openSource } from '@/services/externalLinks';
 import { addDailyCounter, cleanDhikrName, countersForDay, incrementDailyCounter } from '../home/tasbeehData';
 import { LearnAudio, useLearnAudio } from './LearnAudio';
 import { loadProphetAyah } from './library';
-import { BeadedThread, MihrabProgress } from './DhikrProgress';
-import type { DhikrPassage } from './dhikrReaderData';
+import { BeadedThread } from './DhikrProgress';
+import { freePassage, type DhikrPassage } from './dhikrReaderData';
 
 const freeTasbihName = 'Free Tasbih';
 const isFreeTasbih = (row: { name: string }) =>
@@ -38,12 +39,15 @@ export function DhikrReader({ selection, date, onClose }: { selection: DhikrSele
   const { state, updateState } = useApp();
   const audio = useLearnAudio();
   const [index, setIndex] = useState(selection.index);
-  const [panel, setPanel] = useState<'contents' | 'source'>();
-  const [size, setSize] = useState({ width: 0, height: 0 });
+  const [panel, setPanel] = useState<'contents' | 'source' | 'options' | 'history'>();
+  const [freeTarget, setFreeTarget] = useState<number>();
+  const [roundStart, setRoundStart] = useState(0);
+  const [layer, setLayer] = useState(0);
   const [sessionCounts, setSessionCounts] = useState<Record<string, number>>({});
   const [attempt, setAttempt] = useState(0);
   const [verse, setVerse] = useState<{ ayah: string; arabic?: string; meaning?: string; error?: boolean }>();
-  const passage = selection.passages[index];
+  const free = selection.free === true;
+  const passage = free ? freePassage : selection.passages[index];
   const ayah = passage?.ayah;
 
   useEffect(() => {
@@ -57,13 +61,12 @@ export function DhikrReader({ selection, date, onClose }: { selection: DhikrSele
   }, [ayah, attempt]);
 
   const displayedVerse = verse?.ayah === ayah ? verse : undefined;
-  const free = selection.free === true;
   const counter = free ? countersForDay(state, date).find(isFreeTasbih) : undefined;
   const countKey = passage?.countKey;
   const countInSession = countKey?.startsWith('hisn:');
   const counts = countInSession ? sessionCounts : state.adhkarCounts[date];
-  const count = free ? counter?.count ?? 0 : countKey ? counts?.[countKey] ?? 0 : 0;
-  const target = passage?.target;
+  const count = free ? Math.max(0, (counter?.count ?? 0) - roundStart) : countKey ? counts?.[countKey] ?? 0 : 0;
+  const target = free ? freeTarget : passage?.target;
   const saved = !!passage && state.savedDuaIds.includes(passage.id);
   const completed = !!target && count >= target;
   const countable = free || !!countKey;
@@ -76,7 +79,7 @@ export function DhikrReader({ selection, date, onClose }: { selection: DhikrSele
   }
 
   function increment() {
-    if (completed) return;
+    if (!countable || completed) return;
     if (free) {
       updateState(draft => {
         addDailyCounter(draft, date, freeTasbihName);
@@ -108,77 +111,123 @@ export function DhikrReader({ selection, date, onClose }: { selection: DhikrSele
   }
 
   const prose = [typography.editorial, styles.prose, { color: theme.inkTranslation }];
-  const meta = [typography.ui, styles.meta, { color: theme.secondary }];
+  const reflection = [typography.editorialItalic, styles.translation, { color: theme.inkTranslation }];
+  const meta = [typography.ui, styles.meta, { color: theme.inkMuted }];
+  const kicker = [typography.ui, styles.kicker, { color: theme.goldPrimary }];
   const arabic = passage?.arabic || displayedVerse?.arabic;
   const translation = passage?.translation || displayedVerse?.meaning;
+  const category = free ? 'Daily Tasbih' : countKey?.startsWith('morning-') || countKey?.startsWith('evening-')
+    ? 'Daily Remembrance' : selection.title;
+  const context = passage?.context?.split(/\n\s*\n/).filter(text => !/^once$/i.test(text.trim())).join('\n\n');
+  const cycleLayer = () => setLayer(value => (value + 1) % 3);
+  const cycleTarget = () => setFreeTarget(value => value === undefined ? 33 : value === 33 ? 99 : undefined);
+  const rule = <View style={[styles.rule, { backgroundColor: theme.hairline }]} />;
 
   return <Modal visible presentationStyle="fullScreen" animationType={reducedMotion ? 'none' : 'slide'}
     onRequestClose={() => panel ? setPanel(undefined) : close()} statusBarTranslucent navigationBarTranslucent>
     <SanctuarySurface>
-      <SafeAreaView edges={['top', 'left', 'right']} style={styles.fill} accessibilityViewIsModal>
+      <SafeAreaView edges={['top', 'bottom', 'left', 'right']} style={styles.fill} accessibilityViewIsModal>
         {panel ? <>
-          <View style={[styles.header, { borderBottomWidth: sanctuaryStroke, borderColor: theme.hairline }]}>
-            <DhikrTextButton label="← Back" onPress={() => setPanel(undefined)} />
-            <Text accessibilityRole="header" style={[typography.editorial, styles.headerTitle, { color: theme.ink }]}>
-              {panel === 'contents' ? 'Contents' : 'Source & Context'}
-            </Text>
+          <View testID={panel === 'source' ? 'dhikr-source-sheet' : undefined} style={[styles.sheetHeader, { borderColor: theme.hairline }]}>
+            <Pressable accessibilityRole="button" onPress={() => setPanel(undefined)} style={styles.button}>
+              <Text style={[typography.ui, { color: theme.inkPrimary, fontSize: 13 }]}>← Back</Text>
+            </Pressable>
+            <View pointerEvents="none" style={styles.sheetHeading}>
+              <Text accessibilityRole="header" style={kicker}>
+                {{ contents: 'Contents', source: 'Virtue & Context', options: 'Options', history: 'Dhikr history' }[panel]}
+              </Text>
+            </View>
           </View>
           <ScrollView key={panel} contentContainerStyle={styles.editorial}>
-            {panel === 'contents' ? selection.passages.map((item, i) =>
+            {panel === 'contents' && selection.passages.map((item, i) =>
               <Pressable key={item.id} accessibilityRole="button" accessibilityState={{ selected: i === index }}
                 onPress={() => goTo(i)} style={[styles.contentsRow, { borderColor: theme.hairline }]}>
                 <Text style={[typography.editorial, { color: i === index ? theme.action : theme.ink, fontSize: 18 }]}
                   numberOfLines={3}>{item.label}</Text>
-              </Pressable>)
-              : <>
-                {passage?.source.map((source, i) => <Text key={i} selectable style={prose}>{source}</Text>)}
-                {!!passage?.context && <Text selectable style={prose}>{passage.context}</Text>}
+              </Pressable>)}
+            {panel === 'source' && <>
+              {!!arabic && <Text selectable accessibilityLanguage="ar"
+                style={[arabicTypography, styles.sourceArabic, { color: theme.inkPrimary }]}>{arabic}</Text>}
+              <View style={styles.ornament}>{rule}<Text style={kicker}>✦</Text>{rule}</View>
+              {!!translation && <View style={styles.section}>
+                <Text style={kicker}>Reflection</Text><Text selectable style={prose}>{translation}</Text>
+              </View>}
+              {!!context && <View style={styles.section}>
+                <Text style={kicker}>Virtue & Quiet Context</Text><Text selectable style={prose}>{context}</Text>
+              </View>}
+              <View style={styles.section}>
+                <Text style={kicker}>Source</Text>
+                {passage?.source.filter(source => !source.startsWith('Seen-Arabic Adhkar database')).map((source, i) =>
+                  <Text key={i} selectable style={[typography.editorialItalic, styles.prose, { color: theme.inkMuted }]}>{source}</Text>)}
                 {!!passage?.url && <DhikrTextButton label="Open original source ↗" onPress={() => void openSource(passage.url!)} />}
+              </View>
+            </>}
+            {panel === 'options' && <>
+              {!free && <DhikrTextButton label="Contents" onPress={() => setPanel('contents')} />}
+              <DhikrTextButton label="Cycle text layers" onPress={cycleLayer} />
+              <DhikrTextButton label="Virtue & Context" onPress={() => setPanel('source')} />
+              {!!passage?.audio && <LearnAudio url={passage.audio} />}
+              {free && <>
+                <DhikrTextButton label={`Target: ${target ?? '∞'} ↻`} onPress={cycleTarget} />
+                <DhikrTextButton label="Start a new count" onPress={() => { setRoundStart(counter?.count ?? 0); setPanel(undefined); }} />
+                <DhikrTextButton label="Dhikr history" onPress={() => setPanel('history')} />
               </>}
+            </>}
+            {panel === 'history' && <DhikrDayHistory />}
           </ScrollView>
         </> : <>
-          <View style={[styles.header, passage && styles.bookmarkSpace]}>
-            <DhikrTextButton label={`← ${selection.title}`} onPress={close} />
-            {!!passage && <Text style={meta}>{index + 1} / {selection.passages.length}</Text>}
-            {!!passage && <SilkBookmarkRibbon saved={saved} onToggle={toggleSave} metallic />}
+          <View style={styles.header}>
+            <Pressable accessibilityRole="button" style={styles.button} onPress={close}>
+              <Text style={[typography.ui, { color: theme.inkPrimary, fontSize: 13 }]}>{`← ${selection.title}`}</Text>
+            </Pressable>
+            <Text style={meta}>{free ? 'Unguided' : `${index + 1} / ${selection.passages.length}`}</Text>
+            <SilkBookmarkRibbon saved={saved} onToggle={toggleSave} metallic />
           </View>
-          <View style={styles.stage} onLayout={({ nativeEvent: { layout } }) => setSize({ width: layout.width, height: layout.height })}>
-            {!free && <MihrabProgress key={index} {...size} progress={target ? Math.min(1, count / target) : 0} />}
-            <ScrollView key={index} style={styles.fill} contentContainerStyle={styles.canvas} showsVerticalScrollIndicator={false}>
-              <Pressable accessible={false} disabled={!countable || completed} onPress={increment} style={styles.countSurface}>
-                {!!arabic && <Text accessibilityLanguage="ar" style={[arabicTypography, styles.arabic, { color: theme.ink }]}>{arabic}</Text>}
-                {!!passage?.transliteration && <Text style={meta}>{passage.transliteration}</Text>}
-                {!!translation && <Text style={[prose, styles.center]}>{translation}</Text>}
-                {free && <>
-                  <BeadedThread count={count} />
-                  <Text style={[typography.editorial, { color: theme.action, fontSize: 38 }]}>{count}</Text>
-                </>}
-                {countable && <Pressable accessibilityRole="button" accessibilityLiveRegion="polite"
-                  accessibilityLabel={`Count recitation: ${count}${target ? ` of ${target}` : ''}`}
-                  accessibilityState={{ disabled: completed }} disabled={completed}
-                  style={styles.button} onPress={event => { event.stopPropagation(); increment(); }}>
-                  <Text style={meta}>
-                    {completed ? `Complete · ${count} / ${target}` : free ? 'Tap to count' : `${count}${target ? ` / ${target}` : ''} · Tap to count`}
-                  </Text>
-                </Pressable>}
-              </Pressable>
-              {!!ayah && !displayedVerse && <Text style={meta} accessibilityLiveRegion="polite">Loading cited ayah…</Text>}
-              {displayedVerse?.error && <DhikrTextButton label="Ayah unavailable · Try again"
-                onPress={() => { setVerse(undefined); setAttempt(value => value + 1); }} />}
-              {!!passage?.audio && <LearnAudio url={passage.audio} />}
-            </ScrollView>
+          <ScrollView key={index} style={styles.fill} contentContainerStyle={styles.canvas} showsVerticalScrollIndicator={false}>
+            <Pressable accessible={false} onPress={increment} disabled={!countable || completed} style={styles.countSurface}>
+              {!!arabic && layer !== 1 && <Text selectable={free} accessibilityLanguage="ar"
+                style={[arabicTypography, styles.arabic, { color: theme.inkPrimary }]}>{arabic}</Text>}
+              {!!passage?.transliteration && layer === 0 && <Text style={meta}>{passage.transliteration}</Text>}
+              {!!translation && layer !== 2 && <Text style={reflection}>{translation}</Text>}
+              <View style={styles.contextRow}>
+                <Text style={meta}>{category}</Text>
+                <Pressable accessibilityRole="button" accessibilityLabel="Virtue & Context"
+                  style={styles.button} onPress={event => { event.stopPropagation(); setPanel('source'); }}>
+                  <Text style={meta}>Virtue & Context <Text style={{ color: theme.goldPrimary }}>↗</Text></Text>
+                </Pressable>
+              </View>
+              {free && <BeadedThread count={count} />}
+            </Pressable>
+            {!!ayah && !displayedVerse && <Text style={meta} accessibilityLiveRegion="polite">Loading cited ayah…</Text>}
+            {displayedVerse?.error && <DhikrTextButton label="Ayah unavailable · Try again"
+              onPress={() => { setVerse(undefined); setAttempt(value => value + 1); }} />}
+          </ScrollView>
+          {countable && <Text pointerEvents="none" style={[meta, styles.whisper, count > 0 && { opacity: 0 }]}>
+            TAP ANYWHERE ON THE PAGE TO COUNT
+          </Text>}
+          <View style={styles.dock}>
+            <Pressable accessibilityRole="button" accessibilityLabel={free ? 'Cycle text layers' : 'Contents'}
+              onPress={free ? cycleLayer : () => setPanel('contents')} style={[styles.circle, { borderColor: theme.hairline }]}>
+              <VectorIcon name="layers" color={theme.inkMuted} size={19} />
+            </Pressable>
+            <View style={styles.dockCenter}>
+              {countable && <Pressable accessibilityRole="button" accessibilityLiveRegion="polite"
+                accessibilityState={{ disabled: completed }} accessibilityLabel={`Count recitation: ${count}${target ? ` of ${target}` : ''}`}
+                onPress={increment} disabled={completed} style={styles.button}>
+                <Text style={[typography.ui, styles.pill, { color: completed ? theme.goldPrimary : theme.inkPrimary,
+                  borderColor: completed ? theme.goldPrimary : theme.hairline, backgroundColor: theme.goldGlow }]}>
+                  {count} / {target ?? '∞'}
+                </Text>
+              </Pressable>}
+              {free && <Pressable accessibilityRole="button" onPress={cycleTarget} style={styles.target}>
+                <Text style={meta}>Target: {target ?? '∞'} ↻</Text>
+              </Pressable>}
+            </View>
+            <Pressable accessibilityRole="button" accessibilityLabel="Options" onPress={() => setPanel('options')}
+              style={[styles.circle, { borderColor: theme.hairline }]}>
+              <VectorIcon name="more" color={theme.inkMuted} size={19} />
+            </Pressable>
           </View>
-          {!!passage && <>
-            {selection.passages.length > 1 && <View style={styles.pagination}>
-              <DhikrTextButton label="‹ Previous" onPress={() => goTo(index - 1)} disabled={index === 0} />
-              <DhikrTextButton label="Next ›" onPress={() => goTo(index + 1)} disabled={index === selection.passages.length - 1} />
-            </View>}
-            <UnifiedBookDock controls={[
-              { id: 'contents', label: 'Contents', onPress: () => setPanel('contents') },
-              { id: 'source', label: 'Source', onPress: () => setPanel('source') },
-              { id: 'save', label: 'Save', actionLabel: saved ? 'Remove bookmark' : 'Save supplication', selected: saved, onPress: toggleSave },
-            ]} />
-          </>}
         </>}
       </SafeAreaView>
     </SanctuarySurface>
@@ -187,18 +236,29 @@ export function DhikrReader({ selection, date, onClose }: { selection: DhikrSele
 
 const styles = StyleSheet.create({
   fill: { flex: 1 },
-  button: { minHeight: 48, minWidth: 48, flexShrink: 1, paddingHorizontal: 8, paddingVertical: 8, justifyContent: 'center' },
-  header: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 18, gap: 8, minHeight: 55 },
-  bookmarkSpace: { paddingRight: 68, justifyContent: 'space-between' },
-  headerTitle: { flex: 1, fontSize: 22 },
-  stage: { flex: 1, marginHorizontal: 10, marginTop: 16 },
-  canvas: { flexGrow: 1, paddingHorizontal: 17, paddingVertical: 24, justifyContent: 'center' },
-  countSurface: { flexGrow: 1, alignItems: 'center', justifyContent: 'center', paddingVertical: 16, gap: 12 },
-  arabic: { fontSize: 29, lineHeight: 58, textAlign: 'center', writingDirection: 'rtl' },
-  prose: { fontSize: 17, lineHeight: 27 },
-  center: { textAlign: 'center' },
-  meta: { fontSize: 12, lineHeight: 20, fontVariant: ['tabular-nums'], textAlign: 'center' },
-  pagination: { flexDirection: 'row', justifyContent: 'space-between', paddingHorizontal: 16 },
-  editorial: { width: '100%', maxWidth: 580, alignSelf: 'center', padding: 24, paddingBottom: 48, gap: 14 },
+  button: { minHeight: 48, minWidth: 48, flexShrink: 1, paddingHorizontal: 8, justifyContent: 'center' },
+  header: { minHeight: 54, paddingLeft: 16, paddingRight: 68, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
+  sheetHeader: { minHeight: 54, justifyContent: 'center', alignItems: 'flex-start', borderBottomWidth: sanctuaryStroke, paddingHorizontal: 17 },
+  sheetHeading: { ...StyleSheet.absoluteFill, alignItems: 'center', justifyContent: 'center' },
+  canvas: { flexGrow: 1, paddingHorizontal: 23, paddingVertical: 18 },
+  countSurface: { flexGrow: 1, alignItems: 'center', justifyContent: 'center', gap: 7 },
+  arabic: { fontSize: 34, lineHeight: 63, textAlign: 'center', writingDirection: 'rtl' },
+  sourceArabic: { fontSize: 27, lineHeight: 51, textAlign: 'center', writingDirection: 'rtl' },
+  translation: { fontSize: 15.5, lineHeight: 24.5, textAlign: 'center' },
+  prose: { fontSize: 16, lineHeight: 25 },
+  meta: { fontSize: 11, lineHeight: 17, fontVariant: ['tabular-nums'], textAlign: 'center' },
+  contextRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', flexWrap: 'wrap' },
+  kicker: { fontSize: 10.5, lineHeight: 16, letterSpacing: 1.4, textTransform: 'uppercase' },
+  ornament: { flexDirection: 'row', alignItems: 'center', gap: 10 },
+  rule: { flex: 1, height: sanctuaryStroke },
+  section: { gap: 5 },
+  whisper: { textAlign: 'center', fontSize: 9, letterSpacing: 1.4, paddingVertical: 5 },
+  dock: { minHeight: 60, paddingHorizontal: 29, paddingBottom: 8, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start' },
+  dockCenter: { alignItems: 'center' },
+  circle: { width: 48, height: 48, borderRadius: 24, borderWidth: sanctuaryStroke, alignItems: 'center', justifyContent: 'center' },
+  pill: { minWidth: 80, textAlign: 'center', borderRadius: 22, borderWidth: sanctuaryStroke, paddingVertical: 6,
+    paddingHorizontal: 15, fontSize: 14, fontVariant: ['tabular-nums'] },
+  target: { minHeight: 48, justifyContent: 'flex-start', minWidth: 48 },
+  editorial: { width: '100%', maxWidth: 580, alignSelf: 'center', padding: 24, paddingBottom: 48, gap: 17 },
   contentsRow: { borderBottomWidth: sanctuaryStroke, minHeight: 48, justifyContent: 'center', paddingVertical: 10 },
 });

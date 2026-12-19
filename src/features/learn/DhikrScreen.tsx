@@ -5,15 +5,14 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { InlineSearch } from '@/features/sanctuary/InlineSearch';
 import { SanctuarySurface } from '@/features/sanctuary/SanctuarySurface';
 import { SilkBookmarkTick } from '@/features/sanctuary/SilkBookmarkRibbon';
-import { sanctuaryStroke, typography, useSanctuaryTheme } from '@/features/sanctuary/material';
+import { typography, useSanctuaryTheme } from '@/features/sanctuary/material';
 import { SyncNotice } from '@/components/ui';
 import { useApp } from '@/state/AppProvider';
 import { localDate } from '@/utils/dates';
 import { duaLibrary, loadProphetAyah, searchDuas } from './library';
 import { LearnAudioProvider } from './LearnAudio';
-import { DhikrDayHistory } from './DhikrDayHistory';
 import { DhikrReader, DhikrTextButton, type DhikrSelection } from './DhikrReader';
-import { afterPrayerPassages, dailyPassages, dailyTitles, hisnPassages, propheticPassages, savedHisnEntries, type DailyMode, type DhikrPassage } from './dhikrReaderData';
+import { afterPrayerPassages, dailyPassages, dailyTitles, freePassage, hisnPassages, propheticPassages, savedHisnEntries, type DailyMode, type DhikrPassage } from './dhikrReaderData';
 
 const tabs = [
   { id: 'daily', label: 'Daily' },
@@ -28,11 +27,11 @@ function matches(passage: DhikrPassage, query: string) {
     .some(value => value?.toLocaleLowerCase().includes(query));
 }
 
-export function DhikrScreen({ initialMode, onLibrary }: { initialMode?: DailyMode; onLibrary: () => void }) {
-  return <LearnAudioProvider><DhikrIndex initialMode={initialMode} onLibrary={onLibrary} /></LearnAudioProvider>;
+export function DhikrScreen({ initialMode }: { initialMode?: DailyMode }) {
+  return <LearnAudioProvider><DhikrIndex initialMode={initialMode} /></LearnAudioProvider>;
 }
 
-function DhikrIndex({ initialMode, onLibrary }: { initialMode?: DailyMode; onLibrary: () => void }) {
+function DhikrIndex({ initialMode }: { initialMode?: DailyMode }) {
   const { state } = useApp();
   const theme = useSanctuaryTheme();
   const [propheticText, setPropheticText] = useState<Record<string, DhikrPassage>>({});
@@ -41,7 +40,6 @@ function DhikrIndex({ initialMode, onLibrary }: { initialMode?: DailyMode; onLib
   const [tab, setTab] = useState<Tab>('daily');
   const [search, setSearch] = useState('');
   const [chapter, setChapter] = useState<string>();
-  const [history, setHistory] = useState(false);
   const [selection, setSelection] = useState<DhikrSelection | undefined>(() =>
     initialMode ? { title: dailyTitles[initialMode], passages: dailyPassages[initialMode], index: 0 } : undefined);
   const [readerDate, setReaderDate] = useState(() => localDate());
@@ -98,23 +96,26 @@ function DhikrIndex({ initialMode, onLibrary }: { initialMode?: DailyMode; onLib
     open(dailyTitles[mode], passages, Math.max(0, next));
   }
 
-  const row = (key: string, title: string, onPress: () => void, detail?: string, saved = false) =>
-    <Pressable key={key} accessibilityRole="button" accessibilityLabel={detail ? `${title}, ${detail}` : title}
-      onPress={onPress} style={[styles.row, { borderColor: theme.hairline }]}>
-      <View style={styles.fill}>
-        <Text style={[typography.editorial, styles.rowTitle, { color: theme.ink }]} numberOfLines={3}>{title}</Text>
-        {!!detail && <Text style={[typography.ui, styles.detail, { color: theme.secondary }]}>{detail}</Text>}
+  const row = (key: string, title: string, onPress: () => void, detail?: string,
+    saved = false, trailing?: string, preview?: string) =>
+    <Pressable key={key} testID={saved ? "dhikr-saved-row" : undefined} accessibilityRole="button" accessibilityLabel={detail ? `${title}, ${detail}` : title}
+      onPress={onPress} style={styles.row}>
+      <View style={styles.rowLine}>
+        {saved && <SilkBookmarkTick />}
+        <Text style={[typography.ui, styles.rowTitle, { color: theme.ink }]} numberOfLines={1}>{title}</Text>
+        {!!(saved ? detail : trailing) && <Text numberOfLines={1}
+          style={[typography.ui, styles.trailing, { color: theme.inkMuted }]}>{saved ? detail : trailing}</Text>}
       </View>
-      {saved && <SilkBookmarkTick />}
-      <Text accessible={false} style={{ color: theme.action }}>›</Text>
+      {!!(saved ? preview : detail) && <Text numberOfLines={2}
+        style={[typography.editorialItalic, styles.subtitle, { color: theme.inkMuted }]}>{saved ? preview : detail}</Text>}
     </Pressable>;
 
-  const dailyRows = (['morning', 'evening'] as const).flatMap(mode => {
+  const dailyRows = (['evening', 'morning'] as const).flatMap(mode => {
     const passages = dailyPassages[mode];
-    if (tab !== 'saved' && dailyTitles[mode].toLocaleLowerCase().includes(query)) return [row(mode, dailyTitles[mode], () => openDaily(mode), `${done(mode)} / ${passages.length}`)];
+    if (tab !== 'saved' && dailyTitles[mode].toLocaleLowerCase().includes(query)) return [row(mode, dailyTitles[mode], () => openDaily(mode), mode === 'morning' ? 'Dawn stillness & protection' : 'Unwinding into gratitude', false, String(passages.length))];
     return passages.flatMap((passage, index) =>
       (tab !== 'saved' || marked.has(passage.id)) && matches(passage, query)
-        ? [row(passage.id, passage.label, () => open(dailyTitles[mode], passages, index), dailyTitles[mode], marked.has(passage.id))] : []);
+        ? [row(passage.id, passage.transliteration || passage.label, () => open(dailyTitles[mode], passages, index), tab === 'saved' ? 'Daily Remembrance' : dailyTitles[mode], tab === 'saved', undefined, passage.translation)] : []);
   });
 
   const hisnRows = !query && tab !== 'saved' && tab !== 'hisn' ? [] : tab === 'saved'
@@ -123,7 +124,7 @@ function DhikrIndex({ initialMode, onLibrary }: { initialMode?: DailyMode; onLib
       .flatMap(entry => {
         const passages = hisnPassages(entry);
         return passages.flatMap((passage, index) => marked.has(passage.id)
-          ? [row(passage.id, passage.label, () => open(entry.title, passages, index), entry.title, true)] : []);
+          ? [row(passage.id, passage.label, () => open(entry.title, passages, index), entry.title, true, undefined, passage.translation)] : []);
       })
     : query || chapter
       ? (query ? searchDuas(query) : duaLibrary.entries.filter(entry => entry.chapterId === chapter)).map(entry =>
@@ -134,7 +135,7 @@ function DhikrIndex({ initialMode, onLibrary }: { initialMode?: DailyMode; onLib
     if (!query && tab !== 'saved') return [row(group.id, group.title, () => open(group.title, group.passages))];
     return group.passages.flatMap((passage, index) =>
       (tab !== 'saved' || marked.has(passage.id)) && (group.title.toLocaleLowerCase().includes(query) || matches(propheticText[passage.id] ?? passage, query) || propheticText[passage.id]?.translation?.toLocaleLowerCase().includes(query))
-        ? [row(passage.id, passage.label, () => open(group.title, group.passages, index), group.title, marked.has(passage.id))] : []);
+        ? [row(passage.id, passage.label, () => open(group.title, group.passages, index), group.title, tab === 'saved', undefined, (propheticText[passage.id] ?? passage as DhikrPassage).translation)] : []);
   });
 
   const openFree = () => {
@@ -143,11 +144,13 @@ function DhikrIndex({ initialMode, onLibrary }: { initialMode?: DailyMode; onLib
   };
   const dailyExtras = [
     !query || 'after prayer'.includes(query)
-      ? row('after-prayer', 'After Prayer', () => open('After Prayer', afterPrayerPassages), 'Hisn al-Muslim') : null,
+      ? row('after-prayer', 'After Prayer', () => open('After Prayer', afterPrayerPassages), 'Tasbih, Tahmid & Takbir', false, String(afterPrayerPassages.length)) : null,
     !query || 'free tasbih unguided counting'.includes(query)
-      ? row('free', 'Free Tasbih', openFree, 'Unguided counting') : null,
+      ? row('free', 'Free Tasbih', openFree, 'Unguided counting', false, '∞') : null,
   ].filter(item => item !== null);
-  const rows = tab === 'saved' ? [...dailyRows, ...hisnRows, ...propheticRows]
+  const freeSaved = marked.has(freePassage.id) && matches(freePassage, query)
+    ? [row(freePassage.id, freePassage.label, openFree, 'Daily Tasbih', true, undefined, freePassage.translation)] : [];
+  const rows = tab === 'saved' ? [...dailyRows, ...hisnRows, ...propheticRows, ...freeSaved]
     : query ? [...dailyRows, ...dailyExtras, ...hisnRows, ...propheticRows]
       : tab === 'hisn' ? hisnRows : tab === 'prophetic' ? propheticRows : [...dailyRows, ...dailyExtras];
 
@@ -156,39 +159,32 @@ function DhikrIndex({ initialMode, onLibrary }: { initialMode?: DailyMode; onLib
       <SyncNotice archival />
       <View style={styles.header}>
         <Text accessibilityRole="header" style={[typography.editorial, styles.title, { color: theme.ink }]}>Dhikr</Text>
-        <DhikrTextButton label="Library" onPress={onLibrary} />
       </View>
       <View style={styles.ingress}>
         <InlineSearch label="Search adhkar and duas" placeholder="Search adhkar, duas, moments…" value={search}
-          onChangeText={value => { setSearch(value); setChapter(undefined); setHistory(false); }} />
+          onChangeText={value => { setSearch(value); setChapter(undefined); }} />
         {!query && <Pressable accessibilityRole="button" onPress={() => openDaily(current)}
           accessibilityLabel={`Continue ${dailyTitles[current]}, ${done(current)} of ${dailyPassages[current].length} complete`}
-          style={[styles.opener, { borderColor: theme.hairline }]}>
+          style={styles.opener}>
           <View style={[styles.dot, { backgroundColor: theme.gold }]} />
           <Text style={[typography.editorial, styles.openerTitle, { color: theme.action }]}>{dailyTitles[current]}</Text>
-          <Text style={[typography.ui, styles.detail, { color: theme.secondary }]}>{done(current)} / {dailyPassages[current].length}</Text>
-          <Text accessible={false} style={{ color: theme.action }}>→</Text>
+          <Text style={[typography.ui, styles.detail, { color: theme.secondary }]}>· {done(current)} / {dailyPassages[current].length}</Text>
+          <Text accessible={false} style={{ color: theme.inkMuted, marginLeft: 'auto' }}>→</Text>
         </Pressable>}
         <View accessibilityRole="tablist" style={styles.tabs}>
           {tabs.map(item => <Pressable key={item.id} accessibilityRole="tab" accessibilityState={{ selected: tab === item.id }}
-            onPress={() => { setTab(item.id); setSearch(''); setChapter(undefined); setHistory(false); }}
-            style={[styles.tab, { borderColor: tab === item.id ? theme.action : theme.hairline }]}>
-            <Text style={[typography.ui, styles.tabText, { color: tab === item.id ? theme.action : theme.secondary }]}>{item.label}</Text>
+            onPress={() => { setTab(item.id); setSearch(''); setChapter(undefined); }}
+            style={styles.tab}>
+            <Text numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75} style={[typography.ui, styles.tabText, { color: tab === item.id ? theme.goldPrimary : theme.inkMuted }]}>{item.label}</Text>
           </Pressable>)}
         </View>
       </View>
-      <ScrollView key={`${tab}:${chapter ?? ''}:${history}`} keyboardShouldPersistTaps="handled" contentContainerStyle={styles.list}>
+      <ScrollView key={`${tab}:${chapter ?? ''}`} keyboardShouldPersistTaps="handled" contentContainerStyle={styles.list}>
         {!!chapter && <DhikrTextButton label="← All chapters" onPress={() => setChapter(undefined)} />}
-        {history ? <>
-          <DhikrTextButton label="← Daily" onPress={() => setHistory(false)} />
-          <DhikrDayHistory />
-        </> : <>
-          {rows}
-          {tab === 'daily' && !query && row('history', 'Dhikr history', () => setHistory(true))}
+        {rows}
           {!rows.length && <Text style={[typography.editorial, styles.empty, { color: theme.secondary }]}>
             {searchingProphetic ? 'Searching cited ayahs…' : tab === 'saved' && !query ? 'Saved passages will appear here.' : 'No matching passages.'}
           </Text>}
-        </>}
       </ScrollView>
       {!!selection && <DhikrReader selection={selection} date={readerDate} onClose={() => setSelection(undefined)} />}
     </SafeAreaView>
@@ -197,18 +193,21 @@ function DhikrIndex({ initialMode, onLibrary }: { initialMode?: DailyMode; onLib
 
 const styles = StyleSheet.create({
   fill: { flex: 1 },
-  header: { paddingHorizontal: 23, paddingTop: 8, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
-  title: { fontSize: 40, lineHeight: 52 },
+  header: { paddingHorizontal: 24, paddingTop: 12 },
+  title: { fontSize: 29, lineHeight: 34 },
   ingress: { paddingHorizontal: 24 },
-  opener: { minHeight: 55, flexDirection: 'row', alignItems: 'center', gap: 8, borderBottomWidth: sanctuaryStroke },
-  openerTitle: { fontSize: 19, flex: 1 },
+  opener: { minHeight: 48, flexDirection: 'row', alignItems: 'center', gap: 7 },
+  openerTitle: { fontSize: 17, flexShrink: 1 },
   dot: { width: 5, height: 5, borderRadius: 3 },
   detail: { fontSize: 12, lineHeight: 18, fontVariant: ['tabular-nums'] },
-  tabs: { flexDirection: 'row', marginTop: 4 },
-  tab: { minHeight: 48, paddingHorizontal: 3, paddingVertical: 6, flex: 1, alignItems: 'center', justifyContent: 'center', borderBottomWidth: sanctuaryStroke },
-  tabText: { fontSize: 12, textAlign: 'center' },
+  tabs: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
+  tab: { minHeight: 48, minWidth: 48, flexShrink: 1, paddingEnd: 6, justifyContent: 'center' },
+  tabText: { fontSize: 12, textAlign: 'left' },
   list: { width: '100%', maxWidth: 560, alignSelf: 'center', paddingHorizontal: 24, paddingBottom: 32 },
-  row: { minHeight: 57, flexDirection: 'row', alignItems: 'center', gap: 10, paddingVertical: 9, borderBottomWidth: sanctuaryStroke },
-  rowTitle: { fontSize: 20, lineHeight: 25 },
+  row: { minHeight: 55, justifyContent: 'center', paddingVertical: 8, gap: 2 },
+  rowLine: { flexDirection: 'row', alignItems: 'center', gap: 7 },
+  rowTitle: { flex: 1, minWidth: 0, fontSize: 15.5, lineHeight: 21 },
+  subtitle: { fontSize: 13, lineHeight: 17 },
+  trailing: { maxWidth: '38%', flexShrink: 1, fontSize: 11, textAlign: 'right' },
   empty: { marginTop: 25, fontSize: 17 },
 });

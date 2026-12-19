@@ -59,10 +59,13 @@ function Tab({ tab, active, reduced, quiet, mutedIcon, iconGlow }: {
       </View>}
       <VectorIcon name={tab.icon} color={active ? color : mutedIcon ?? color} />
     </Animated.View>
+    <View style={!quiet && styles.label}>
     <Text style={[
       typography.ui, { color, fontSize: quiet ? 10 : 13, lineHeight: quiet ? 13 : 18, letterSpacing: quiet ? 0.2 : 0,
         textAlign: 'center', fontWeight: active ? '500' : '400' },
     ]}>{tab.label}</Text>
+    {active && !quiet && <View pointerEvents="none" style={[styles.dot, { backgroundColor: theme.goldPrimary }]} />}
+    </View>
   </Pressable>;
 }
 
@@ -84,7 +87,7 @@ export function HairlineCradle({ tabs, selected, insets, quietIndex = false }: {
   const railColor = theme.hairline;
   const gold = theme.goldPrimary;
   const activeCradle = quietIndex && selected === 'quran';
-  const dotY = quietIndex ? 69 : 16.5;
+  const dotY = 69;
 
   useEffect(() => {
     if (width <= 0) return;
@@ -107,7 +110,7 @@ export function HairlineCradle({ tabs, selected, insets, quietIndex = false }: {
       activeCradle && React.createElement('path', {
         d: cradlePath(width, target, 'accent'), fill: 'none', stroke: gold, strokeWidth: 0.75,
       }),
-      React.createElement('circle', { cx: target, cy: dotY, r: 1.75, fill: gold }))
+      quietIndex && React.createElement('circle', { cx: target, cy: dotY, r: 1.75, fill: gold }))
       : <Canvas style={StyleSheet.absoluteFill}>
         {!quietIndex && <Group transform={glowPosition}>
           <Group transform={[{ translateY: 4 }, { scaleY: glowScaleY }]}>
@@ -119,7 +122,7 @@ export function HairlineCradle({ tabs, selected, insets, quietIndex = false }: {
         </Group>}
         <Path path={path} color={railColor} strokeWidth={sanctuaryStroke} style="stroke" />
         {activeCradle && <Path path={accent} color={gold} strokeWidth={0.75} style="stroke" />}
-        <Circle cx={x} cy={dotY} r={1.75} color={gold} />
+        {quietIndex && <Circle cx={x} cy={dotY} r={1.75} color={gold} />}
       </Canvas>}
     </View>}
     <View accessibilityRole="tablist" style={{ flexDirection: 'row', alignItems: 'stretch',
@@ -131,6 +134,8 @@ export function HairlineCradle({ tabs, selected, insets, quietIndex = false }: {
 }
 
 const styles = StyleSheet.create({
+  label: { alignItems: 'center', paddingBottom: 5 },
+  dot: { position: 'absolute', bottom: -1, width: 3.5, height: 3.5, borderRadius: 2 },
   iconGlow: {
     position: 'absolute', top: quranIconSize / 2 - quranGlowHeight, left: quranIconSize / 2 - quranGlowRadius,
     width: quranGlowRadius * 2, height: quranGlowHeight * 2,

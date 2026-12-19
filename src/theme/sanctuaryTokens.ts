@@ -20,8 +20,8 @@ const dark = {
 } as const;
 
 const light = {
-  bgBase: '#EFE6D5',
-  bgGlowCenter: '#F5EFE2',
+  bgBase: '#F6F1E7',
+  bgGlowCenter: '#FBF8F1',
   inkPrimary: '#1C1915',
   inkTranslation: '#4A463E',
   inkMuted: '#8C8272',
@@ -40,11 +40,15 @@ const light = {
 
 export const sanctuaryTokens = { dark, light } as const;
 
-export const sanctuarySpotlight = {
-  centerY: 0.46,
-  radius: 0.69,
-  stops: [0, 0.48, 1],
-  midBlend: 0.42,
+export const sanctuaryLighting = {
+  light: {
+    base: [light.bgGlowCenter, light.bgBase, '#F1E9DA', '#EBE0CC'],
+    halo: { color: '#D4AF6A', rx: '58%', ry: '42%', opacity: [0.16, 0.10, 0.045, 0.012, 0] },
+  },
+  dark: {
+    base: ['#13201C', '#0E1714', '#0A100E', '#070B0A'],
+    halo: { color: dark.goldPrimary, rx: '56%', ry: '40%', opacity: [0.11, 0.065, 0.028, 0.008, 0] },
+  },
 } as const;
 
 export const silkAccent = {
@@ -76,11 +80,3 @@ export const sanctuaryFonts = {
   [sanctuaryTypography.editorial.fontFamily]: require('../../assets/fonts/Newsreader.ttf'),
   [sanctuaryTypography.editorialItalic.fontFamily]: require('../../assets/fonts/Newsreader-Italic.ttf'),
 };
-
-export function blendSanctuaryColor(from: string, to: string, amount: number): string {
-  return '#' + [1, 3, 5].map(offset => {
-    const base = Number.parseInt(from.slice(offset, offset + 2), 16);
-    const accent = Number.parseInt(to.slice(offset, offset + 2), 16);
-    return Math.round(base + (accent - base) * amount).toString(16).padStart(2, '0');
-  }).join('');
-}

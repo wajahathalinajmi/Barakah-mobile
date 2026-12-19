@@ -23,9 +23,9 @@ jest.mock('../src/state/AppProvider', () => ({
 jest.mock('../src/features/sanctuary/InlineSearch', () => ({ InlineSearch: 'InlineSearch' }));
 jest.mock('../src/features/sanctuary/SanctuarySurface', () => ({ SanctuarySurface: 'SanctuarySurface' }));
 jest.mock('../src/features/sanctuary/SilkBookmarkRibbon', () => ({ SilkBookmarkRibbon: 'Ribbon', SilkBookmarkTick: 'Tick' }));
-jest.mock('../src/features/sanctuary/UnifiedBookDock', () => ({ UnifiedBookDock: 'Dock' }));
+jest.mock('../src/features/sanctuary/VectorIcon', () => ({ VectorIcon: 'VectorIcon' }));
 jest.mock('../src/features/sanctuary/haptics', () => ({ sanctuaryHaptic: jest.fn() }));
-jest.mock('../src/features/learn/DhikrProgress', () => ({ MihrabProgress: 'MihrabProgress', BeadedThread: 'BeadedThread' }));
+jest.mock('../src/features/learn/DhikrProgress', () => ({ BeadedThread: 'BeadedThread' }));
 jest.mock('../src/features/learn/DhikrDayHistory', () => ({ DhikrDayHistory: 'DhikrDayHistory' }));
 jest.mock('../src/features/learn/LearnAudio', () => ({
   LearnAudioProvider: ({ children }: { children: React.ReactNode }) => children,
@@ -36,7 +36,7 @@ jest.mock('../src/features/learn/LearnAudio', () => ({
 beforeEach(() => { mockState = defaultTrackerState(); });
 
 test('the guided reader uses existing daily count keys and shares bookmarks with Saved', async () => {
-  const root = await mount(<DhikrScreen initialMode="evening" onLibrary={jest.fn()} />);
+  const root = await mount(<DhikrScreen initialMode="evening" />);
   const nodes = (type: string) => root.container.queryAll(node => node.type === type);
   try {
     const passage = dailyPassages.evening[0];
@@ -44,9 +44,11 @@ test('the guided reader uses existing daily count keys and shares bookmarks with
     expect(count).toBeDefined();
     await act(async () => count!.props.onPress({ stopPropagation: jest.fn() }));
     expect(Object.values(mockState.adhkarCounts)[0][passage.countKey!]).toBe(1);
-    const dock = nodes('Dock')[0].props.controls;
-    await act(async () => dock.find((control: { id: string }) => control.id === 'source').onPress());
-    expect(JSON.stringify(root.container.toJSON())).toContain(passage.source.at(-1));
+    const context = nodes('Pressable').find(node => node.props.accessibilityLabel === 'Virtue & Context');
+    await act(async () => context!.props.onPress({ stopPropagation: jest.fn() }));
+    const editorial = JSON.stringify(root.container.toJSON());
+    expect(editorial).toContain(passage.source[0]);
+    expect(editorial).not.toContain('MIT license');
     await act(async () => nodes('Modal')[0].props.onRequestClose());
     await act(async () => nodes('Ribbon')[0].props.onToggle());
     expect(mockState.savedDuaIds).toEqual([passage.id]);
@@ -58,7 +60,7 @@ test('the guided reader uses existing daily count keys and shares bookmarks with
 });
 
 test('Free Tasbih uses the beaded counter and writes to the dated dhikr history', async () => {
-  const root = await mount(<DhikrScreen onLibrary={jest.fn()} />);
+  const root = await mount(<DhikrScreen />);
   try {
     const nodes = (type: string) => root.container.queryAll(node => node.type === type);
     const free = nodes('Pressable').find(node => node.props.accessibilityLabel === 'Free Tasbih, Unguided counting');

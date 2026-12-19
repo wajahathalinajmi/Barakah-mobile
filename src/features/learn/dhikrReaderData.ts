@@ -75,3 +75,10 @@ export const propheticPassages = prophets.map(prophet => ({
 export function savedHisnEntries(ids: ReadonlySet<string>) {
   return duaLibrary.entries.filter(entry => hisnPassages(entry).some(passage => ids.has(passage.id)));
 }
+
+export const freePassage: DhikrPassage = {
+  id: 'dhikr:free:subhanallah', label: 'SubhanAllah', arabic: 'سُبْحَانَ اللَّهِ',
+  transliteration: 'SubhanAllah', translation: 'Glory be to Allah.',
+  source: ['Sahih Muslim 2137'], url: 'https://sunnah.com/muslim:2137',
+};
+

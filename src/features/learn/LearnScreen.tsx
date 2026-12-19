@@ -29,7 +29,7 @@ export default function LearnScreen(){
   if(!loaded&&!error)return <Screen><Copy>Loading your library…</Copy></Screen>;
   const practiceEntry = section === 'dhikr' && params.practice && !ignorePractice;
   if (section === 'dhikr' && !practiceEntry) {
-    return <DhikrScreen key={params.entry} initialMode={contextMode} onLibrary={() => { setIgnorePractice(true); setSection('hub'); }} />;
+    return <DhikrScreen key={params.entry} initialMode={contextMode} />;
   }
   return <Screen scroll={false}><ScrollView ref={scroll} onScroll={pageScroll.onScroll} scrollEventThrottle={100} keyboardShouldPersistTaps="handled" contentContainerStyle={{paddingHorizontal:18,paddingBottom:72}}>
     <View style={{height:54,borderBottomWidth:1,borderColor:c.line,flexDirection:'row',alignItems:'center',justifyContent:'space-between',gap:8}}><Copy numberOfLines={1} style={{flex:1,fontSize:8,letterSpacing:.8,fontWeight:'700',color:c.muted}}>YOUR SPACE  /  LEARN & REMEMBER</Copy><Copy style={{fontSize:10,color:c.muted}}>{new Date().toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})}</Copy><Action label="⌂" accessibilityLabel="Go to Home" onPress={()=>router.navigate('/(tabs)')}/></View>
