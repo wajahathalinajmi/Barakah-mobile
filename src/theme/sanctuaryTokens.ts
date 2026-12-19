@@ -40,16 +40,19 @@ const light = {
 
 export const sanctuaryTokens = { dark, light } as const;
 
+// Ellipse geometry and falloff from the Dhikr HTML ambient-light variables.
 export const sanctuaryLighting = {
   light: {
-    base: [light.bgGlowCenter, light.bgBase, '#F3ECE0'],
-    baseOffsets: ['0%', '45%', '100%'],
-    halo: { color: '#D4AF6A', rx: '58%', ry: '42%', offsets: ['0%', '35%', '70%', '100%'], opacity: [0.10, 0.05, 0.015, 0] },
+    index: { center: '14%', ry: '46%', offsets: ['0%', '48%', '78%'],
+      colors: ['rgba(154, 123, 62, 0.11)', 'rgba(235, 224, 200, 0.46)', 'transparent'] },
+    canvas: { center: '46%', ry: '44%', offsets: ['0%', '50%', '80%'],
+      colors: ['#EFE8DA', 'rgba(235, 216, 176, 0.36)', 'transparent'] },
   },
   dark: {
-    base: ['#121E1A', '#0C1412', dark.bgBase],
-    baseOffsets: ['0%', '40%', '100%'],
-    halo: { color: dark.goldPrimary, rx: '56%', ry: '40%', offsets: ['0%', '40%', '100%'], opacity: [0.045, 0.018, 0] },
+    index: { center: '14%', ry: '46%', offsets: ['0%', '48%', '78%'],
+      colors: ['rgba(200, 169, 106, 0.10)', 'rgba(20, 46, 38, 0.42)', 'transparent'] },
+    canvas: { center: '46%', ry: '44%', offsets: ['0%', '48%', '80%'],
+      colors: ['#111915', 'rgba(18, 42, 34, 0.46)', 'transparent'] },
   },
 } as const;
 

@@ -1,3 +1,4 @@
+jest.mock('react-native-svg', () => ({ __esModule: true, default: 'Svg', Circle: 'Circle' }));
 import React from 'react';
 import { act, mount } from './mounted';
 import { DhikrScreen } from '../src/features/learn/DhikrScreen';
@@ -69,7 +70,7 @@ test('Free Tasbih uses the beaded counter and writes to the dated dhikr history'
     const free = nodes('Pressable').find(node => node.props.accessibilityLabel === 'Free Tasbih, Unguided counting');
     await act(async () => free!.props.onPress());
     expect(nodes('BeadedThread')).toHaveLength(1);
-    expect(nodes('MihrabProgress')).toHaveLength(0);
+    expect(nodes('DhikrMihrab')).toHaveLength(0);
     const count = nodes('Pressable').find(node => node.props.accessibilityLabel === 'Count recitation: 0');
     await act(async () => count!.props.onPress({ stopPropagation: jest.fn() }));
     expect(mockState.tasbeehHistory).toEqual([expect.objectContaining({ name: 'Free Tasbih', count: 1 })]);

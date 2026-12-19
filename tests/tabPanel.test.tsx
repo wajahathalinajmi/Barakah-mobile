@@ -1,3 +1,4 @@
+jest.mock('expo-router/react-navigation', () => ({ ThemeProvider: 'ThemeProvider', useTheme: () => ({ colors: {} }) }));
 import React from 'react';
 import { mount, act } from './mounted';
 import { BottomPanel } from '../app/(tabs)/_layout';
