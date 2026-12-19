@@ -5,6 +5,7 @@ import { StatusBar } from 'expo-status-bar';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { IlluminatedStudyFixture } from '@/features/quran/IlluminatedStudyFixture';
 import { DhikrScreen } from '@/features/learn/DhikrScreen';
+import { SanctuarySurface } from '@/features/sanctuary/SanctuarySurface';
 import { HairlineCradle, type CradleTab } from '@/features/sanctuary/HairlineCradle';
 import { PreviewAppearance } from '@/features/sanctuary/material';
 import { defaultTrackerState, type TrackerState } from '@/types/tracker';
@@ -38,12 +39,12 @@ function DhikrFixture() {
     <PreviewAppearance.Provider value={paper}>
       <StatusBar style={paper === 'dark' ? 'light' : 'dark'} />
       <View style={{ flex: 1 }}>
-        {quran ? <IlluminatedStudyFixture onBack={() => setQuran(false)} /> : <>
-          <DhikrScreen />
-          <HairlineCradle refined selected="dhikr" insets={insets} tabs={tabs.map(tab => ({
+        {quran ? <IlluminatedStudyFixture onBack={() => setQuran(false)} /> : <SanctuarySurface>
+          <DhikrScreen sharedSurface />
+          <HairlineCradle refined transparent selected="dhikr" insets={insets} tabs={tabs.map(tab => ({
             ...tab, press: () => { if (tab.id === 'quran') setQuran(true); },
           }))} />
-        </>}
+        </SanctuarySurface>}
       </View>
     </PreviewAppearance.Provider>
   </AppContext.Provider>;
