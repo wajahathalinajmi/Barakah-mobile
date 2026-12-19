@@ -102,9 +102,9 @@ function DhikrIndex({ initialMode }: { initialMode?: DailyMode }) {
       onPress={onPress} style={styles.row}>
       <View style={styles.rowLine}>
         {saved && <SilkBookmarkTick />}
-        <Text style={[typography.ui, styles.rowTitle, { color: theme.ink }]} numberOfLines={1}>{title}</Text>
+        <Text style={[typography.ui, styles.rowTitle, saved && styles.savedTitle, { color: theme.ink }]} numberOfLines={1}>{title}</Text>
         {!!(saved ? detail : trailing) && <Text numberOfLines={1}
-          style={[typography.ui, styles.trailing, { color: theme.inkMuted }]}>{saved ? detail : trailing}</Text>}
+          style={[typography.ui, styles.trailing, trailing === '∞' && styles.glyph, { color: theme.inkMuted }]}>{saved ? detail : trailing}</Text>}
       </View>
       {!!(saved ? preview : detail) && <Text numberOfLines={2}
         style={[typography.editorialItalic, styles.subtitle, { color: theme.inkMuted }]}>{saved ? preview : detail}</Text>}
@@ -161,15 +161,15 @@ function DhikrIndex({ initialMode }: { initialMode?: DailyMode }) {
         <Text accessibilityRole="header" style={[typography.editorial, styles.title, { color: theme.ink }]}>Dhikr</Text>
       </View>
       <View style={styles.ingress}>
-        <InlineSearch label="Search adhkar and duas" placeholder="Search adhkar, duas, moments…" value={search}
+        <InlineSearch muted label="Search adhkar and duas" placeholder="Search adhkar, duas, moments…" value={search}
           onChangeText={value => { setSearch(value); setChapter(undefined); }} />
         {!query && <Pressable accessibilityRole="button" onPress={() => openDaily(current)}
           accessibilityLabel={`Continue ${dailyTitles[current]}, ${done(current)} of ${dailyPassages[current].length} complete`}
           style={styles.opener}>
           <View style={[styles.dot, { backgroundColor: theme.gold }]} />
-          <Text style={[typography.editorial, styles.openerTitle, { color: theme.action }]}>{dailyTitles[current]}</Text>
+          <Text style={[typography.editorial, styles.openerTitle, { color: theme.inkPrimary }]}>{dailyTitles[current]}</Text>
           <Text style={[typography.ui, styles.detail, { color: theme.secondary }]}>· {done(current)} / {dailyPassages[current].length}</Text>
-          <Text accessible={false} style={{ color: theme.inkMuted, marginLeft: 'auto' }}>→</Text>
+          <Text accessible={false} style={[styles.glyph, { color: theme.inkMuted, marginLeft: 'auto' }]}>→</Text>
         </Pressable>}
         <View accessibilityRole="tablist" style={styles.tabs}>
           {tabs.map(item => <Pressable key={item.id} accessibilityRole="tab" accessibilityState={{ selected: tab === item.id }}
@@ -207,6 +207,8 @@ const styles = StyleSheet.create({
   row: { minHeight: 55, justifyContent: 'center', paddingVertical: 8, gap: 2 },
   rowLine: { flexDirection: 'row', alignItems: 'center', gap: 7 },
   rowTitle: { flex: 1, minWidth: 0, fontSize: 15.5, lineHeight: 21 },
+  savedTitle: { fontWeight: '500', marginRight: 12 },
+  glyph: { fontSize: 16 },
   subtitle: { fontSize: 13, lineHeight: 17 },
   trailing: { maxWidth: '38%', flexShrink: 1, fontSize: 11, textAlign: 'right' },
   empty: { marginTop: 25, fontSize: 17 },

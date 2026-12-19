@@ -177,6 +177,7 @@ export function DhikrReader({ selection, date, onClose }: { selection: DhikrSele
             {panel === 'history' && <DhikrDayHistory />}
           </ScrollView>
         </> : <>
+          <View pointerEvents="none" style={[styles.perimeter, { borderColor: theme.goldPrimary }]} />
           <View style={styles.header}>
             <Pressable accessibilityRole="button" style={styles.button} onPress={close}>
               <Text style={[typography.ui, { color: theme.inkPrimary, fontSize: 13 }]}>{`← ${selection.title}`}</Text>
@@ -185,7 +186,7 @@ export function DhikrReader({ selection, date, onClose }: { selection: DhikrSele
             <SilkBookmarkRibbon saved={saved} onToggle={toggleSave} metallic />
           </View>
           <ScrollView key={index} style={styles.fill} contentContainerStyle={styles.canvas} showsVerticalScrollIndicator={false}>
-            <Pressable accessible={false} onPress={increment} disabled={!countable || completed} style={styles.countSurface}>
+            <Pressable accessible={false} onPress={increment} disabled={!countable || completed} style={[styles.countSurface, free && styles.freeCenter]}>
               {!!arabic && layer !== 1 && <Text selectable={free} accessibilityLanguage="ar"
                 style={[arabicTypography, styles.arabic, { color: theme.inkPrimary }]}>{arabic}</Text>}
               {!!passage?.transliteration && layer === 0 && <Text style={meta}>{passage.transliteration}</Text>}
@@ -228,7 +229,7 @@ export function DhikrReader({ selection, date, onClose }: { selection: DhikrSele
             </View>
             <Pressable accessibilityRole="button" accessibilityLabel="Options" onPress={() => setPanel('options')}
               style={[styles.circle, { borderColor: theme.hairline }]}>
-              <VectorIcon name="more" color={theme.inkMuted} size={19} />
+              <View style={styles.optionsGlyph}><VectorIcon name="more" color={theme.inkPrimary} size={18} /></View>
             </Pressable>
           </View>
         </>}
@@ -244,6 +245,10 @@ const styles = StyleSheet.create({
   sheetHeader: { minHeight: 54, justifyContent: 'center', alignItems: 'flex-start', borderBottomWidth: sanctuaryStroke, paddingHorizontal: 17 },
   sheetHeading: { ...StyleSheet.absoluteFill, alignItems: 'center', justifyContent: 'center' },
   canvas: { flexGrow: 1, paddingHorizontal: 23, paddingVertical: 18 },
+  perimeter: { position: 'absolute', top: 1, bottom: 1, left: 8, right: 8, borderRadius: 24,
+    borderWidth: StyleSheet.hairlineWidth, opacity: 0.10 },
+  freeCenter: { paddingTop: 40 },
+  optionsGlyph: { opacity: 0.7 },
   countSurface: { flexGrow: 1, alignItems: 'center', justifyContent: 'center', gap: 7 },
   arabic: { fontSize: 34, lineHeight: 63, textAlign: 'center', writingDirection: 'rtl' },
   sourceArabic: { fontSize: 27, lineHeight: 51, textAlign: 'center', writingDirection: 'rtl' },
@@ -256,10 +261,10 @@ const styles = StyleSheet.create({
   rule: { flex: 1, height: sanctuaryStroke },
   section: { gap: 5 },
   whisperSlot: { minHeight: 25 },
-  whisper: { textAlign: 'center', fontSize: 9, letterSpacing: 1.4, paddingVertical: 5 },
+  whisper: { opacity: 0.3, textAlign: 'center', fontSize: 9, letterSpacing: 1.4, paddingVertical: 5 },
   dock: { minHeight: 60, paddingHorizontal: 29, paddingBottom: 8, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start' },
   dockCenter: { alignItems: 'center' },
-  circle: { width: 48, height: 48, borderRadius: 24, borderWidth: sanctuaryStroke, alignItems: 'center', justifyContent: 'center' },
+  circle: { width: 44, height: 44, borderRadius: 22, borderWidth: sanctuaryStroke, alignItems: 'center', justifyContent: 'center' },
   pill: { minWidth: 80, textAlign: 'center', borderRadius: 22, borderWidth: sanctuaryStroke, paddingVertical: 6,
     paddingHorizontal: 15, fontSize: 14, fontVariant: ['tabular-nums'] },
   target: { minHeight: 48, justifyContent: 'flex-start', minWidth: 48 },

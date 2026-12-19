@@ -42,12 +42,14 @@ export const sanctuaryTokens = { dark, light } as const;
 
 export const sanctuaryLighting = {
   light: {
-    base: [light.bgGlowCenter, light.bgBase, '#F1E9DA', '#EBE0CC'],
-    halo: { color: '#D4AF6A', rx: '58%', ry: '42%', opacity: [0.16, 0.10, 0.045, 0.012, 0] },
+    base: [light.bgGlowCenter, light.bgBase, '#F3ECE0'],
+    baseOffsets: ['0%', '45%', '100%'],
+    halo: { color: '#D4AF6A', rx: '58%', ry: '42%', offsets: ['0%', '35%', '70%', '100%'], opacity: [0.10, 0.05, 0.015, 0] },
   },
   dark: {
-    base: ['#13201C', '#0E1714', '#0A100E', '#070B0A'],
-    halo: { color: dark.goldPrimary, rx: '56%', ry: '40%', opacity: [0.11, 0.065, 0.028, 0.008, 0] },
+    base: ['#121E1A', '#0C1412', dark.bgBase],
+    baseOffsets: ['0%', '40%', '100%'],
+    halo: { color: dark.goldPrimary, rx: '56%', ry: '40%', offsets: ['0%', '40%', '100%'], opacity: [0.045, 0.018, 0] },
   },
 } as const;
 
