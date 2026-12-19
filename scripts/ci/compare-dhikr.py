@@ -1,27 +1,29 @@
+"""Adapt Dhikr fixture captures to the shared visual review manifest."""
+import json
 from pathlib import Path
+import subprocess
 import sys
-from PIL import Image, ImageChops, ImageDraw, ImageStat
 
-root = Path(sys.argv[1])
-reference, emulator, output = (root / name for name in ("reference", "emulator", "comparison"))
-output.mkdir(parents=True, exist_ok=True)
-states = ("index", "reader", "counted", "source", "saved", "free")
+root = Path("dhikr-visual")
+roles = {
+    "index": {"Title": "Newsreader / 40dp / 52dp", "First row": "Newsreader / 20dp / 25dp"},
+    "reader": {"Arabic": "Amiri Regular / 29dp / 58dp", "Translation": "Newsreader / 17dp / 27dp",
+               "Title": "AppBody (DM Sans) / inherited / inherited"},
+    "source": {"Title": "Newsreader / 22dp / inherited", "Attribution": "Newsreader / 17dp / 27dp"},
+    "free": {"Counter": "Newsreader / 38dp / inherited"},
+}
+files = [f"src/features/learn/{name}.tsx" for name in ("DhikrScreen", "DhikrReader", "DhikrProgress")]
+screens = []
 for theme in ("dark", "light"):
-    report = Image.new("RGB", (922, 566 * len(states) + 40), "#1b211f")
-    draw = ImageDraw.Draw(report)
-    for label, x in [("HTML reference", 10), ("Android emulator", 310), ("Pixel difference", 610)]:
-        draw.text((x, 12), label, fill="white")
-    for index, state in enumerate(states):
-        filename = f"dhikr-{state}-{theme}.png"
-        left = Image.open(reference / filename).convert("RGB")
-        right = Image.open(emulator / filename).convert("RGB")
-        assert left.size == right.size == (1116, 2478), (left.size, right.size)
-        diff = ImageChops.difference(left, right)
-        average = sum(ImageStat.Stat(diff).mean) / (255 * 3)
-        print(f"{theme:5} {state:8} mean RGB difference {average:.2%}")
-        y = 40 + index * 566
-        for item, x in [(left, 10), (right, 310), (diff, 610)]:
-            report.paste(item.resize((240, 533), Image.Resampling.LANCZOS), (x, y))
-        draw.text((10, y + 539), state.capitalize(), fill="white")
-        draw.text((610, y + 539), f"{average:.2%} mean RGB difference", fill="white")
-    report.save(output / f"dhikr-comparison-{theme}.png")
+    for state in ("index", "reader", "counted", "source", "saved", "free"):
+        name = f"dhikr-{state}-{theme}"
+        screens.append({
+            "name": name, "theme": theme, "html": str(root / "reference" / f"{name}.png"),
+            "android": str(root / "emulator" / f"{name}.png"), "auditFiles": files,
+            "typography": roles.get({"counted": "reader", "saved": "index"}.get(state, state), {}),
+            "textChecks": {"First row": "Android row titles are limited to three lines; Saved truncation is visible in both Android captures."}
+            if state == "saved" else {},
+        })
+manifest = root / "review-inputs.json"
+manifest.write_text(json.dumps({"density": 3, "androidChrome": [24, 24], "htmlChrome": [54, 0], "screens": screens}))
+subprocess.run([sys.executable, "scripts/ci/visual-review.py", str(manifest), str(root / "review")], check=True)
